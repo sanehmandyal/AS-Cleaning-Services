@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
 const BASE_URL = "https://as-cleaning-services.vercel.app";
-const DEFAULT_TITLE = "AS Cleaning Services | Clean Spaces. Healthy Lives.";
+const DEFAULT_TITLE = "A S Full Home Deep Cleaning | Gurugram, Haryana";
 const DEFAULT_DESC =
-  "AS Cleaning Services offers professional residential, commercial, water tank, and deep cleaning services across Zirakpur, Mohali, Chandigarh & Tricity. Trained staff, eco-friendly products, 100% satisfaction guaranteed.";
+  "A S Full Home Deep Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.";
 const DEFAULT_IMAGE = `${BASE_URL}/images/services/deep-cleaning.jpg`;
 
 /**
@@ -53,7 +53,7 @@ const SEOHead = ({
   title,
   description = DEFAULT_DESC,
   canonicalPath = "",
-  keywords = "cleaning services, water tank cleaning, deep cleaning, home cleaning, bathroom cleaning, kitchen degreasing, sofa cleaning, floor buffing, Zirakpur, Mohali, Chandigarh",
+  keywords = "A S Full Home Deep Cleaning, full home deep cleaning, sofa cleaning, bathroom cleaning, kitchen cleaning, office cleaning, glass cleaning, floor scrubbing, move-in move-out cleaning, Sector 57 Gurugram, Samaspur, Haryana",
   ogImage = DEFAULT_IMAGE,
   ogType = "website",
   schema = null,
@@ -61,7 +61,7 @@ const SEOHead = ({
   useEffect(() => {
     // 1. Document Title
     const fullTitle = title
-      ? `${title} | AS Cleaning Services`
+      ? `${title} | A S Full Home Deep Cleaning`
       : DEFAULT_TITLE;
     document.title = fullTitle;
 
@@ -79,7 +79,7 @@ const SEOHead = ({
     setMetaTag("property", "og:url", canonicalUrl);
     setMetaTag("property", "og:type", ogType);
     setMetaTag("property", "og:image", ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`);
-    setMetaTag("property", "og:site_name", "AS Cleaning Services");
+    setMetaTag("property", "og:site_name", "A S Full Home Deep Cleaning");
 
     // 5. Twitter Card Tags
     setMetaTag("name", "twitter:card", "summary_large_image");

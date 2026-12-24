@@ -13,7 +13,7 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "Contact Us | AS Cleaning Services";
+    document.title = "Contact Us | A S Full Home Deep Cleaning";
   }, []);
 
   const validate = () => {
@@ -46,8 +46,8 @@ const Contact = () => {
   return (
     <div className="relative overflow-hidden bg-white">
       <SEOHead
-        title="Contact AS Cleaning Services | 24/7 Helpline & Dispatch"
-        description="Contact AS Cleaning Services in Zirakpur, Mohali, Chandigarh & Tricity. 24/7 Helpline: 062800 16815. Fast emergency response and free quote inquiries."
+        title="Contact A S Full Home Deep Cleaning | Open 24 Hours Helpline"
+        description="Contact A S Full Home Deep Cleaning at Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Haryana 122003. Open 24 hours. Call 073374 34538 for home, office, sofa, kitchen, bathroom & deep cleaning."
         canonicalPath="/contact"
         schema={buildLocalBusinessSchema()}
       />
@@ -86,8 +86,8 @@ const Contact = () => {
               </span>
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Helpline & Dispatch</h3>
-                <a href="tel:06280016815" className="text-xs font-bold text-slate-800 hover:text-primary transition-colors">
-                  062800 16815
+                <a href="tel:07337434538" className="text-xs font-bold text-slate-800 hover:text-primary transition-colors">
+                  073374 34538
                 </a>
               </div>
             </div>
@@ -97,9 +97,9 @@ const Contact = () => {
                 <FaMapMarkerAlt />
               </span>
               <div>
-                <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Service Coverage</h3>
+                <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Office Address & Service Area</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Local neighborhood coverage across all residential & commercial sectors
+                  Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003
                 </p>
               </div>
             </div>
@@ -110,14 +110,14 @@ const Contact = () => {
               </span>
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Working Hours</h3>
-                <p className="text-xs text-slate-500">24/7 Priority Emergency Support & Scheduled Cleaning</p>
+                <p className="text-xs text-slate-500">Open 24 hours • 7 Days a Week Priority Support</p>
               </div>
             </div>
 
             <div className="rounded-xl overflow-hidden h-48 sm:h-56 border border-slate-100 shadow-sm">
               <iframe
-                title="AS Cleaning Services Service Area - Zirakpur, Mohali, Chandigarh"
-                src="https://www.google.com/maps?q=Zirakpur,+Punjab&output=embed"
+                title="A S Full Home Deep Cleaning - Sector 57, Gurugram, Haryana"
+                src="https://www.google.com/maps?q=Samaspur+Tigra+Rd,+Block+F,+Sector+57,+Gurugram,+Haryana+122003&output=embed"
                 width="100%"
                 height="100%"
                 loading="lazy"

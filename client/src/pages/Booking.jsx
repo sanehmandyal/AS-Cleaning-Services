@@ -178,7 +178,7 @@ const Booking = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Book Professional Cleaning Online"
-        description="Schedule a home cleaning, water tank sanitization, or deep cleaning online with AS Cleaning Services in Zirakpur, Mohali & Chandigarh. Instant confirmation."
+        description="Schedule a home deep cleaning, office cleaning, sofa, kitchen, bathroom, or water tank sanitization online with A S Full Home Deep Cleaning in Gurugram, Haryana. Instant confirmation."
         canonicalPath="/booking"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

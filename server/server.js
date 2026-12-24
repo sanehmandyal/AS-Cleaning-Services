@@ -34,7 +34,7 @@ const ensureInitialData = async () => {
       await User.create({
         name: "AS Administrator",
         email: adminEmail,
-        phone: "+91 62800 16815",
+        phone: "+91 73374 34538",
         password: adminPassword,
         role: "admin",
       });

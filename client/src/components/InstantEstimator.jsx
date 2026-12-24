@@ -208,7 +208,7 @@ const InstantEstimator = () => {
               {/* Action Buttons */}
               <div className="space-y-2.5 pt-2">
                 <a
-                  href={`https://wa.me/916280016815?text=${whatsappMessage}`}
+                  href={`https://wa.me/917337434538?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold py-3.5 px-4 rounded-xl text-sm shadow-md transition-all active:scale-95"
@@ -218,11 +218,11 @@ const InstantEstimator = () => {
                 </a>
 
                 <a
-                  href="tel:06280016815"
+                  href="tel:07337434538"
                   className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold py-3 px-4 rounded-xl text-xs border border-slate-700 transition-all active:scale-95"
                 >
                   <FaPhoneAlt size={11} className="text-sky-400" />
-                  <span>Direct Call: 062800 16815</span>
+                  <span>Direct Call: 073374 34538</span>
                 </a>
 
                 {/* Instant Web Callback Input */}

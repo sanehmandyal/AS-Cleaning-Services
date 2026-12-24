@@ -34,6 +34,7 @@ const Locations = () => {
 
     const matchesState =
       selectedState === "all" ||
+      (selectedState === "haryana" && loc.state === "Haryana") ||
       (selectedState === "punjab" && loc.state === "Punjab") ||
       (selectedState === "himachal" && loc.state === "Himachal Pradesh") ||
       (selectedState === "tricity" &&
@@ -50,11 +51,11 @@ const Locations = () => {
   return (
     <>
       <SEOHead
-        title="Service Areas & Locations | AS Cleaning Services (Ludhiana, Punjab, Amb, Una & More)"
-        description="Discover all service locations covered by AS Cleaning Services. Professional deep cleaning and water tank sanitization in Ludhiana, Punjab, Amb, Una, Chandigarh, Mohali, Zirakpur. Call 062800 16815."
+        title="Service Areas & Locations | A S Full Home Deep Cleaning (Gurugram, Haryana, Ludhiana, Punjab, Amb, Una)"
+        description="Discover all service locations covered by A S Full Home Deep Cleaning. Professional home & office deep cleaning in Gurugram, Haryana, Ludhiana, Punjab, Amb, Una & more. Call 073374 34538."
         canonicalUrl="https://as-cleaning-services.vercel.app/locations"
         structuredData={[buildBreadcrumbSchema(breadcrumbs)]}
-        keywords="cleaning services ludhiana, cleaning services punjab, cleaning services amb, cleaning services una, cleaning services mohali, cleaning services zirakpur, cleaning services chandigarh"
+        keywords="cleaning services gurugram, cleaning services haryana, cleaning services ludhiana, cleaning services punjab, cleaning services amb, cleaning services una"
       />
 
       <div className="bg-slate-50 min-h-screen">
@@ -85,7 +86,7 @@ const Locations = () => {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search city, sector, or colony (e.g. Ludhiana, Amb, Una, Model Town...)"
+                  placeholder="Search city, sector, or colony (e.g. Gurugram, Sector 57, Haryana, Ludhiana, Amb, Una...)"
                   className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
@@ -101,6 +102,16 @@ const Locations = () => {
                   }`}
                 >
                   All Regions ({locationsList.length})
+                </button>
+                <button
+                  onClick={() => setSelectedState("haryana")}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    selectedState === "haryana"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  Haryana (Gurugram & State)
                 </button>
                 <button
                   onClick={() => setSelectedState("punjab")}
@@ -233,7 +244,7 @@ const Locations = () => {
 
                     <div className="flex items-center gap-2">
                       <a
-                        href={`https://wa.me/916280016815?text=${encodeURIComponent(
+                        href={`https://wa.me/917337434538?text=${encodeURIComponent(
                           `Hello, I would like to book cleaning services in ${loc.name}.`
                         )}`}
                         target="_blank"
@@ -244,7 +255,7 @@ const Locations = () => {
                         <FaWhatsapp />
                       </a>
                       <a
-                        href="tel:06280016815"
+                        href="tel:07337434538"
                         className="w-8 h-8 rounded-lg bg-sky-50 text-primary hover:bg-primary hover:text-white flex items-center justify-center text-xs transition-colors"
                         title="Call Helpline"
                       >
@@ -275,11 +286,11 @@ const Locations = () => {
 
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="tel:06280016815"
+                href="tel:07337434538"
                 className="inline-flex items-center gap-2 bg-primary hover:bg-sky-500 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-all active:scale-95"
               >
                 <FaPhoneAlt size={12} />
-                <span>062800 16815</span>
+                <span>073374 34538</span>
               </a>
               <Link
                 to="/booking"

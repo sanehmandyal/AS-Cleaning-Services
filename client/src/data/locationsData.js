@@ -1,7 +1,114 @@
-// Multi-City & Location Coverage Data for AS Cleaning Services
-// Includes requested cities: Ludhiana, Punjab, Amb, Una, Chandigarh, Mohali, Zirakpur, Panchkula, and more
+// Multi-City & Location Coverage Data for A S Full Home Deep Cleaning
+// Primary Headquarters: Sector 57, Gurugram, Haryana (Open 24 Hours) + Ludhiana, Punjab, Amb, Una, and more
 
 export const locationsList = [
+  {
+    slug: "gurugram",
+    name: "Gurugram",
+    state: "Haryana",
+    region: "Delhi NCR",
+    isFeatured: true,
+    tagline: "Home & Office Deep Cleaning Specialists in Gurugram (Open 24 Hours)",
+    headline: "A S Full Home Deep Cleaning in Gurugram, Haryana",
+    subheadline:
+      "Serving Samaspur Tigra Rd, Block F, Sector 57, Sohna Road, Golf Course Road, DLF Phases 1-5, and all Gurugram sectors. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
+    metaTitle: "A S Full Home Deep Cleaning in Gurugram | Sector 57, Samaspur | Open 24 Hours",
+    metaDescription:
+      "A S Full Home Deep Cleaning (4.8★, 60 Google reviews) provides professional home and office deep cleaning in Gurugram, Haryana. Samaspur Tigra Rd, Block F, Sector 57. Call 073374 34538.",
+    heroImage: "/images/services/deep-cleaning.jpg",
+    dispatchTime: "Open 24 Hours • Same-Day Dispatch",
+    phone: "073374 34538",
+    rating: "4.8",
+    reviewsCount: "60",
+    coverageAreas: [
+      "Sector 57 (Samaspur Tigra Rd)",
+      "Samaspur & Tigra",
+      "Sushant Lok Phase 1, 2 & 3",
+      "Golf Course Road & Extension",
+      "DLF Phase 1 to Phase 5",
+      "Sohna Road & Malibu Towne",
+      "South City 1 & 2",
+      "Nirvana Country (Sector 50)",
+      "Sector 45, 46, 56",
+      "Cyber City & Udyog Vihar",
+      "Palam Vihar & Dwarka Expressway",
+      "MG Road & Heritage City",
+    ],
+    challengesSolved: [
+      "High-rise apartment & luxury villa full home deep cleaning and sanitization",
+      "Specialized sofa shampooing, bathroom descaling, kitchen degreasing & glass cleaning",
+      "Commercial office deep cleaning, floor scrubbing & machine buffing",
+      "Fast move-in / move-out turnover cleaning across all Gurugram sectors 24/7",
+    ],
+    faqs: [
+      {
+        question: "Where is A S Full Home Deep Cleaning located in Gurugram?",
+        answer:
+          "Our office is located at Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003, and our crews dispatch across all sectors of Gurugram 24 hours a day.",
+      },
+      {
+        question: "What cleaning services do you specialize in?",
+        answer:
+          "We specialize in full home deep cleaning, office cleaning, sofa cleaning, bathroom cleaning, kitchen cleaning, glass cleaning, floor scrubbing, and move-in/move-out cleaning.",
+      },
+      {
+        question: "What are your operating hours in Gurugram?",
+        answer:
+          "We are Open 24 hours a day, 7 days a week! Call 073374 34538 anytime for immediate assistance or same-day booking.",
+      },
+    ],
+    mapQuery: "Samaspur+Tigra+Rd,+Block+F,+Sector+57,+Gurugram,+Haryana+122003",
+  },
+  {
+    slug: "haryana",
+    name: "Haryana",
+    state: "Haryana",
+    region: "Haryana Statewide",
+    isFeatured: true,
+    tagline: "Trusted Home, Office & Deep Cleaning Services Across Haryana",
+    headline: "Professional Cleaning Services in Haryana",
+    subheadline:
+      "4.8★ Google rated deep cleaning teams operating across Gurugram, Faridabad, Panchkula, Ambala, Karnal, Panipat, and Sonipat. Open 24 hours.",
+    metaTitle: "A S Full Home Deep Cleaning in Haryana | Home & Office Cleaning",
+    metaDescription:
+      "Professional cleaning services across Haryana by A S Full Home Deep Cleaning. Sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/out cleaning. Call 073374 34538.",
+    heroImage: "/images/services/property-cleaning.jpg",
+    dispatchTime: "Open 24 Hours • Express Dispatch",
+    phone: "073374 34538",
+    rating: "4.8",
+    reviewsCount: "60+",
+    coverageAreas: [
+      "Gurugram (Sector 57 HQ)",
+      "Faridabad",
+      "Panchkula",
+      "Ambala",
+      "Karnal",
+      "Panipat",
+      "Sonipat",
+      "Rohtak",
+      "Manesar",
+      "Bahadurgarh",
+    ],
+    challengesSolved: [
+      "Complete residential and corporate office deep cleaning across Haryana cities",
+      "Hard-water bathroom scale removal, kitchen chimney & cabinet degreasing",
+      "Glass facade cleaning, single-disc rotary floor scrubbing & sofa extraction",
+      "End-of-tenancy move-in/move-out sanitization with eco-safe chemicals",
+    ],
+    faqs: [
+      {
+        question: "Which cities in Haryana do you cover?",
+        answer:
+          "From our Gurugram headquarters at Sector 57, we serve Gurugram, Manesar, Faridabad, Panchkula, Ambala, Karnal, Panipat, Sonipat, and surrounding Haryana regions.",
+      },
+      {
+        question: "How can I book a deep cleaning service in Haryana?",
+        answer:
+          "Call us 24/7 at 073374 34538, message us on WhatsApp, or book online through our website.",
+      },
+    ],
+    mapQuery: "Gurugram,+Haryana",
+  },
   {
     slug: "ludhiana",
     name: "Ludhiana",
@@ -14,10 +121,10 @@ export const locationsList = [
       "Expert residential, commercial, industrial, and rooftop water tank cleaning across Model Town, Sarabha Nagar, Civil Lines, and all Ludhiana sectors.",
     metaTitle: "Best Cleaning Services in Ludhiana | Home & Water Tank Cleaning | AS Cleaning",
     metaDescription:
-      "Looking for top cleaning services in Ludhiana? AS Cleaning Services offers expert home deep cleaning, water tank sanitization, sofa, bathroom, and kitchen degreasing across Ludhiana, Punjab. Call 062800 16815.",
+      "Looking for top cleaning services in Ludhiana? AS Cleaning Services offers expert home deep cleaning, water tank sanitization, sofa, bathroom, and kitchen degreasing across Ludhiana, Punjab. Call 073374 34538.",
     heroImage: "/images/services/deep-cleaning.jpg",
     dispatchTime: "Same-Day / Within 2 Hours",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "340+",
     coverageAreas: [
@@ -62,7 +169,7 @@ export const locationsList = [
       {
         question: "Can I book a same-day cleaning service in Ludhiana?",
         answer:
-          "Yes, we offer priority emergency and same-day dispatch based on crew availability. Call our 24/7 hotline at 062800 16815 for instant scheduling.",
+          "Yes, we offer priority emergency and same-day dispatch based on crew availability. Call our 24/7 hotline at 073374 34538 for instant scheduling.",
       },
     ],
     mapQuery: "Ludhiana,+Punjab",
@@ -79,10 +186,10 @@ export const locationsList = [
       "Reliable doorstep cleaning solutions for homes, villas, kothis, estates, commercial establishments, and water storage systems throughout Punjab.",
     metaTitle: "Professional Cleaning Services in Punjab | Residential & Commercial | AS Cleaning",
     metaDescription:
-      "Leading professional cleaning services in Punjab. Deep home cleaning, mechanized water tank sanitization, floor buffing, sofa and carpet care across all Punjab cities. Call 062800 16815.",
+      "Leading professional cleaning services in Punjab. Deep home cleaning, mechanized water tank sanitization, floor buffing, sofa and carpet care across all Punjab cities. Call 073374 34538.",
     heroImage: "/images/services/property-cleaning.jpg",
     dispatchTime: "Daily Scheduled & Express",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "1,200+",
     coverageAreas: [
@@ -139,10 +246,10 @@ export const locationsList = [
       "Specialized home sanitization, humidity-resistant deep cleaning, and mechanized water tank descaling for residents and businesses in Amb and adjoining sub-tehsils.",
     metaTitle: "Cleaning Services in Amb, Una HP | Water Tank & Home Cleaning | AS Cleaning",
     metaDescription:
-      "Expert cleaning services in Amb (Una, HP). Professional home deep cleaning, water tank sterilization, sofa shampooing, and bathroom descaling. Call 062800 16815 for free quote.",
+      "Expert cleaning services in Amb (Una, HP). Professional home deep cleaning, water tank sterilization, sofa shampooing, and bathroom descaling. Call 073374 34538 for free quote.",
     heroImage: "/images/services/water-tank-cleaning.jpg",
     dispatchTime: "Fast Local Dispatch",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "180+",
     coverageAreas: [
@@ -196,10 +303,10 @@ export const locationsList = [
       "Complete residential and commercial cleaning, upholstery shampooing, and certified tank disinfection throughout Una city and surrounding sectors.",
     metaTitle: "Best Cleaning Services in Una HP | Water Tank & Deep Cleaning | AS Cleaning",
     metaDescription:
-      "Hire top-rated cleaners in Una, Himachal Pradesh. 100% verified staff for house cleaning, water tank sanitization, sofa care, and floor polishing in Una. Call 062800 16815.",
+      "Hire top-rated cleaners in Una, Himachal Pradesh. 100% verified staff for house cleaning, water tank sanitization, sofa care, and floor polishing in Una. Call 073374 34538.",
     heroImage: "/images/services/home-cleaning.jpg",
     dispatchTime: "Same-Day & Next-Day Booking",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "260+",
     coverageAreas: [
@@ -227,7 +334,7 @@ export const locationsList = [
       {
         question: "How do I schedule a cleaning in Una, HP?",
         answer:
-          "You can book directly on our website, click the WhatsApp button, or dial our 24/7 helpline at 062800 16815. We will confirm your preferred date and time immediately.",
+          "You can book directly on our website, click the WhatsApp button, or dial our 24/7 helpline at 073374 34538. We will confirm your preferred date and time immediately.",
       },
       {
         question: "Do you clean commercial offices and hotels in Una?",
@@ -254,10 +361,10 @@ export const locationsList = [
       "Serving all sectors of Chandigarh from Sector 1 to 60, Manimajra, and IT Park with certified home, kitchen, bathroom, and tank cleaning.",
     metaTitle: "Best Cleaning Services in Chandigarh | Home & Water Tank Cleaners | AS Cleaning",
     metaDescription:
-      "Premier cleaning services in Chandigarh. Trusted house cleaning, water tank cleaning, sofa shampooing, bathroom and kitchen deep cleaning across all sectors. Call 062800 16815.",
+      "Premier cleaning services in Chandigarh. Trusted house cleaning, water tank cleaning, sofa shampooing, bathroom and kitchen deep cleaning across all sectors. Call 073374 34538.",
     heroImage: "/images/services/deep-cleaning.jpg",
     dispatchTime: "Within 60-90 Mins",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "5.0",
     reviewsCount: "890+",
     coverageAreas: [
@@ -303,10 +410,10 @@ export const locationsList = [
       "Top-rated home cleaning, sofa sanitization, and water tank treatment across Phase 1 to 11, Sector 68 to 82, Aerocity, and IT City.",
     metaTitle: "Cleaning Services in Mohali (SAS Nagar) | Deep Cleaning & Water Tank | AS Cleaning",
     metaDescription:
-      "Looking for verified cleaners in Mohali? AS Cleaning Services offers complete house cleaning, water tank sanitization, sofa, and kitchen cleaning in Mohali. Call 062800 16815.",
+      "Looking for verified cleaners in Mohali? AS Cleaning Services offers complete house cleaning, water tank sanitization, sofa, and kitchen cleaning in Mohali. Call 073374 34538.",
     heroImage: "/images/services/home-cleaning.jpg",
     dispatchTime: "Within 60 Mins",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "740+",
     coverageAreas: [
@@ -346,10 +453,10 @@ export const locationsList = [
       "Local neighborhood cleaning experts for VIP Road, High Ground, Dhakoli, Peer Muchalla, and all gated societies.",
     metaTitle: "Best Cleaning Services in Zirakpur | Home & Water Tank Cleaners | AS Cleaning",
     metaDescription:
-      "Top cleaning services in Zirakpur. Expert home deep cleaning, water tank sanitization, sofa shampooing, bathroom descaling on VIP Road, Dhakoli, Baltana. Call 062800 16815.",
+      "Top cleaning services in Zirakpur. Expert home deep cleaning, water tank sanitization, sofa shampooing, bathroom descaling on VIP Road, Dhakoli, Baltana. Call 073374 34538.",
     heroImage: "/images/services/bathroom-cleaning.jpg",
     dispatchTime: "Within 30-45 Mins (Headquarters)",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "5.0",
     reviewsCount: "920+",
     coverageAreas: [
@@ -390,10 +497,10 @@ export const locationsList = [
       "Dedicated house cleaning, kitchen deep scrub, and water tank treatment across Sector 1 to 21, MDC, and Pinjore-Kalka belt.",
     metaTitle: "Top Cleaning Services in Panchkula | Water Tank & Home Cleaning | AS Cleaning",
     metaDescription:
-      "Hire professional cleaning services in Panchkula. Verified staff for home deep cleaning, water tank sanitization, sofa, bathroom, and kitchen. Call 062800 16815.",
+      "Hire professional cleaning services in Panchkula. Verified staff for home deep cleaning, water tank sanitization, sofa, bathroom, and kitchen. Call 073374 34538.",
     heroImage: "/images/services/floor-cleaning.jpg",
     dispatchTime: "Within 60 Mins",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.9",
     reviewsCount: "410+",
     coverageAreas: [
@@ -430,10 +537,10 @@ export const locationsList = [
       "Reliable cleaning services for Sunny Enclave, Gillco Valley, Landran Road, and Kharar township.",
     metaTitle: "Cleaning Services in Kharar | Home Deep Cleaning & Tank Hygiene | AS Cleaning",
     metaDescription:
-      "Best cleaning services in Kharar. Home deep cleaning, water tank sanitization, sofa cleaning, kitchen degreasing across Sunny Enclave & Gillco Valley. Call 062800 16815.",
+      "Best cleaning services in Kharar. Home deep cleaning, water tank sanitization, sofa cleaning, kitchen degreasing across Sunny Enclave & Gillco Valley. Call 073374 34538.",
     heroImage: "/images/services/deep-cleaning.jpg",
     dispatchTime: "Within 60 Mins",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.8",
     reviewsCount: "310+",
     coverageAreas: [
@@ -469,10 +576,10 @@ export const locationsList = [
       "Serving residential colonies, factories, and commercial spaces along Barwala Road and Ambala Highway.",
     metaTitle: "Cleaning Services in Dera Bassi | Home & Tank Cleaning | AS Cleaning",
     metaDescription:
-      "Professional home deep cleaning and water tank sanitization in Dera Bassi. Eco-friendly chemicals, police-verified crew. Call 062800 16815.",
+      "Professional home deep cleaning and water tank sanitization in Dera Bassi. Eco-friendly chemicals, police-verified crew. Call 073374 34538.",
     heroImage: "/images/services/property-cleaning.jpg",
     dispatchTime: "Within 60 Mins",
-    phone: "062800 16815",
+    phone: "073374 34538",
     rating: "4.8",
     reviewsCount: "220+",
     coverageAreas: [

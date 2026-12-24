@@ -79,7 +79,7 @@ const LocationDetail = () => {
   const whatsappMessage = encodeURIComponent(
     `Hello AS Cleaning Services, I would like to inquire about professional cleaning services in ${name} (${state}).`
   );
-  const whatsappUrl = `https://wa.me/916280016815?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/917337434538?text=${whatsappMessage}`;
   const bookingUrl = `/booking?city=${encodeURIComponent(name)}`;
 
   const breadcrumbs = [
@@ -153,11 +153,11 @@ const LocationDetail = () => {
                 {/* CTAs */}
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                   <a
-                    href="tel:06280016815"
+                    href="tel:07337434538"
                     className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-sky-500 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg hover:shadow-primary/30 transition-all active:scale-95"
                   >
                     <FaPhoneAlt size={14} />
-                    <span>Call 062800 16815</span>
+                    <span>Call 073374 34538</span>
                   </a>
 
                   <a
@@ -394,7 +394,7 @@ const LocationDetail = () => {
                   <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
                     <span className="text-xs text-slate-400">Available in {name} today</span>
                     <a
-                      href="tel:06280016815"
+                      href="tel:07337434538"
                       className="text-xs font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
                     >
                       <span>Book Tank Clean</span>
@@ -435,8 +435,8 @@ const LocationDetail = () => {
 
           <p className="text-center text-xs text-slate-500 mt-6">
             Don't see your specific sector or colony? We cover all surrounding addresses within a 25 km radius of {name}. Call{" "}
-            <a href="tel:06280016815" className="font-bold text-primary hover:underline">
-              062800 16815
+            <a href="tel:07337434538" className="font-bold text-primary hover:underline">
+              073374 34538
             </a>{" "}
             for instant confirmation.
           </p>
@@ -464,8 +464,8 @@ const LocationDetail = () => {
                     </span>
                     <div>
                       <p className="text-[10px] text-slate-400 uppercase font-bold">24/7 Helpline</p>
-                      <a href="tel:06280016815" className="font-bold text-slate-900 hover:text-primary">
-                        062800 16815
+                      <a href="tel:07337434538" className="font-bold text-slate-900 hover:text-primary">
+                        073374 34538
                       </a>
                     </div>
                   </div>

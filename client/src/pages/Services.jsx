@@ -43,7 +43,7 @@ const Services = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Professional Cleaning Services"
-        description="Browse our specialized cleaning solutions in Zirakpur, Mohali & Chandigarh: Water Tank Cleaning, Deep Cleaning, Home Cleaning, Bathroom, Kitchen, Sofa & Floor Buffing."
+        description="Browse our specialized cleaning solutions in Gurugram, Haryana: Full Home Deep Cleaning, Sofa, Bathroom, Kitchen, Office, Glass, Floor Scrubbing & Move-In/Out Cleaning."
         canonicalPath="/services"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />
@@ -67,7 +67,7 @@ const Services = () => {
             Our Cleaning Services
           </h1>
           <p className="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
-            Professional cleaning solutions tailored for residential homes, offices, and commercial facilities across Zirakpur, Mohali, Chandigarh & Tricity.
+            Professional cleaning solutions tailored for residential homes, offices, and commercial facilities across Gurugram, Haryana & North India.
           </p>
           <div className="relative max-w-md mx-auto">
             <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />

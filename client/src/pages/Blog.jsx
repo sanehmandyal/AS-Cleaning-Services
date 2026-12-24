@@ -80,7 +80,7 @@ const Blog = () => {
     <div className="relative overflow-hidden">
       <SEOHead
         title="Cleaning Tips, Guides & Hygiene Insights"
-        description="Expert cleaning advice, eco-friendly maintenance habits, and deep cleaning guides from the AS Cleaning Services professional crew in Zirakpur & Tricity."
+        description="Expert cleaning advice, eco-friendly maintenance habits, and deep cleaning guides from the A S Full Home Deep Cleaning professional crew in Gurugram & Haryana."
         canonicalPath="/blog"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

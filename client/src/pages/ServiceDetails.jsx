@@ -118,18 +118,18 @@ const ServiceDetails = () => {
     (s) => s.slug !== (service.slug || service.id)
   ).slice(0, 3);
 
-  const whatsappInquiryUrl = `https://wa.me/916280016815?text=${encodeURIComponent(
-    `Hello AS Cleaning Services, I would like to inquire about ${service.title} in Zirakpur / Tricity.`
+  const whatsappInquiryUrl = `https://wa.me/917337434538?text=${encodeURIComponent(
+    `Hello A S Full Home Deep Cleaning, I would like to inquire about ${service.title} in Gurugram / Haryana.`
   )}`;
 
   return (
     <div className="bg-white">
       {/* 1. Dynamic SEO Metadata & Schemas */}
       <SEOHead
-        title={`${service.title} Services in Zirakpur, Mohali & Chandigarh`}
+        title={`${service.title} Services in Gurugram, Haryana`}
         description={
           service.shortDescription ||
-          `Professional ${service.title} by AS Cleaning Services. Trained staff, eco-friendly supplies, 100% satisfaction guarantee in Zirakpur, Mohali, Chandigarh & Tricity.`
+          `Professional ${service.title} by A S Full Home Deep Cleaning. Trained staff, eco-friendly supplies, 100% satisfaction guarantee in Gurugram, Haryana & North India.`
         }
         canonicalPath={`/services/${service.slug || service.id}`}
         ogImage={service.image}
@@ -180,7 +180,7 @@ const ServiceDetails = () => {
             {service.title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-            Professional {service.title.toLowerCase()} tailored for residential homes, apartments, villas & commercial properties across Zirakpur, Mohali & Chandigarh.
+            Professional {service.title.toLowerCase()} tailored for residential homes, apartments, villas & commercial properties across Gurugram, Haryana & North India.
           </p>
         </div>
       </section>
@@ -388,7 +388,7 @@ const ServiceDetails = () => {
                   Book {service.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                  Schedule certified cleaning technicians in Zirakpur, Mohali, Chandigarh & Tricity.
+                  Schedule certified cleaning technicians in Gurugram, Haryana & North India.
                 </p>
               </div>
 
@@ -416,10 +416,10 @@ const ServiceDetails = () => {
                 </a>
 
                 <a
-                  href="tel:06280016815"
+                  href="tel:07337434538"
                   className="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all"
                 >
-                  <FaPhoneAlt size={12} className="text-sky-400" /> Call: 062800 16815
+                  <FaPhoneAlt size={12} className="text-sky-400" /> Call: 073374 34538
                 </a>
               </div>
 

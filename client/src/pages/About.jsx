@@ -36,7 +36,7 @@ const About = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="About Us | Professional Cleaning Team"
-        description="Learn about AS Cleaning Services. Dedicated to high standards, police background-checked crew, and eco-friendly cleaning across Zirakpur, Mohali & Chandigarh."
+        description="Learn about A S Full Home Deep Cleaning. Dedicated to high standards, police background-checked crew, and eco-friendly home & office cleaning in Gurugram, Haryana and across North India."
         canonicalPath="/about"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

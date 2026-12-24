@@ -278,7 +278,7 @@ const howItWorksSteps = [
 const faqsData = [
   {
     q: "How do I book a water tank or home cleaning service?",
-    a: "You can book in under two minutes by calling our 24/7 direct helpline at 062800 16815, sending a message on WhatsApp, or using the online Instant Quote form on this page.",
+    a: "You can book in under two minutes by calling our 24/7 direct helpline at 073374 34538, sending a message on WhatsApp, or using the online Instant Quote form on this page.",
   },
   {
     q: "What is included in the Water Tank Cleaning process?",
@@ -442,8 +442,8 @@ const Home = () => {
   return (
     <div className="relative overflow-hidden bg-white">
       <SEOHead
-        title="Professional Cleaning Services in Zirakpur, Mohali & Chandigarh"
-        description="AS Cleaning Services provides residential home, water tank, bathroom, kitchen, sofa, and deep cleaning services across Zirakpur, Mohali, Chandigarh & Tricity. Call 062800 16815."
+        title="Home & Office Deep Cleaning Services in Gurugram, Haryana"
+        description="A S Full Home Deep Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538."
         canonicalPath="/"
         schema={buildLocalBusinessSchema()}
       />
@@ -567,7 +567,7 @@ const Home = () => {
                     <FaArrowRight size={10} />
                   </Link>
                   <a
-                    href={`https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}`}
+                    href={`https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 rounded-xl bg-emerald-50 text-[#16A34A] hover:bg-[#16A34A] hover:text-white border border-emerald-200 transition-colors"
@@ -655,7 +655,7 @@ const Home = () => {
             {/* Google Rating Box */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 w-fit">
               <span className="text-3xl sm:text-4xl font-black text-slate-900">
-                5.0
+                4.8
               </span>
               <div>
                 <div className="flex items-center text-amber-400 text-sm mb-1">
@@ -664,7 +664,7 @@ const Home = () => {
                   ))}
                 </div>
                 <span className="text-xs font-semibold text-slate-500">
-                  Based on 13 Google Reviews
+                  Based on 60 Google Reviews
                 </span>
               </div>
             </div>
@@ -787,7 +787,7 @@ const Home = () => {
                   </div>
                   <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
                     <span className="block text-xl sm:text-2xl font-black text-slate-900">
-                      5.0 ★
+                      4.8 ★
                     </span>
                     <span className="block text-xs font-semibold text-slate-500 mt-1">
                       Google Rating
@@ -815,10 +815,10 @@ const Home = () => {
 
                   <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     <p>
-                      Looking for reliable home cleaning services in your city or residential sector? AS Home Cleaning Services provides professional cleaning solutions for homes, properties, and water tanks.
+                      Looking for reliable home and office deep cleaning in Gurugram, Haryana? A S Full Home Deep Cleaning (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
                     </p>
                     <p>
-                      Serving Ludhiana, Punjab, Amb, Una, Chandigarh, Mohali, Zirakpur, and all surrounding areas — 24 hours a day, 7 days a week.
+                      Serving Gurugram, Haryana, Ludhiana, Punjab, Amb, Una, and all surrounding areas — Open 24 hours, 7 days a week.
                     </p>
                   </div>
 
@@ -855,10 +855,10 @@ const Home = () => {
                       DIRECT LOCAL DISPATCH:
                     </span>
                     <a
-                      href="tel:06280016815"
+                      href="tel:07337434538"
                       className="text-lg sm:text-xl font-black text-white hover:text-sky-300 transition-colors"
                     >
-                      062800 16815
+                      073374 34538
                     </a>
                   </div>
                   <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1.5 rounded-full">
@@ -929,14 +929,14 @@ const Home = () => {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 shrink-0 w-full sm:w-auto">
               <a
-                href="tel:06280016815"
+                href="tel:07337434538"
                 className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all active:scale-95"
               >
                 <FaPhoneAlt size={12} className="text-slate-800" />
-                <span>Call 062800 16815</span>
+                <span>Call 073374 34538</span>
               </a>
               <a
-                href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20would%20like%20to%20book%20a%20service"
+                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20would%20like%20to%20book%20a%20service"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition-all active:scale-95"
@@ -1038,10 +1038,10 @@ const Home = () => {
                       Primary Phone Dispatch
                     </span>
                     <a
-                      href="tel:06280016815"
+                      href="tel:07337434538"
                       className="text-sm sm:text-base font-bold text-slate-900 hover:text-primary transition-colors"
                     >
-                      062800 16815
+                      073374 34538
                     </a>
                   </div>
                 </div>
@@ -1078,14 +1078,14 @@ const Home = () => {
               {/* 2 Bottom Buttons */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <a
-                  href="tel:06280016815"
+                  href="tel:07337434538"
                   className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition-all active:scale-95"
                 >
                   <FaPhoneAlt size={12} />
-                  <span>Direct Call: 062800 16815</span>
+                  <span>Direct Call: 073374 34538</span>
                 </a>
                 <a
-                  href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20want%20to%20inquire%20about%20your%20services"
+                  href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20want%20to%20inquire%20about%20your%20services"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition-all active:scale-95"
@@ -1131,7 +1131,7 @@ const Home = () => {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. 062800 16815"
+                        placeholder="e.g. 073374 34538"
                         value={quickForm.phone}
                         onChange={(e) =>
                           setQuickForm({ ...quickForm, phone: e.target.value })

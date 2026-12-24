@@ -44,11 +44,11 @@ const Hero = () => {
                   ))}
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                  5.0 Rating
+                  4.8 Rating
                 </span>
                 <span className="text-slate-300">•</span>
                 <span className="text-xs sm:text-sm font-medium text-slate-500">
-                  13 Verified Reviews
+                  60+ Google Reviews
                 </span>
               </motion.div>
 
@@ -93,11 +93,11 @@ const Hero = () => {
             >
               {/* Call Now Button */}
               <a
-                href="tel:06280016815"
+                href="tel:07337434538"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl shadow-md transition-all active:scale-95"
               >
                 <FaPhoneAlt size={12} />
-                <span>Call: 062800 16815</span>
+                <span>Call: 073374 34538</span>
               </a>
 
               {/* Get a Free Quote Button */}
@@ -111,7 +111,7 @@ const Hero = () => {
 
               {/* WhatsApp Us Button */}
               <a
-                href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20would%20like%20to%20inquire%20about%20your%20services"
+                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20would%20like%20to%20inquire%20about%20your%20services"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl shadow-md transition-all active:scale-95"

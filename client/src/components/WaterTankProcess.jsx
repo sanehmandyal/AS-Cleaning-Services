@@ -116,13 +116,13 @@ const WaterTankProcess = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="tel:06280016815"
+              href="tel:07337434538"
               className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all"
             >
-              <FaPhoneAlt size={11} className="text-primary" /> Call 062800 16815
+              <FaPhoneAlt size={11} className="text-primary" /> Call 073374 34538
             </a>
             <a
-              href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning,%20I%20want%20to%20book%20a%20Water%20Tank%20Cleaning%20service"
+              href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20want%20to%20book%20a%20Water%20Tank%20Cleaning%20service"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all"

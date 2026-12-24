@@ -481,7 +481,7 @@ const Navbar = () => {
 
                       <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/70 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-xs text-slate-600">
                         <span className="font-medium text-[11px]">
-                          Doorstep service across Punjab, HP & Tricity
+                          Doorstep service across Haryana, Punjab, HP &amp; NCR
                         </span>
                         <Link
                           to="/locations"
@@ -613,17 +613,17 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               {/* Call Dispatch Button */}
               <a
-                href="tel:06280016815"
+                href="tel:07337434538"
                 className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"
-                title="Call Dispatch: 062800 16815"
+                title="Call Dispatch: 073374 34538"
               >
                 <FaPhoneAlt size={11} className="text-sky-400" />
-                <span>062800 16815</span>
+                <span>073374 34538</span>
               </a>
 
               {/* WhatsApp Button */}
               <a
-                href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20would%20like%20to%20inquire%20about%20your%20services"
+                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20would%20like%20to%20inquire%20about%20your%20services"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"
@@ -684,15 +684,15 @@ const Navbar = () => {
             {/* Mobile / Tablet Action Bar */}
             <div className="flex items-center gap-2 lg:hidden">
               <a
-                href="tel:06280016815"
+                href="tel:07337434538"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-xs"
                 aria-label="Call Dispatch"
-                title="Call 062800 16815"
+                title="Call 073374 34538"
               >
                 <FaPhoneAlt size={12} className="text-sky-400" />
               </a>
               <a
-                href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services"
+                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#16A34A] text-white hover:bg-[#15803D] transition-colors shadow-xs"
@@ -965,13 +965,13 @@ const Navbar = () => {
                   {/* Mobile Footer CTAs */}
                   <div className="p-5 sm:p-6 pt-4 border-t border-slate-100 flex flex-col gap-2.5 bg-slate-50/60 mt-auto">
                     <a
-                      href="tel:06280016815"
+                      href="tel:07337434538"
                       className="flex items-center justify-center gap-2 bg-slate-900 text-white font-semibold py-2.5 rounded-lg text-sm shadow-xs"
                     >
-                      <FaPhoneAlt size={12} className="text-sky-400" /> Call: 062800 16815
+                      <FaPhoneAlt size={12} className="text-sky-400" /> Call: 073374 34538
                     </a>
                     <a
-                      href="https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services"
+                      href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 bg-[#16A34A] text-white font-semibold py-2.5 rounded-lg text-sm shadow-xs"

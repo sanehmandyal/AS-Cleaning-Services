@@ -157,28 +157,28 @@ const Footer = () => {
             <ul className="space-y-3 text-xs sm:text-sm text-slate-400">
               <li className="flex items-center gap-3">
                 <FaPhoneAlt className="text-primary shrink-0" />
-                <a href="tel:06280016815" className="hover:text-white font-semibold transition-colors">
-                  062800 16815
+                <a href="tel:07337434538" className="hover:text-white font-semibold transition-colors">
+                  073374 34538
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FaWhatsapp className="text-[#16A34A] shrink-0 text-base" />
                 <a
-                  href="https://wa.me/916280016815"
+                  href="https://wa.me/917337434538"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  WhatsApp Booking: 062800 16815
+                  WhatsApp Booking: 073374 34538
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-primary mt-0.5 shrink-0" />
-                <span>Local Dispatch & Neighborhood Cleaning Hub</span>
+                <span>Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003</span>
               </li>
               <li className="flex items-center gap-3">
                 <FaClock className="text-primary shrink-0" />
-                <span>24/7 Availability & Emergency Dispatch</span>
+                <span>Open 24 Hours • 7 Days a Week</span>
               </li>
             </ul>
           </div>
@@ -192,7 +192,7 @@ const Footer = () => {
                 Service Locations & Cities We Serve
               </h5>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Doorstep professional cleaning, water tank sanitization & housekeeping across Punjab, Himachal & Tricity
+                Doorstep professional home, office, sofa, kitchen, bathroom &amp; water tank cleaning across Haryana, Punjab &amp; Himachal
               </p>
             </div>
             <Link
@@ -219,7 +219,7 @@ const Footer = () => {
 
         {/* Bottom Bar: Positioned completely away from bottom-right floating buttons */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {year} AS Cleaning Services. All rights reserved.</p>
+          <p>© {year} A S Full Home Deep Cleaning. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
             <p className="text-slate-300 font-medium">Clean Spaces • Healthy Lives</p>
             {isAuthenticated && isAdmin ? (

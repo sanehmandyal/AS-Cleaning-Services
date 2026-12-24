@@ -78,7 +78,7 @@ const Pricing = () => {
     <div>
       <SEOHead
         title="Transparent Pricing & Cleaning Packages"
-        description="Affordable and transparent cleaning rates for homes, apartments, water tanks, and commercial spaces across Zirakpur, Mohali & Chandigarh."
+        description="Affordable and transparent cleaning rates for homes, apartments, offices, water tanks, and commercial spaces across Gurugram, Haryana & North India."
         canonicalPath="/pricing"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

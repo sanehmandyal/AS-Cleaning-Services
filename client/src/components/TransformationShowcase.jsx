@@ -164,15 +164,15 @@ const TransformationShowcase = () => {
                 {/* Direct Action Buttons */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-slate-800">
                   <a
-                    href="tel:06280016815"
+                    href="tel:07337434538"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md transition-all active:scale-95"
                   >
                     <FaPhoneAlt size={11} className="text-primary" />
-                    <span>Call: 062800 16815</span>
+                    <span>Call: 073374 34538</span>
                   </a>
 
                   <a
-                    href={`https://wa.me/916280016815?text=Hello%20AS%20Cleaning%20Services,%20I%20saw%20your%20${encodeURIComponent(activeItem.title)}%20transformation%20and%20want%20a%20quote`}
+                    href={`https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20saw%20your%20${encodeURIComponent(activeItem.title)}%20transformation%20and%20want%20a%20quote`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md transition-all active:scale-95"

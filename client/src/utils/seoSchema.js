@@ -4,30 +4,32 @@ export const buildLocalBusinessSchema = () => {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
-    name: "AS Cleaning Services",
+    name: "A S Full Home Deep Cleaning",
     image: `${BASE_URL}/images/services/deep-cleaning.jpg`,
     "@id": `${BASE_URL}/#organization`,
     url: BASE_URL,
-    telephone: "+91-6280016815",
+    telephone: "+91-7337434538",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "VIP Road / High Ground Service Hub",
-      addressLocality: "Zirakpur",
-      addressRegion: "Punjab",
-      postalCode: "140603",
+      streetAddress: "Samaspur Tigra Rd, Block F, Sector 57, Samaspur",
+      addressLocality: "Gurugram",
+      addressRegion: "Haryana",
+      postalCode: "122003",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 30.6425,
-      longitude: 76.8173,
+      latitude: 28.4275,
+      longitude: 77.0719,
     },
     areaServed: [
-      { "@type": "City", name: "Zirakpur" },
-      { "@type": "City", name: "Mohali" },
-      { "@type": "City", name: "Chandigarh" },
-      { "@type": "City", name: "Panchkula" },
+      { "@type": "City", name: "Gurugram" },
+      { "@type": "State", name: "Haryana" },
+      { "@type": "City", name: "Ludhiana" },
+      { "@type": "State", name: "Punjab" },
+      { "@type": "City", name: "Amb" },
+      { "@type": "City", name: "Una" },
     ],
     openingHoursSpecification: [
       {
@@ -46,7 +48,8 @@ export const buildLocalBusinessSchema = () => {
       },
     ],
     sameAs: [
-      "https://wa.me/916280016815",
+      "https://wa.me/917337434538",
+      "https://as-full-home.grexa.site/",
     ],
   };
 };
@@ -57,20 +60,20 @@ export const buildServiceSchema = (service) => {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `${service.title} in Zirakpur, Mohali & Chandigarh`,
+    name: `${service.title} in Gurugram, Haryana`,
     serviceType: service.title,
     description: service.description || service.shortDescription,
     provider: {
       "@type": "HomeAndConstructionBusiness",
-      name: "AS Cleaning Services",
-      telephone: "+91-6280016815",
+      name: "A S Full Home Deep Cleaning",
+      telephone: "+91-7337434538",
       url: BASE_URL,
     },
     areaServed: [
-      { "@type": "City", name: "Zirakpur" },
-      { "@type": "City", name: "Mohali" },
-      { "@type": "City", name: "Chandigarh" },
-      { "@type": "City", name: "Panchkula" },
+      { "@type": "City", name: "Gurugram" },
+      { "@type": "State", name: "Haryana" },
+      { "@type": "City", name: "Ludhiana" },
+      { "@type": "State", name: "Punjab" },
     ],
     url: canonicalUrl,
     image: service.image?.startsWith("http")
@@ -114,11 +117,11 @@ export const buildCityLocalBusinessSchema = (city) => {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
-    name: `AS Cleaning Services - ${city.name}`,
+    name: `A S Full Home Deep Cleaning - ${city.name}`,
     image: `${BASE_URL}${city.heroImage || "/images/services/deep-cleaning.jpg"}`,
     "@id": `${canonicalUrl}/#organization`,
     url: canonicalUrl,
-    telephone: "+91-6280016815",
+    telephone: "+91-7337434538",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
