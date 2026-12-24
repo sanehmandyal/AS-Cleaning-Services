@@ -104,12 +104,6 @@ const featureDropdownItems = [
     icon: FaShieldAlt,
   },
   {
-    to: "/gallery",
-    label: "Our Work & Gallery",
-    desc: "Service photos & project showcase",
-    icon: FaCameraRetro,
-  },
-  {
     to: "/#transformations",
     label: "Before & After Showcase",
     desc: "Cleaning process & transformation highlights",
@@ -902,22 +896,6 @@ const Navbar = () => {
                           </div>
                         )}
                       </div>
-
-                      {/* Gallery */}
-                      <NavLink
-                        to="/gallery"
-                        onClick={() => setOpen(false)}
-                        className={({ isActive }) =>
-                          `text-sm font-semibold py-2.5 px-3.5 rounded-lg transition-colors flex items-center justify-between ${
-                            isActive
-                              ? "bg-sky-50 text-primary font-bold"
-                              : "text-slate-700 hover:bg-slate-50"
-                          }`
-                        }
-                      >
-                        <span>Our Work &amp; Gallery</span>
-                        <FaArrowRight size={10} className="text-slate-300" />
-                      </NavLink>
 
                       {/* About */}
                       <NavLink
