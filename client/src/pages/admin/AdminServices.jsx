@@ -455,38 +455,6 @@ const AdminServices = () => {
                     />
                   </div>
                 </div>
-
-                {/* Quick Presets */}
-                <div className="pt-2 border-t border-slate-200/60">
-                  <span className="text-[11px] font-semibold text-slate-400 block mb-1.5">
-                    Or select a built-in photo preset:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { label: "Deep Clean", path: "/images/services/deep-cleaning.jpg" },
-                      { label: "Water Tank", path: "/images/services/water-tank-cleaning.jpg" },
-                      { label: "Home", path: "/images/services/home-cleaning.jpg" },
-                      { label: "Bathroom", path: "/images/services/bathroom-cleaning.jpg" },
-                      { label: "Kitchen", path: "/images/services/kitchen-cleaning.jpg" },
-                      { label: "Sofa", path: "/images/services/sofa-cleaning.jpg" },
-                      { label: "Floor", path: "/images/services/floor-cleaning.jpg" },
-                      { label: "Property", path: "/images/services/property-cleaning.jpg" },
-                    ].map((preset) => (
-                      <button
-                        key={preset.path}
-                        type="button"
-                        onClick={() => setForm({ ...form, image: preset.path })}
-                        className={`text-[11px] font-medium border px-2.5 py-1 rounded-lg transition-all ${
-                          form.image === preset.path
-                            ? "bg-primary text-white border-primary shadow-sm"
-                            : "bg-white hover:bg-sky-50 text-slate-700 border-slate-200"
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               {/* Descriptions */}

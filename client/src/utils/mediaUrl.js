@@ -7,7 +7,7 @@ export const resolveMediaUrl = (url) => {
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
     return url;
   }
-  if (url.startsWith("/uploads/")) {
+  if (url.startsWith("/uploads/") || url.startsWith("/api/upload/")) {
     const apiBase = import.meta.env.VITE_API_URL || "/api";
     if (apiBase.startsWith("http")) {
       const origin = apiBase.replace(/\/api\/?$/, "");

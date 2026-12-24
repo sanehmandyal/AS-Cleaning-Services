@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { FaPlus, FaEdit, FaTrash, FaTimes, FaEye, FaEyeSlash, FaCloudUploadAlt } from "react-icons/fa";
 import { blogApi } from "../../services/blogApi";
+import { galleryApi } from "../../services/galleryApi";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 import { Spinner, EmptyState } from "../../components/UIState";
 
 const emptyForm = { title: "", image: "", excerpt: "", content: "", category: "Cleaning Tips", author: "AS Cleaning Services Team", published: false };
@@ -245,19 +247,25 @@ const AdminBlog = () => {
                       type="file"
                       accept="image/*"
                       className="hidden"
-                      onChange={(e) => {
+                      onChange={async (e) => {
                         const file = e.target.files?.[0];
                         if (!file) return;
                         if (file.size > 5 * 1024 * 1024) {
                           toast.error("Please select an image under 5MB");
                           return;
                         }
-                        const reader = new FileReader();
-                        reader.onload = (event) => {
-                          setForm({ ...form, image: event.target.result });
-                          toast.success("Image loaded from device!");
-                        };
-                        reader.readAsDataURL(file);
+                        try {
+                          const res = await galleryApi.uploadImage(file);
+                          setForm((prev) => ({ ...prev, image: res.data.data.url }));
+                          toast.success("Image uploaded to server!");
+                        } catch {
+                          const reader = new FileReader();
+                          reader.onload = (event) => {
+                            setForm((prev) => ({ ...prev, image: event.target.result }));
+                            toast.success("Image loaded from device!");
+                          };
+                          reader.readAsDataURL(file);
+                        }
                       }}
                     />
                   </label>

@@ -774,8 +774,8 @@ const Home = () => {
                 {/* Cleaner Photo Card */}
                 <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-100 mb-8 aspect-[16/9] bg-slate-100">
                   <img
-                    src="/images/services/property-cleaning.jpg"
-                    alt="AS Home Cleaning Specialist providing meticulous property cleaning"
+                    src={resolveMediaUrl(settings.homepage?.aboutImage) || "/images/services/property-cleaning.jpg"}
+                    alt={`${settings.businessName} providing meticulous property cleaning`}
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
                     onError={(e) => {
@@ -788,23 +788,23 @@ const Home = () => {
                 <div className="grid grid-cols-3 gap-3 sm:gap-4">
                   <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
                     <span className="block text-xl sm:text-2xl font-black text-slate-900">
-                      100%
+                      {settings.homepage?.stat1Value || "100%"}
                     </span>
                     <span className="block text-xs font-semibold text-slate-500 mt-1">
-                      Verified Staff
+                      {settings.homepage?.stat1Label || "Verified Staff"}
                     </span>
                   </div>
                   <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
                     <span className="block text-xl sm:text-2xl font-black text-slate-900">
-                      24/7
+                      {settings.homepage?.stat2Value || "24/7"}
                     </span>
                     <span className="block text-xs font-semibold text-slate-500 mt-1">
-                      Support & Call
+                      {settings.homepage?.stat2Label || "Support & Call"}
                     </span>
                   </div>
                   <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
                     <span className="block text-xl sm:text-2xl font-black text-slate-900">
-                      4.8 ★
+                      {settings.googleRating || "4.8"} ★
                     </span>
                     <span className="block text-xs font-semibold text-slate-500 mt-1">
                       Google Rating

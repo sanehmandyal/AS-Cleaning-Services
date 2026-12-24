@@ -48,6 +48,12 @@ const siteSettingsSchema = new mongoose.Schema(
         default:
           "We deploy eco-safe, non-toxic sanitizing agents that are safe for pets, children, and elderly residents. From descaling difficult bathroom salts to intensive kitchen degreasing and upholstery extraction, we clean every corner thoroughly.",
       },
+      heroImage: { type: String, default: "/images/services/home-cleaning.jpg" },
+      aboutImage: { type: String, default: "/images/services/property-cleaning.jpg" },
+      stat1Value: { type: String, default: "100%" },
+      stat1Label: { type: String, default: "Verified Staff" },
+      stat2Value: { type: String, default: "24/7" },
+      stat2Label: { type: String, default: "Support & Call" },
     },
     aboutPage: {
       bannerTitle: { type: String, default: "About A S Full Home Deep Cleaning" },
@@ -108,6 +114,18 @@ const siteSettingsSchema = new mongoose.Schema(
         question: { type: String, required: true },
         answer: { type: String, required: true },
         category: { type: String, default: "General" },
+      },
+    ],
+    transformations: [
+      {
+        title: { type: String, required: true },
+        tagline: { type: String, default: "" },
+        image: { type: String, required: true },
+        beforeText: { type: String, default: "" },
+        afterText: { type: String, default: "" },
+        serviceLink: { type: String, default: "/booking" },
+        time: { type: String, default: "1-2 Hours" },
+        highlight: { type: String, default: "Professional Deep Clean" },
       },
     ],
   },

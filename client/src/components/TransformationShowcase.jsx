@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaCheckCircle, FaPhoneAlt, FaWhatsapp, FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useSite } from "../context/SiteContext";
+import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 
 const transformations = [
   {
@@ -51,8 +53,16 @@ const transformations = [
 ];
 
 const TransformationShowcase = () => {
-  const [activeTab, setActiveTab] = useState("tank");
-  const activeItem = transformations.find((t) => t.id === activeTab) || transformations[0];
+  const { settings } = useSite();
+  const list =
+    Array.isArray(settings.transformations) && settings.transformations.length > 0
+      ? settings.transformations.map((t, idx) => ({
+          ...t,
+          id: t._id || `tr-${idx}`,
+        }))
+      : transformations;
+  const [activeTab, setActiveTab] = useState(list[0]?.id || "tank");
+  const activeItem = list.find((t) => t.id === activeTab) || list[0];
 
   return (
     <section id="transformations" className="py-16 sm:py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white relative overflow-hidden">
@@ -76,7 +86,7 @@ const TransformationShowcase = () => {
 
           {/* Tab Selector Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-8">
-            {transformations.map((item) => (
+            {list.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
@@ -108,7 +118,7 @@ const TransformationShowcase = () => {
               <div className="lg:col-span-7">
                 <div className="relative rounded-2xl overflow-hidden border-2 border-slate-700/80 shadow-2xl bg-black aspect-[16/9]">
                   <img
-                    src={activeItem.image}
+                    src={resolveMediaUrl(activeItem.image)}
                     alt={`${activeItem.title} Before and After Transformation`}
                     className="w-full h-full object-cover"
                     loading="lazy"
@@ -164,15 +174,18 @@ const TransformationShowcase = () => {
                 {/* Direct Action Buttons */}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-slate-800">
                   <a
-                    href="tel:07337434538"
+                    href={buildTelHref(settings.phone)}
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md transition-all active:scale-95"
                   >
                     <FaPhoneAlt size={11} className="text-primary" />
-                    <span>Call: 073374 34538</span>
+                    <span>Call: {settings.phone}</span>
                   </a>
 
                   <a
-                    href={`https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20saw%20your%20${encodeURIComponent(activeItem.title)}%20transformation%20and%20want%20a%20quote`}
+                    href={buildWhatsAppUrl(
+                      settings.whatsappNumber,
+                      `Hello ${settings.businessName}, I saw your ${activeItem.title} transformation and want a quote.`
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl shadow-md transition-all active:scale-95"

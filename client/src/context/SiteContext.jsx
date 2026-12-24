@@ -23,6 +23,12 @@ export const defaultSiteSettings = {
       "At A S Full Home Deep Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development.",
     aboutText2:
       "We deploy eco-safe, non-toxic sanitizing agents that are safe for pets, children, and elderly residents. From descaling difficult bathroom salts to intensive kitchen degreasing and upholstery extraction, we clean every corner thoroughly.",
+    heroImage: "/images/services/home-cleaning.jpg",
+    aboutImage: "/images/services/property-cleaning.jpg",
+    stat1Value: "100%",
+    stat1Label: "Verified Staff",
+    stat2Value: "24/7",
+    stat2Label: "Support & Call",
   },
   aboutPage: {
     bannerTitle: "About A S Full Home Deep Cleaning",
@@ -99,6 +105,7 @@ export const defaultSiteSettings = {
       category: "Hours",
     },
   ],
+  transformations: [],
 };
 
 const SiteContext = createContext({
@@ -129,6 +136,9 @@ export const SiteProvider = ({ children }) => {
               : prev.serviceAreas,
           faqs:
             Array.isArray(remote.faqs) && remote.faqs.length > 0 ? remote.faqs : prev.faqs,
+          transformations: Array.isArray(remote.transformations)
+            ? remote.transformations
+            : prev.transformations,
         }));
       }
     } catch (err) {

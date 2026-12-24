@@ -116,6 +116,9 @@ const updateSiteSettings = asyncHandler(async (req, res) => {
   if (Array.isArray(req.body.faqs)) {
     settings.faqs = req.body.faqs;
   }
+  if (Array.isArray(req.body.transformations)) {
+    settings.transformations = req.body.transformations;
+  }
 
   const updated = await settings.save();
   res.json({ success: true, data: updated });

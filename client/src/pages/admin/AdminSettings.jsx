@@ -9,15 +9,20 @@ import {
   FaUserShield,
   FaPlus,
   FaTrash,
+  FaCloudUploadAlt,
+  FaCameraRetro,
 } from "react-icons/fa";
 import { authApi } from "../../services/authApi";
 import { settingsApi } from "../../services/settingsApi";
+import { galleryApi } from "../../services/galleryApi";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 import { useAuth } from "../../context/AuthContext";
 import { useSite, defaultSiteSettings } from "../../context/SiteContext";
 
 const tabs = [
   { id: "business", label: "Business & Contact", icon: FaBuilding },
   { id: "content", label: "Homepage & About", icon: FaHome },
+  { id: "showcase", label: "Before & After", icon: FaCameraRetro },
   { id: "areas", label: "Service Areas & FAQs", icon: FaMapMarkerAlt },
   { id: "seo", label: "SEO & Social Links", icon: FaSearch },
   { id: "account", label: "Admin Account", icon: FaUserShield },
@@ -50,6 +55,7 @@ const AdminSettings = () => {
         socialLinks: { ...defaultSiteSettings.socialLinks, ...(settings.socialLinks || {}) },
         serviceAreas: settings.serviceAreas || defaultSiteSettings.serviceAreas,
         faqs: settings.faqs || defaultSiteSettings.faqs,
+        transformations: settings.transformations || [],
       });
     }
   }, [settings]);
@@ -111,6 +117,52 @@ const AdminSettings = () => {
     setSiteForm((prev) => ({
       ...prev,
       faqs: prev.faqs.filter((_, i) => i !== idx),
+    }));
+  };
+
+  const uploadDeviceImage = async (file, onUrl) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Please choose an image under 5MB");
+      return;
+    }
+    try {
+      const res = await galleryApi.uploadImage(file);
+      onUrl(res.data.data.url);
+      toast.success("Image uploaded!");
+    } catch {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        onUrl(e.target.result);
+        toast.success("Image loaded from device!");
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const addTransformation = () => {
+    setSiteForm((prev) => ({
+      ...prev,
+      transformations: [
+        ...(prev.transformations || []),
+        {
+          title: "",
+          tagline: "",
+          image: "",
+          beforeText: "",
+          afterText: "",
+          serviceLink: "/booking",
+          time: "1-2 Hours",
+          highlight: "",
+        },
+      ],
+    }));
+  };
+
+  const removeTransformation = (idx) => {
+    setSiteForm((prev) => ({
+      ...prev,
+      transformations: prev.transformations.filter((_, i) => i !== idx),
     }));
   };
 
@@ -291,6 +343,47 @@ const AdminSettings = () => {
                 className="input-field"
               />
             </div>
+
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+              <label className="input-label mb-0">Hero Photo (Upload from Device)</label>
+              {siteForm.homepage.heroImage && (
+                <img
+                  src={resolveMediaUrl(siteForm.homepage.heroImage)}
+                  alt="Hero preview"
+                  className="w-full h-40 object-cover rounded-xl border border-slate-200"
+                />
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold">
+                  <FaCloudUploadAlt size={15} />
+                  <span>Upload Hero Photo</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      uploadDeviceImage(e.target.files?.[0], (url) =>
+                        setSiteForm((prev) => ({
+                          ...prev,
+                          homepage: { ...prev.homepage, heroImage: url },
+                        }))
+                      )
+                    }
+                  />
+                </label>
+                <input
+                  value={siteForm.homepage.heroImage || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...prev.homepage, heroImage: e.target.value },
+                    })
+                  }
+                  className="input-field bg-white text-xs flex-1"
+                  placeholder="Or paste image URL"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-4 pt-4 border-t border-slate-100">
@@ -338,6 +431,102 @@ const AdminSettings = () => {
                 className="input-field"
               />
             </div>
+
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+              <label className="input-label mb-0">Specialists Section Photo (Upload from Device)</label>
+              {siteForm.homepage.aboutImage && (
+                <img
+                  src={resolveMediaUrl(siteForm.homepage.aboutImage)}
+                  alt="Specialists preview"
+                  className="w-full h-40 object-cover rounded-xl border border-slate-200"
+                />
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold">
+                  <FaCloudUploadAlt size={15} />
+                  <span>Upload Photo</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) =>
+                      uploadDeviceImage(e.target.files?.[0], (url) =>
+                        setSiteForm((prev) => ({
+                          ...prev,
+                          homepage: { ...prev.homepage, aboutImage: url },
+                        }))
+                      )
+                    }
+                  />
+                </label>
+                <input
+                  value={siteForm.homepage.aboutImage || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...siteForm.homepage, aboutImage: e.target.value },
+                    })
+                  }
+                  className="input-field bg-white text-xs flex-1"
+                  placeholder="Or paste image URL"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label className="input-label">Stat 1 Value</label>
+                <input
+                  value={siteForm.homepage.stat1Value || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...siteForm.homepage, stat1Value: e.target.value },
+                    })
+                  }
+                  className="input-field text-xs"
+                />
+              </div>
+              <div>
+                <label className="input-label">Stat 1 Label</label>
+                <input
+                  value={siteForm.homepage.stat1Label || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...siteForm.homepage, stat1Label: e.target.value },
+                    })
+                  }
+                  className="input-field text-xs"
+                />
+              </div>
+              <div>
+                <label className="input-label">Stat 2 Value</label>
+                <input
+                  value={siteForm.homepage.stat2Value || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...siteForm.homepage, stat2Value: e.target.value },
+                    })
+                  }
+                  className="input-field text-xs"
+                />
+              </div>
+              <div>
+                <label className="input-label">Stat 2 Label</label>
+                <input
+                  value={siteForm.homepage.stat2Label || ""}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      homepage: { ...siteForm.homepage, stat2Label: e.target.value },
+                    })
+                  }
+                  className="input-field text-xs"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-4 pt-4 border-t border-slate-100">
@@ -373,6 +562,130 @@ const AdminSettings = () => {
 
           <button type="submit" disabled={submitting} className="btn-primary">
             <FaSave /> {submitting ? "Saving..." : "Save Content Changes"}
+          </button>
+        </form>
+      )}
+
+      {/* Tab: Before & After Showcase */}
+      {activeTab === "showcase" && (
+        <form onSubmit={handleSiteSave} className="card p-5 sm:p-8 max-w-4xl space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="font-display font-semibold text-lg text-ink">
+                Before &amp; After Transformation Showcase
+              </h2>
+              <p className="text-xs text-slate-500">
+                Add your own real cleaning project photos from your device and describe the before/after work.
+              </p>
+            </div>
+            <button type="button" onClick={addTransformation} className="btn-secondary text-xs !py-1.5">
+              <FaPlus size={10} /> Add Project
+            </button>
+          </div>
+
+          {(siteForm.transformations || []).length === 0 ? (
+            <p className="text-xs text-slate-500 py-4">
+              No custom projects added yet. Click &ldquo;Add Project&rdquo; to upload your own photos from your device.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {siteForm.transformations.map((tr, idx) => (
+                <div key={idx} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-700">Project #{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeTransformation(idx)}
+                      className="text-red-600 hover:bg-red-50 p-1.5 rounded-lg"
+                      title="Remove project"
+                    >
+                      <FaTrash size={12} />
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      placeholder="Title (e.g. Sofa Deep Clean)"
+                      value={tr.title}
+                      onChange={(e) => {
+                        const next = [...siteForm.transformations];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setSiteForm({ ...siteForm, transformations: next });
+                      }}
+                      className="input-field bg-white text-xs"
+                    />
+                    <input
+                      placeholder="Tagline (e.g. Stain & Odor Removal)"
+                      value={tr.tagline}
+                      onChange={(e) => {
+                        const next = [...siteForm.transformations];
+                        next[idx] = { ...next[idx], tagline: e.target.value };
+                        setSiteForm({ ...siteForm, transformations: next });
+                      }}
+                      className="input-field bg-white text-xs"
+                    />
+                    <input
+                      placeholder="Before Condition"
+                      value={tr.beforeText}
+                      onChange={(e) => {
+                        const next = [...siteForm.transformations];
+                        next[idx] = { ...next[idx], beforeText: e.target.value };
+                        setSiteForm({ ...siteForm, transformations: next });
+                      }}
+                      className="input-field bg-white text-xs"
+                    />
+                    <input
+                      placeholder="After Result"
+                      value={tr.afterText}
+                      onChange={(e) => {
+                        const next = [...siteForm.transformations];
+                        next[idx] = { ...next[idx], afterText: e.target.value };
+                        setSiteForm({ ...siteForm, transformations: next });
+                      }}
+                      className="input-field bg-white text-xs"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {tr.image && (
+                      <img
+                        src={resolveMediaUrl(tr.image)}
+                        alt={tr.title || "Preview"}
+                        className="w-16 h-12 rounded-lg object-cover border border-slate-200"
+                      />
+                    )}
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold">
+                      <FaCloudUploadAlt size={14} />
+                      <span>Upload Photo</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) =>
+                          uploadDeviceImage(e.target.files?.[0], (url) => {
+                            const next = [...siteForm.transformations];
+                            next[idx] = { ...next[idx], image: url };
+                            setSiteForm((prev) => ({ ...prev, transformations: next }));
+                          })
+                        }
+                      />
+                    </label>
+                    <input
+                      placeholder="Image URL"
+                      value={tr.image}
+                      onChange={(e) => {
+                        const next = [...siteForm.transformations];
+                        next[idx] = { ...next[idx], image: e.target.value };
+                        setSiteForm({ ...siteForm, transformations: next });
+                      }}
+                      className="input-field bg-white text-xs flex-1"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <button type="submit" disabled={submitting} className="btn-primary">
+            <FaSave /> {submitting ? "Saving..." : "Save Showcase Projects"}
           </button>
         </form>
       )}
