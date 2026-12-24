@@ -614,6 +614,123 @@ export const verifiedServices = [
     ],
     relatedSlugs: ["bathroom-cleaning", "office-cleaning", "deep-cleaning"],
   },
+  {
+    _id: "srv-carpet-cleaning",
+    id: "carpet-cleaning",
+    slug: "carpet-cleaning",
+    title: "Carpet Cleaning",
+    shortDescription: "Deep carpet vacuuming, hot-water extraction shampooing, spot stain removal, and odor elimination.",
+    description: "Revitalize residential and commercial carpets with high-suction extraction, fabric-safe shampooing, and allergen removal across Gurugram homes and offices.",
+    icon: "FaBroom",
+    image: "/images/services/carpet-cleaning.jpg",
+    price: 0,
+    priceUnit: "starting at",
+    duration: "1-2 hours",
+    features: [
+      "HEPA dry vacuuming to remove embedded grit and dust",
+      "Deep fiber shampooing and spot stain treatment",
+      "High-suction water extraction for fast drying",
+      "Pet hair, allergen, and odor neutralization",
+    ],
+    included: [
+      "Living room, bedroom, and office carpets",
+      "Area rugs and runner mats",
+      "Spot stain pre-treatment and deodorizing",
+    ],
+    excluded: [
+      "Antique silk rug dry-cleaning requiring off-site immersion",
+    ],
+    process: [
+      { step: 1, title: "Dry Debris Vacuuming", desc: "Lifting surface dust, pet hair, and dry grit from carpet pile." },
+      { step: 2, title: "Spot & Stain Pre-Spray", desc: "Targeted treatment for tea, coffee, food, and traffic lane stains." },
+      { step: 3, title: "Injection-Extraction Wash", desc: "Deep shampoo agitation and high-suction moisture extraction." },
+    ],
+    faqs: [
+      {
+        question: "How long does a carpet take to dry after cleaning?",
+        answer: "With our high-suction extraction vacuuming, carpets typically dry within 3 to 5 hours under normal room ventilation.",
+      },
+    ],
+    relatedSlugs: ["sofa-cleaning", "mattress-cleaning", "deep-cleaning"],
+  },
+  {
+    _id: "srv-mattress-cleaning",
+    id: "mattress-cleaning",
+    slug: "mattress-cleaning",
+    title: "Pillow & Mattress Dry Cleaning",
+    shortDescription: "Deep dry cleaning, dust-mite extraction, sanitization, and stain removal for mattresses and pillows.",
+    description: "Keep your sleeping environment fresh and allergen-free with specialized pillow and mattress dry cleaning, steam sanitization, and stain treatment in Gurugram.",
+    icon: "FaHome",
+    image: "/images/services/mattress-cleaning.jpg",
+    price: 0,
+    priceUnit: "starting at",
+    duration: "1-2 hours",
+    features: [
+      "High-suction dust mite & dead skin extraction",
+      "Low-moisture dry foam shampooing for mattresses and pillows",
+      "Sweat stain & odor neutralization",
+      "Non-toxic sanitization safe for kids and sensitive skin",
+    ],
+    included: [
+      "Single, queen, and king size mattresses (both sides)",
+      "Sleeping pillows and bolster cushions",
+      "Upholstered bed headboard wiping",
+    ],
+    excluded: [
+      "Structural spring or foam replacement",
+    ],
+    process: [
+      { step: 1, title: "Deep Vacuum Extraction", desc: "Removing fine dust, allergens, and mites from both mattress faces." },
+      { step: 2, title: "Dry-Foam Stain Treatment", desc: "Low-moisture foam lifting stains without soaking the inner core." },
+      { step: 3, title: "Sanitization & Deodorizing", desc: "Fresh, hygienic finishing ready for same-day use." },
+    ],
+    faqs: [
+      {
+        question: "Can I sleep on the mattress the same night?",
+        answer: "Yes! Because we use low-moisture dry-foam extraction, mattresses dry quickly and are ready for use the same day.",
+      },
+    ],
+    relatedSlugs: ["sofa-cleaning", "carpet-cleaning", "home-cleaning"],
+  },
+  {
+    _id: "srv-chair-restoration",
+    id: "chair-restoration",
+    slug: "chair-restoration",
+    title: "Dining Chair Restoration",
+    shortDescription: "Deep upholstery cleaning, stain removal, and frame polishing to restore dining and office chairs.",
+    description: "Restore stained, dull dining chairs and cushioned seating with fabric-safe shampoo extraction, grease spot removal, and wood or metal frame detailing.",
+    icon: "FaCouch",
+    image: "/images/services/chair-restoration.jpg",
+    price: 0,
+    priceUnit: "starting at",
+    duration: "1-2 hours",
+    features: [
+      "Deep fabric and leatherette cushion shampooing",
+      "Food, oil, and beverage stain removal",
+      "Wood and metal chair frame polishing",
+      "Odor neutralization and quick drying",
+    ],
+    included: [
+      "Dining table chair sets (4, 6, or 8+ chairs)",
+      "Upholstered accent chairs and office task chairs",
+      "Cushion extraction and frame wipe-down",
+    ],
+    excluded: [
+      "Carpentry re-upholstery or broken leg welding",
+    ],
+    process: [
+      { step: 1, title: "Fabric Inspection & Vacuuming", desc: "Checking fabric type and lifting crumbs and dust from seams." },
+      { step: 2, title: "Spot Degreasing & Shampoo", desc: "Treating food spills and high-touch headrest/armrest grime." },
+      { step: 3, title: "Extraction & Frame Polish", desc: "Moisture extraction and wiping down wooden or metal legs." },
+    ],
+    faqs: [
+      {
+        question: "Do you clean both fabric and leatherette dining chairs?",
+        answer: "Yes, we use pH-neutral leatherette conditioners for faux/real leather chairs and gentle extraction shampoo for fabric chairs.",
+      },
+    ],
+    relatedSlugs: ["sofa-cleaning", "carpet-cleaning", "home-cleaning"],
+  },
 ];
 
 // Helper to find a service by slug or id

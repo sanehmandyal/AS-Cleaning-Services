@@ -7,7 +7,7 @@ const siteSettingsSchema = new mongoose.Schema(
     tagline: { type: String, default: "Clean Spaces • Healthy Lives" },
     phone: { type: String, default: "073374 34538" },
     whatsappNumber: { type: String, default: "917337434538" },
-    email: { type: String, default: "" },
+    email: { type: String, default: "mdonlineservise786@gmail.com" },
     address: {
       type: String,
       default: "Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003",
@@ -94,8 +94,14 @@ const siteSettingsSchema = new mongoose.Schema(
       },
     },
     socialLinks: {
-      facebook: { type: String, default: "" },
-      instagram: { type: String, default: "" },
+      facebook: {
+        type: String,
+        default: "https://www.facebook.com/profile.php?id=61573370481076",
+      },
+      instagram: {
+        type: String,
+        default: "https://www.instagram.com/itz_sarkar_58/",
+      },
       twitter: { type: String, default: "" },
       linkedin: { type: String, default: "" },
       youtube: { type: String, default: "" },

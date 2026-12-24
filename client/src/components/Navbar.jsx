@@ -93,6 +93,41 @@ const serviceDropdownItems = [
     icon: FaBuilding,
     tag: "Turnover",
   },
+  {
+    slug: "office-cleaning",
+    label: "Office Cleaning",
+    desc: "Workstations, cabins & restrooms",
+    icon: FaBuilding,
+    tag: "Commercial",
+  },
+  {
+    slug: "glass-cleaning",
+    label: "Window & Glass Cleaning",
+    desc: "Streak-free windows & partitions",
+    icon: FaBroom,
+    tag: "Crystal",
+  },
+  {
+    slug: "carpet-cleaning",
+    label: "Carpet Cleaning",
+    desc: "Deep extraction & stain removal",
+    icon: FaBroom,
+    tag: "Extraction",
+  },
+  {
+    slug: "mattress-cleaning",
+    label: "Pillow & Mattress Dry Clean",
+    desc: "Dust-mite removal & sanitization",
+    icon: FaHome,
+    tag: "Hygiene",
+  },
+  {
+    slug: "chair-restoration",
+    label: "Dining Chair Restoration",
+    desc: "Cushion shampoo & frame polish",
+    icon: FaCouch,
+    tag: "Restore",
+  },
 ];
 
 // Interactive Features & Resources Dropdown

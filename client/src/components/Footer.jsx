@@ -63,20 +63,24 @@ const Footer = () => {
             </p>
             <div className="flex items-center gap-2.5 pt-2">
               {[
-                { icon: FaFacebookF, href: "#", label: "Facebook" },
-                { icon: FaTwitter, href: "#", label: "Twitter" },
-                { icon: FaInstagram, href: "#", label: "Instagram" },
-                { icon: FaLinkedinIn, href: "#", label: "LinkedIn" },
-              ].map((s, idx) => (
-                <a
-                  key={idx}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:bg-primary hover:text-white flex items-center justify-center text-xs transition-colors"
-                >
-                  <s.icon />
-                </a>
-              ))}
+                { icon: FaFacebookF, href: settings.socialLinks?.facebook, label: "Facebook" },
+                { icon: FaInstagram, href: settings.socialLinks?.instagram, label: "Instagram" },
+                { icon: FaTwitter, href: settings.socialLinks?.twitter, label: "Twitter" },
+                { icon: FaLinkedinIn, href: settings.socialLinks?.linkedin, label: "LinkedIn" },
+              ]
+                .filter((s) => Boolean(s.href && s.href !== "#"))
+                .map((s, idx) => (
+                  <a
+                    key={idx}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:bg-primary hover:text-white flex items-center justify-center text-xs transition-colors"
+                  >
+                    <s.icon />
+                  </a>
+                ))}
             </div>
           </div>
 
@@ -178,6 +182,17 @@ const Footer = () => {
                   WhatsApp Booking: {settings.phone}
                 </a>
               </li>
+              {settings.email && (
+                <li className="flex items-center gap-3">
+                  <FaEnvelope className="text-primary shrink-0" />
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="hover:text-white transition-colors break-all"
+                  >
+                    {settings.email}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-primary mt-0.5 shrink-0" />
                 <span>{settings.address}</span>

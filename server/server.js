@@ -189,6 +189,83 @@ const ensureInitialData = async () => {
       console.log(`✅ Default services seeded (${defaultServices.length} items)`);
     }
 
+    // Non-destructively add any missing specialized services if not already present in DB
+    const additionalServices = [
+      {
+        title: "Office Cleaning",
+        slug: "office-cleaning",
+        icon: "FaBuilding",
+        shortDescription: "Commercial office deep cleaning for workstations, conference rooms, glass partitions, carpets, and restrooms.",
+        description: "Our commercial office cleaning service keeps Gurugram workplaces hygienic, dust-free, and welcoming across workstations, glass cabins, pantry areas, and restrooms.",
+        image: "/images/services/office-cleaning.jpg",
+        price: 0,
+        priceUnit: "starting at",
+        duration: "2-5 hours",
+        features: ["Workstation & desk sanitization", "Glass partition wiping", "Restroom & pantry descaling"],
+        isActive: true,
+      },
+      {
+        title: "Window & Glass Cleaning",
+        slug: "glass-cleaning",
+        icon: "FaSprayCan",
+        shortDescription: "Streak-free window glass, balcony railing glass, shower enclosure, and office partition cleaning.",
+        description: "Restore crystal clarity to residential windows, sliding balcony doors, shower glass partitions, mirrors, and commercial glass panels.",
+        image: "/images/services/glass-cleaning.jpg",
+        price: 0,
+        priceUnit: "starting at",
+        duration: "1-3 hours",
+        features: ["Hard-water stain removal", "Window track vacuuming", "Streak-free squeegee finish"],
+        isActive: true,
+      },
+      {
+        title: "Carpet Cleaning",
+        slug: "carpet-cleaning",
+        icon: "FaBroom",
+        shortDescription: "Deep carpet vacuuming, hot-water extraction shampooing, spot stain removal, and odor elimination.",
+        description: "Revitalize residential and commercial carpets with high-suction extraction, fabric-safe shampooing, and allergen removal.",
+        image: "/images/services/carpet-cleaning.jpg",
+        price: 0,
+        priceUnit: "starting at",
+        duration: "1-2 hours",
+        features: ["HEPA dry vacuuming", "Spot stain pre-treatment", "High-suction extraction wash"],
+        isActive: true,
+      },
+      {
+        title: "Pillow & Mattress Dry Cleaning",
+        slug: "mattress-cleaning",
+        icon: "FaHome",
+        shortDescription: "Deep dry cleaning, dust-mite extraction, sanitization, and stain removal for mattresses and pillows.",
+        description: "Keep your sleeping environment fresh and allergen-free with specialized pillow and mattress dry cleaning, steam sanitization, and stain treatment.",
+        image: "/images/services/mattress-cleaning.jpg",
+        price: 0,
+        priceUnit: "starting at",
+        duration: "1-2 hours",
+        features: ["Dust mite & allergen extraction", "Low-moisture dry-foam shampoo", "Odor & sweat stain treatment"],
+        isActive: true,
+      },
+      {
+        title: "Dining Chair Restoration",
+        slug: "chair-restoration",
+        icon: "FaCouch",
+        shortDescription: "Deep upholstery cleaning, stain removal, and frame polishing to restore dining and office chairs.",
+        description: "Restore stained, dull dining chairs and cushioned seating with fabric-safe shampoo extraction, grease spot removal, and frame polishing.",
+        image: "/images/services/chair-restoration.jpg",
+        price: 0,
+        priceUnit: "starting at",
+        duration: "1-2 hours",
+        features: ["Fabric & leatherette cushion shampooing", "Food & grease spot removal", "Wood & metal frame polish"],
+        isActive: true,
+      },
+    ];
+
+    for (const srv of additionalServices) {
+      const exists = await Service.findOne({ slug: srv.slug });
+      if (!exists) {
+        await Service.create(srv);
+        console.log(`✅ Added missing service: ${srv.title}`);
+      }
+    }
+
     // 3. Default Testimonials
     const testimonialCount = await Testimonial.countDocuments();
     if (testimonialCount === 0) {

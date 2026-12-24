@@ -9,6 +9,7 @@ export const buildLocalBusinessSchema = () => {
     "@id": `${BASE_URL}/#organization`,
     url: BASE_URL,
     telephone: "+91-7337434538",
+    email: "mdonlineservise786@gmail.com",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
@@ -46,6 +47,8 @@ export const buildLocalBusinessSchema = () => {
     ],
     sameAs: [
       "https://wa.me/917337434538",
+      "https://www.facebook.com/profile.php?id=61573370481076",
+      "https://www.instagram.com/itz_sarkar_58/",
       "https://as-full-home.grexa.site/",
     ],
   };
@@ -118,6 +121,7 @@ export const buildCityLocalBusinessSchema = (city) => {
     "@id": `${canonicalUrl}/#organization`,
     url: canonicalUrl,
     telephone: "+91-7337434538",
+    email: "mdonlineservise786@gmail.com",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",

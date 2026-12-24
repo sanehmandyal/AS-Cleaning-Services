@@ -95,6 +95,23 @@ const Contact = () => {
               </div>
             </div>
 
+            {settings.email && (
+              <div className="card p-5 flex items-start gap-4 hover:shadow-md transition-all">
+                <span className="w-10 h-10 rounded-lg bg-sky-50 text-primary flex items-center justify-center shrink-0">
+                  <FaEnvelope />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Email Address</h3>
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="text-xs font-semibold text-slate-700 hover:text-primary transition-colors break-all"
+                  >
+                    {settings.email}
+                  </a>
+                </div>
+              </div>
+            )}
+
             <div className="card p-5 flex items-start gap-4 hover:shadow-md transition-all">
               <span className="w-10 h-10 rounded-lg bg-emerald-50 text-[#16A34A] flex items-center justify-center shrink-0 text-base">
                 <FaMapMarkerAlt />
