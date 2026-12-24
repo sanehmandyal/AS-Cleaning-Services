@@ -32,7 +32,12 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Inter", "system-ui", "sans-serif"],
+        display: ["Poppins", "Inter", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        "2xs": "0 1px 2px 0 rgba(15, 23, 42, 0.03)",
+        xs: "0 1px 3px 0 rgba(15, 23, 42, 0.06)",
+        card: "0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
       },
       borderRadius: {
         xl2: "1rem",
