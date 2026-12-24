@@ -34,11 +34,8 @@ const Locations = () => {
 
     const matchesState =
       selectedState === "all" ||
-      (selectedState === "haryana" && loc.state === "Haryana") ||
-      (selectedState === "punjab" && loc.state === "Punjab") ||
-      (selectedState === "himachal" && loc.state === "Himachal Pradesh") ||
-      (selectedState === "tricity" &&
-        (loc.region === "Tricity" || loc.state === "Chandigarh (UT)" || loc.state === "Haryana"));
+      (selectedState === "gurugram" && (loc.slug === "gurugram" || loc.slug === "samaspur")) ||
+      (selectedState === "haryana" && loc.slug === "haryana");
 
     return matchesSearch && matchesState;
   });
@@ -51,11 +48,11 @@ const Locations = () => {
   return (
     <>
       <SEOHead
-        title="Service Areas & Locations | A S Full Home Deep Cleaning (Gurugram, Haryana, Ludhiana, Punjab, Amb, Una)"
-        description="Discover all service locations covered by A S Full Home Deep Cleaning. Professional home & office deep cleaning in Gurugram, Haryana, Ludhiana, Punjab, Amb, Una & more. Call 073374 34538."
-        canonicalUrl="https://as-cleaning-services.vercel.app/locations"
+        title="Service Areas & Locations | A S Full Home Deep Cleaning (Haryana, Gurugram, Samaspur)"
+        description="Discover service locations covered by A S Full Home Deep Cleaning in Haryana, Gurugram, and Samaspur (Sector 57). Call 073374 34538."
+        canonicalPath="/locations"
         structuredData={[buildBreadcrumbSchema(breadcrumbs)]}
-        keywords="cleaning services gurugram, cleaning services haryana, cleaning services ludhiana, cleaning services punjab, cleaning services amb, cleaning services una"
+        keywords="cleaning services gurugram, cleaning services samaspur, cleaning services haryana, sector 57 gurugram deep cleaning"
       />
 
       <div className="bg-slate-50 min-h-screen">
@@ -67,7 +64,7 @@ const Locations = () => {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
             <div className="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 border border-sky-400/30 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4 backdrop-blur-xs">
               <FaMapMarkerAlt className="text-sky-400" />
-              <span>Expanding Coverage Across Punjab, Himachal & Tricity</span>
+              <span>Serving Haryana, Gurugram &amp; Samaspur</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
@@ -86,7 +83,7 @@ const Locations = () => {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search city, sector, or colony (e.g. Gurugram, Sector 57, Haryana, Ludhiana, Amb, Una...)"
+                  placeholder="Search area or sector (e.g. Gurugram, Samaspur, Sector 57, Haryana...)"
                   className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder:text-slate-400 text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
@@ -101,7 +98,17 @@ const Locations = () => {
                       : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
                   }`}
                 >
-                  All Regions ({locationsList.length})
+                  All Locations ({locationsList.length})
+                </button>
+                <button
+                  onClick={() => setSelectedState("gurugram")}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    selectedState === "gurugram"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  Gurugram &amp; Samaspur
                 </button>
                 <button
                   onClick={() => setSelectedState("haryana")}
@@ -111,37 +118,7 @@ const Locations = () => {
                       : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
                   }`}
                 >
-                  Haryana (Gurugram & State)
-                </button>
-                <button
-                  onClick={() => setSelectedState("punjab")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    selectedState === "punjab"
-                      ? "bg-primary text-white shadow-xs"
-                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  Punjab (Ludhiana & State)
-                </button>
-                <button
-                  onClick={() => setSelectedState("himachal")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    selectedState === "himachal"
-                      ? "bg-primary text-white shadow-xs"
-                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  Himachal Pradesh (Amb & Una)
-                </button>
-                <button
-                  onClick={() => setSelectedState("tricity")}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    selectedState === "tricity"
-                      ? "bg-primary text-white shadow-xs"
-                      : "bg-slate-800/80 text-slate-300 hover:bg-slate-700"
-                  }`}
-                >
-                  Tricity (Chandigarh, Mohali, Zirakpur)
+                  Haryana Statewide
                 </button>
               </div>
             </div>

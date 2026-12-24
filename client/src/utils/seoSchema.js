@@ -25,11 +25,8 @@ export const buildLocalBusinessSchema = () => {
     },
     areaServed: [
       { "@type": "City", name: "Gurugram" },
+      { "@type": "Place", name: "Samaspur" },
       { "@type": "State", name: "Haryana" },
-      { "@type": "City", name: "Ludhiana" },
-      { "@type": "State", name: "Punjab" },
-      { "@type": "City", name: "Amb" },
-      { "@type": "City", name: "Una" },
     ],
     openingHoursSpecification: [
       {
@@ -71,9 +68,8 @@ export const buildServiceSchema = (service) => {
     },
     areaServed: [
       { "@type": "City", name: "Gurugram" },
+      { "@type": "Place", name: "Samaspur" },
       { "@type": "State", name: "Haryana" },
-      { "@type": "City", name: "Ludhiana" },
-      { "@type": "State", name: "Punjab" },
     ],
     url: canonicalUrl,
     image: service.image?.startsWith("http")

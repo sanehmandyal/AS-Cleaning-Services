@@ -486,7 +486,7 @@ const Navbar = () => {
 
                       <div className="mt-3 pt-3 border-t border-slate-100 bg-slate-50/70 -mx-4 -mb-4 p-3 rounded-b-2xl flex items-center justify-between text-xs text-slate-600">
                         <span className="font-medium text-[11px]">
-                          Doorstep service across Haryana, Punjab, HP &amp; NCR
+                          Doorstep service in Gurugram, Samaspur &amp; Haryana
                         </span>
                         <Link
                           to="/locations"

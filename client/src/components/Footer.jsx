@@ -203,7 +203,7 @@ const Footer = () => {
                 Service Locations & Cities We Serve
               </h5>
               <p className="text-[11px] text-slate-400 mt-0.5">
-                Doorstep professional home, office, sofa, kitchen, bathroom &amp; water tank cleaning across Haryana, Punjab &amp; Himachal
+                Doorstep professional home, office, sofa, kitchen, bathroom &amp; deep cleaning across Haryana, Gurugram &amp; Samaspur
               </p>
             </div>
             <Link

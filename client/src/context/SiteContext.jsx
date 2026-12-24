@@ -52,16 +52,24 @@ export const defaultSiteSettings = {
     {
       name: "Gurugram (Sector 57 HQ)",
       state: "Haryana",
-      region: "Delhi NCR",
+      region: "Gurugram NCR",
       areasText:
         "Samaspur Tigra Rd, Sector 57, Sushant Lok, Golf Course Road, Sohna Road, DLF Phase 1-5, Nirvana Country",
+      isActive: true,
+    },
+    {
+      name: "Samaspur",
+      state: "Haryana",
+      region: "Sector 57, Gurugram",
+      areasText:
+        "Samaspur Tigra Rd, Block F Sector 57, Tigra, Wazirabad, Mayfield Garden, Artemis Hospital Road",
       isActive: true,
     },
     {
       name: "Haryana",
       state: "Haryana",
       region: "Haryana Statewide",
-      areasText: "Gurugram, Manesar, Faridabad, Panchkula, Ambala, Karnal, Panipat",
+      areasText: "Gurugram, Samaspur, Manesar, Faridabad, Panchkula, Ambala, Karnal, Panipat",
       isActive: true,
     },
   ],

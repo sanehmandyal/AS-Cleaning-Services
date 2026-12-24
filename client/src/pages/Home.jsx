@@ -821,7 +821,7 @@ const Home = () => {
                       Looking for reliable home and office deep cleaning in Gurugram, Haryana? A S Full Home Deep Cleaning (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
                     </p>
                     <p>
-                      Serving Gurugram, Haryana, Ludhiana, Punjab, Amb, Una, and all surrounding areas — Open 24 hours, 7 days a week.
+                      Serving Gurugram, Samaspur (Sector 57), and across Haryana — Open 24 hours, 7 days a week.
                     </p>
                   </div>
 
