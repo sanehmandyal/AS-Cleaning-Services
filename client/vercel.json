@@ -45,5 +45,10 @@
       ]
     }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "rewrites": [
+    {
+      "source": "/((?!assets/|images/|uploads/|favicon\\.|sitemap\\.xml|robots\\.txt).*)",
+      "destination": "/"
+    }
+  ]
 }
