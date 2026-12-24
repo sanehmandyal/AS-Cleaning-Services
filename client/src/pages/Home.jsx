@@ -228,31 +228,31 @@ const whyChooseUsFeatures = [
   },
 ];
 
-// Authentic Client Feedback (Image 5 from previous batch)
+// Actual Google Maps Reviews for A S Full Home Deep Cleaning (Gurugram)
 const googleReviews = [
   {
-    initials: "VH",
+    initials: "GR",
     initialBg: "bg-sky-100 text-sky-800",
-    name: "Verified Homeowner",
-    role: "Water Tank Cleaning",
+    name: "Google Maps Reviewer",
+    role: "Full Home Deep Cleaning",
     rating: 5,
-    text: "Excellent job. I had them clean my water tank, and they cleaned it very thoroughly. I would recommend their service.",
+    text: "Deep cleaning service nice work as home deep cleaning service",
   },
   {
-    initials: "SC",
+    initials: "GC",
     initialBg: "bg-emerald-100 text-emerald-800",
-    name: "Satisfied Client",
-    role: "Water Tank Cleaning & Care",
+    name: "Google Maps Reviewer",
+    role: "Home & Office Deep Cleaning",
     rating: 5,
-    text: "Nice work water tank clean and service very low prices",
+    text: "Really appreciate their hard work, dedication, and attention to detail.",
   },
   {
-    initials: "LC",
+    initials: "VH",
     initialBg: "bg-indigo-100 text-indigo-800",
-    name: "Local Customer",
-    role: "Full Deep Cleaning",
+    name: "Google Maps Reviewer",
+    role: "Verified Google Client",
     rating: 5,
-    text: "Very good service man and perfect work",
+    text: "Had a great experience",
   },
 ];
 
@@ -373,11 +373,21 @@ const Home = () => {
       })
       .catch(() => {});
 
-    // 2. Fetch live testimonials from database
+    // 2. Fetch live testimonials from database (skip legacy water-tank seed defaults)
     testimonialApi
       .getAll()
       .then((res) => {
         if (res.data?.data && res.data.data.length > 0) {
+          const legacySeedMessages = [
+            "Nice work water tank clean and service very low prices",
+            "Excellent job. I had them clean my water tank, and they cleaned it very thoroughly. I would recommend their service.",
+            "Very good service man and perfect work",
+          ];
+          const nonLegacy = res.data.data.filter(
+            (t) => !legacySeedMessages.includes((t.message || "").trim())
+          );
+          if (nonLegacy.length === 0) return;
+
           const colors = [
             "bg-sky-100 text-sky-800",
             "bg-emerald-100 text-emerald-800",
@@ -385,7 +395,7 @@ const Home = () => {
             "bg-amber-100 text-amber-800",
             "bg-purple-100 text-purple-800",
           ];
-          const formatted = res.data.data.map((t, idx) => {
+          const formatted = nonLegacy.map((t, idx) => {
             const initials = t.name
               .split(" ")
               .map((w) => w[0])
@@ -644,7 +654,7 @@ const Home = () => {
             {/* Google Rating Box */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 w-fit">
               <span className="text-3xl sm:text-4xl font-black text-slate-900">
-                4.8
+                {settings.googleRating || "4.8"}
               </span>
               <div>
                 <div className="flex items-center text-amber-400 text-sm mb-1">
@@ -653,7 +663,7 @@ const Home = () => {
                   ))}
                 </div>
                 <span className="text-xs font-semibold text-slate-500">
-                  Based on 60 Google Reviews
+                  Based on {settings.googleReviewsCount || "60"} Google Reviews
                 </span>
               </div>
             </div>
@@ -710,13 +720,13 @@ const Home = () => {
           {/* See All Google Reviews CTA Button */}
           <div className="text-center mt-10">
             <a
-              href="https://www.google.com/search?q=AS+Cleaning+Services"
+              href="https://www.google.com/search?q=A+S+Full+Home+Deep+Cleaning&kgmid=/g/11z9fs29tn"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl border border-slate-300 shadow-sm transition-all hover:scale-[1.02]"
             >
               <FaExternalLinkAlt size={12} className="text-slate-400" />
-              <span>See All 13 Google Reviews</span>
+              <span>See All {settings.googleReviewsCount || "60"} Google Reviews</span>
             </a>
           </div>
 

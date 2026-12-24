@@ -17,25 +17,26 @@ export const Logo = ({ variant = "dark", size = "normal", showTagline = true, to
   const isLight = variant === "light";
   
   const content = (
-    <div className="flex items-center gap-2 sm:gap-2.5 select-none group">
+    <div className="flex items-center gap-2 sm:gap-2.5 select-none group min-w-0">
       <div className="relative shrink-0 transition-transform duration-300 group-hover:scale-105">
         <LogoIcon className={size === "large" ? "w-12 h-12 sm:w-14 sm:h-14" : size === "small" ? "w-8 h-8 sm:w-9 sm:h-9" : "w-9 h-9 sm:w-11 sm:h-11"} />
       </div>
-      <div className="flex flex-col justify-center leading-none">
+      <div className="flex flex-col justify-center leading-none min-w-0">
         <span
-          className={`font-display font-extrabold tracking-tight ${
+          className={`font-display font-extrabold tracking-tight truncate ${
             size === "large"
-              ? "text-xl sm:text-2xl"
+              ? "text-lg sm:text-2xl"
               : size === "small"
-              ? "text-sm sm:text-base"
-              : "text-base sm:text-lg lg:text-xl"
+              ? "text-xs sm:text-base"
+              : "text-sm sm:text-lg lg:text-xl"
           } ${isLight ? "text-white" : "text-[#0F172A]"}`}
         >
-          AS <span className="text-[#0284C7]">CLEANING SERVICES</span>
+          AS <span className="text-[#0284C7]">CLEANING</span>
+          <span className="hidden sm:inline text-[#0284C7]"> SERVICES</span>
         </span>
         {showTagline && (
           <span
-            className={`font-semibold tracking-[0.18em] uppercase mt-0.5 ${
+            className={`hidden sm:block font-semibold tracking-[0.18em] uppercase mt-0.5 ${
               size === "large" ? "text-[8.5px] sm:text-[10px]" : "text-[7.5px] sm:text-[8.5px]"
             } ${isLight ? "text-sky-300" : "text-[#0284C7]"}`}
           >

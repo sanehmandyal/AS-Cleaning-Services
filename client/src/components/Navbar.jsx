@@ -676,17 +676,20 @@ const Navbar = () => {
             </div>
 
             {/* Mobile / Tablet Action Bar */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
               <a
-                href="tel:07337434538"
+                href={buildTelHref(settings.phone)}
                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-xs"
                 aria-label="Call Dispatch"
-                title="Call 073374 34538"
+                title={`Call ${settings.phone}`}
               >
                 <FaPhoneAlt size={12} className="text-sky-400" />
               </a>
               <a
-                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning"
+                href={buildWhatsAppUrl(
+                  settings.whatsappNumber,
+                  `Hello ${settings.businessName}, I am interested in your cleaning services.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#16A34A] text-white hover:bg-[#15803D] transition-colors shadow-xs"
@@ -696,9 +699,11 @@ const Navbar = () => {
                 <FaWhatsapp size={15} />
               </a>
               <button
+                type="button"
                 className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:text-primary transition-colors text-base"
                 onClick={() => setOpen(true)}
                 aria-label="Open navigation menu"
+                aria-expanded={open}
               >
                 <FaBars />
               </button>
@@ -709,29 +714,20 @@ const Navbar = () => {
 
       {/* Mobile Drawer (Portaled to document.body) */}
       {typeof document !== "undefined" &&
+        open &&
         createPortal(
-          <AnimatePresence>
-            {open && (
-              <div className="fixed inset-0 z-[99999] lg:hidden">
-                {/* Backdrop Overlay */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
-                  onClick={() => setOpen(false)}
-                />
+          <div className="fixed inset-0 z-[99999] lg:hidden">
+            {/* Backdrop Overlay */}
+            <div
+              className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+            />
 
-                {/* Sliding Drawer Panel */}
-                <motion.div
-                  initial={{ x: "100%" }}
-                  animate={{ x: 0 }}
-                  exit={{ x: "100%" }}
-                  transition={{ type: "spring", damping: 28, stiffness: 260 }}
-                  className="fixed right-0 top-0 bottom-0 h-full w-[88vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-y-auto z-10"
-                  onClick={(e) => e.stopPropagation()}
-                >
+            {/* Sliding Drawer Panel */}
+            <div
+              className="fixed right-0 top-0 bottom-0 h-[100dvh] w-[88vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-y-auto overscroll-contain z-10"
+              onClick={(e) => e.stopPropagation()}
+            >
                   <div className="p-5 sm:p-6">
                     <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-4">
                       <Logo size="small" showTagline={false} />
@@ -906,6 +902,22 @@ const Navbar = () => {
                         )}
                       </div>
 
+                      {/* Gallery */}
+                      <NavLink
+                        to="/gallery"
+                        onClick={() => setOpen(false)}
+                        className={({ isActive }) =>
+                          `text-sm font-semibold py-2.5 px-3.5 rounded-lg transition-colors flex items-center justify-between ${
+                            isActive
+                              ? "bg-sky-50 text-primary font-bold"
+                              : "text-slate-700 hover:bg-slate-50"
+                          }`
+                        }
+                      >
+                        <span>Our Work &amp; Gallery</span>
+                        <FaArrowRight size={10} className="text-slate-300" />
+                      </NavLink>
+
                       {/* About */}
                       <NavLink
                         to="/about"
@@ -943,13 +955,16 @@ const Navbar = () => {
                   {/* Mobile Footer CTAs */}
                   <div className="p-5 sm:p-6 pt-4 border-t border-slate-100 flex flex-col gap-2.5 bg-slate-50/60 mt-auto">
                     <a
-                      href="tel:07337434538"
+                      href={buildTelHref(settings.phone)}
                       className="flex items-center justify-center gap-2 bg-slate-900 text-white font-semibold py-2.5 rounded-lg text-sm shadow-xs"
                     >
-                      <FaPhoneAlt size={12} className="text-sky-400" /> Call: 073374 34538
+                      <FaPhoneAlt size={12} className="text-sky-400" /> Call: {settings.phone}
                     </a>
                     <a
-                      href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning"
+                      href={buildWhatsAppUrl(
+                        settings.whatsappNumber,
+                        `Hello ${settings.businessName}, I am interested in your cleaning services.`
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 bg-[#16A34A] text-white font-semibold py-2.5 rounded-lg text-sm shadow-xs"
@@ -964,10 +979,8 @@ const Navbar = () => {
                       Get a Free Quote
                     </Link>
                   </div>
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>,
+                </div>
+              </div>,
           document.body
         )}
     </>

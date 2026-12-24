@@ -194,24 +194,24 @@ const ensureInitialData = async () => {
     if (testimonialCount === 0) {
       const defaultTestimonials = [
         {
-          name: "Verified Homeowner",
-          role: "Water Tank Cleaning",
+          name: "Google Maps Reviewer",
+          role: "Full Home Deep Cleaning",
           rating: 5,
-          message: "Excellent job. I had them clean my water tank, and they cleaned it very thoroughly. I would recommend their service.",
+          message: "Deep cleaning service nice work as home deep cleaning service",
           isApproved: true,
         },
         {
-          name: "Satisfied Client",
-          role: "Water Tank Cleaning & Care",
+          name: "Google Maps Reviewer",
+          role: "Home & Office Deep Cleaning",
           rating: 5,
-          message: "Nice work water tank clean and service very low prices",
+          message: "Really appreciate their hard work, dedication, and attention to detail.",
           isApproved: true,
         },
         {
-          name: "Local Customer",
-          role: "Full Deep Cleaning",
+          name: "Google Maps Reviewer",
+          role: "Verified Google Client",
           rating: 5,
-          message: "Very good service man and perfect work",
+          message: "Had a great experience",
           isApproved: true,
         },
       ];
