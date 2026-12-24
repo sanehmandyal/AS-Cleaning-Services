@@ -436,9 +436,19 @@ const Home = () => {
               link: `/booking?service=${s.slug || s._id}`,
             };
           });
-          setServices(mapped);
-          if (mapped.length > 0) {
-            setQuickForm((qf) => ({ ...qf, service: mapped[0].title }));
+          const existingSlugs = new Set(
+            mapped.map((m) => (m.slug || m.id || "").toLowerCase())
+          );
+          const extraServices = allServices.filter(
+            (a) =>
+              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
+                a.id
+              ) && !existingSlugs.has(a.id.toLowerCase())
+          );
+          const merged = [...mapped, ...extraServices];
+          setServices(merged);
+          if (merged.length > 0) {
+            setQuickForm((qf) => ({ ...qf, service: merged[0].title }));
           }
         }
       })

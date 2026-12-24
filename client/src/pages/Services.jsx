@@ -18,7 +18,17 @@ const Services = () => {
       .getAll()
       .then((res) => {
         if (res.data?.data && res.data.data.length > 0) {
-          setServices(res.data.data);
+          const live = res.data.data;
+          const existingSlugs = new Set(
+            live.map((s) => (s.slug || s._id || "").toLowerCase())
+          );
+          const extra = verifiedServices.filter(
+            (v) =>
+              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
+                v.slug
+              ) && !existingSlugs.has(v.slug.toLowerCase())
+          );
+          setServices([...live, ...extra]);
         } else {
           setServices(verifiedServices);
         }

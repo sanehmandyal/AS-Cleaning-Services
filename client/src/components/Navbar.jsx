@@ -223,7 +223,16 @@ const Navbar = () => {
               tag: fallback.tag || (s.duration ? s.duration : "Available"),
             };
           });
-          setServicesList(mapped);
+          const existingSlugs = new Set(
+            mapped.map((m) => (m.slug || "").toLowerCase())
+          );
+          const extraItems = serviceDropdownItems.filter(
+            (d) =>
+              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
+                d.slug
+              ) && !existingSlugs.has(d.slug.toLowerCase())
+          );
+          setServicesList([...mapped, ...extraItems]);
         }
       })
       .catch(() => {});
