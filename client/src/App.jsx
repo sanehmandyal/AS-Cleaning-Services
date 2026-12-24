@@ -18,6 +18,9 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Locations from "./pages/Locations";
 import LocationDetail from "./pages/LocationDetail";
+import Gallery from "./pages/Gallery";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
@@ -35,6 +38,7 @@ import AdminTestimonials from "./pages/admin/AdminTestimonials";
 import AdminBlog from "./pages/admin/AdminBlog";
 import AdminMessages from "./pages/admin/AdminMessages";
 import AdminSettings from "./pages/admin/AdminSettings";
+import AdminGallery from "./pages/admin/AdminGallery";
 
 function App() {
   return (
@@ -62,6 +66,9 @@ function App() {
           <Route path="/locations/:slug" element={<LocationDetail />} />
           <Route path="/location/:slug" element={<LocationDetail />} />
           <Route path="/city/:slug" element={<LocationDetail />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
@@ -93,6 +100,7 @@ function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="bookings" element={<AdminBookings />} />
           <Route path="services" element={<AdminServices />} />
+          <Route path="gallery" element={<AdminGallery />} />
           <Route path="customers" element={<AdminCustomers />} />
           <Route path="testimonials" element={<AdminTestimonials />} />
           <Route path="blog" element={<AdminBlog />} />

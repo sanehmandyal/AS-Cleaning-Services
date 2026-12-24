@@ -9,6 +9,7 @@ const serviceSchema = new mongoose.Schema(
     shortDescription: { type: String, required: true },
     description: { type: String, required: true },
     image: { type: String, required: true },
+    imageAlt: { type: String, default: "" },
     price: { type: Number, required: true },
     priceUnit: { type: String, default: "starting at" },
     duration: { type: String, default: "1-2 hours" },

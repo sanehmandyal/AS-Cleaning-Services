@@ -23,6 +23,8 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
 } from "../utils/seoSchema";
+import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
+import { useSite } from "../context/SiteContext";
 
 const ServiceDetails = () => {
   const { slug } = useParams();
@@ -140,8 +142,8 @@ const ServiceDetails = () => {
       {/* 2. Hero Header Banner */}
       <section className="relative h-80 sm:h-96 lg:h-[420px] bg-slate-900 overflow-hidden">
         <img
-          src={service.image}
-          alt={`${service.title} - AS Cleaning Services`}
+          src={resolveMediaUrl(service.image)}
+          alt={service.imageAlt || `${service.title} - A S Full Home Deep Cleaning`}
           className="w-full h-full object-cover opacity-40 scale-105"
           onError={(e) => {
             e.currentTarget.src =

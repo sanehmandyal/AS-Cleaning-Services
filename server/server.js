@@ -21,6 +21,9 @@ const contactRoutes = require("./routes/contactRoutes");
 const testimonialRoutes = require("./routes/testimonialRoutes");
 const blogRoutes = require("./routes/blogRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
+const galleryRoutes = require("./routes/galleryRoutes");
+const uploadRoutes = require("./routes/uploadRoutes");
 
 // Auto-seed admin user, default services, and testimonials if missing
 const ensureInitialData = async () => {
@@ -334,6 +337,9 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/settings", settingsRoutes);
+app.use("/api/gallery", galleryRoutes);
+app.use("/api/upload", uploadRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

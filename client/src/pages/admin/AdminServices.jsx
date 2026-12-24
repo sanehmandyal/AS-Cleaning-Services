@@ -3,6 +3,8 @@ import toast from "react-hot-toast";
 import * as FaIcons from "react-icons/fa";
 import { FaPlus, FaEdit, FaTrash, FaTimes, FaToggleOn, FaToggleOff } from "react-icons/fa";
 import { serviceApi } from "../../services/serviceApi";
+import { galleryApi } from "../../services/galleryApi";
+import { resolveMediaUrl } from "../../utils/mediaUrl";
 import { Spinner, EmptyState } from "../../components/UIState";
 
 const emptyForm = {
@@ -12,6 +14,7 @@ const emptyForm = {
   shortDescription: "",
   description: "",
   image: "/images/services/deep-cleaning.jpg",
+  imageAlt: "",
   price: 0,
   duration: "1-2 hours",
   featuresText: "",
@@ -62,6 +65,7 @@ const AdminServices = () => {
       shortDescription: s.shortDescription || "",
       description: s.description || "",
       image: s.image || "",
+      imageAlt: s.imageAlt || "",
       price: s.price || 0,
       duration: s.duration || "1-2 hours",
       featuresText: (s.features || []).join("\n"),
@@ -82,6 +86,7 @@ const AdminServices = () => {
       shortDescription: form.shortDescription,
       description: form.description,
       image: form.image,
+      imageAlt: form.imageAlt || form.title,
       price: Number(form.price),
       duration: form.duration,
       features: form.featuresText.split("\n").map((f) => f.trim()).filter(Boolean),
@@ -386,8 +391,8 @@ const AdminServices = () => {
                   <div className="w-20 h-20 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center shadow-sm">
                     {form.image ? (
                       <img
-                        src={form.image}
-                        alt="Service preview"
+                        src={resolveMediaUrl(form.image)}
+                        alt={form.imageAlt || "Service preview"}
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.onerror = null;
@@ -409,19 +414,25 @@ const AdminServices = () => {
                           type="file"
                           accept="image/*"
                           className="hidden"
-                          onChange={(e) => {
+                          onChange={async (e) => {
                             const file = e.target.files?.[0];
                             if (!file) return;
                             if (file.size > 5 * 1024 * 1024) {
                               toast.error("Please choose an image under 5MB");
                               return;
                             }
-                            const reader = new FileReader();
-                            reader.onload = (event) => {
-                              setForm({ ...form, image: event.target.result });
-                              toast.success("Image loaded from device!");
-                            };
-                            reader.readAsDataURL(file);
+                            try {
+                              const res = await galleryApi.uploadImage(file);
+                              setForm((prev) => ({ ...prev, image: res.data.data.url }));
+                              toast.success("Image uploaded to server!");
+                            } catch {
+                              const reader = new FileReader();
+                              reader.onload = (event) => {
+                                setForm((prev) => ({ ...prev, image: event.target.result }));
+                                toast.success("Image loaded from device!");
+                              };
+                              reader.readAsDataURL(file);
+                            }
                           }}
                         />
                       </label>
@@ -435,6 +446,12 @@ const AdminServices = () => {
                       onChange={(e) => setForm({ ...form, image: e.target.value })}
                       className="input-field bg-white text-xs"
                       placeholder="/images/services/... or https://..."
+                    />
+                    <input
+                      value={form.imageAlt}
+                      onChange={(e) => setForm({ ...form, imageAlt: e.target.value })}
+                      className="input-field bg-white text-xs"
+                      placeholder="SEO Image Alt Text (e.g. Sofa deep cleaning in Gurugram)"
                     />
                   </div>
                 </div>

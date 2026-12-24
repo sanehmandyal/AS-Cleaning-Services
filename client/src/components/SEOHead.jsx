@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSite } from "../context/SiteContext";
 
 const BASE_URL = "https://as-cleaning-services.vercel.app";
 const DEFAULT_TITLE = "A S Full Home Deep Cleaning | Gurugram, Haryana";
@@ -51,23 +52,31 @@ const setJsonLdSchema = (schemaData) => {
 
 const SEOHead = ({
   title,
-  description = DEFAULT_DESC,
+  description,
   canonicalPath = "",
-  keywords = "A S Full Home Deep Cleaning, full home deep cleaning, sofa cleaning, bathroom cleaning, kitchen cleaning, office cleaning, glass cleaning, floor scrubbing, move-in move-out cleaning, Sector 57 Gurugram, Samaspur, Haryana",
+  keywords,
   ogImage = DEFAULT_IMAGE,
   ogType = "website",
   schema = null,
 }) => {
+  const { settings } = useSite();
+  const resolvedDesc = description || settings.seo?.defaultDescription || DEFAULT_DESC;
+  const resolvedKeywords =
+    keywords ||
+    settings.seo?.defaultKeywords ||
+    "Home Deep Cleaning Services in Gurugram, Full Home Deep Cleaning Gurugram";
+  const resolvedBizName = settings.businessName || "A S Full Home Deep Cleaning";
+
   useEffect(() => {
     // 1. Document Title
     const fullTitle = title
-      ? `${title} | A S Full Home Deep Cleaning`
-      : DEFAULT_TITLE;
+      ? `${title} | ${resolvedBizName}`
+      : settings.seo?.defaultTitle || DEFAULT_TITLE;
     document.title = fullTitle;
 
     // 2. Primary Meta Tags
-    setMetaTag("name", "description", description);
-    setMetaTag("name", "keywords", keywords);
+    setMetaTag("name", "description", resolvedDesc);
+    setMetaTag("name", "keywords", resolvedKeywords);
 
     // 3. Canonical URL
     const canonicalUrl = `${BASE_URL}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`;
@@ -75,16 +84,16 @@ const SEOHead = ({
 
     // 4. Open Graph Tags
     setMetaTag("property", "og:title", fullTitle);
-    setMetaTag("property", "og:description", description);
+    setMetaTag("property", "og:description", resolvedDesc);
     setMetaTag("property", "og:url", canonicalUrl);
     setMetaTag("property", "og:type", ogType);
     setMetaTag("property", "og:image", ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`);
-    setMetaTag("property", "og:site_name", "A S Full Home Deep Cleaning");
+    setMetaTag("property", "og:site_name", resolvedBizName);
 
     // 5. Twitter Card Tags
     setMetaTag("name", "twitter:card", "summary_large_image");
     setMetaTag("name", "twitter:title", fullTitle);
-    setMetaTag("name", "twitter:description", description);
+    setMetaTag("name", "twitter:description", resolvedDesc);
     setMetaTag("name", "twitter:image", ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`);
 
     // 6. Schema.org JSON-LD
@@ -95,7 +104,7 @@ const SEOHead = ({
     return () => {
       // Optional cleanup on component unmount
     };
-  }, [title, description, canonicalPath, keywords, ogImage, ogType, schema]);
+  }, [title, resolvedDesc, canonicalPath, resolvedKeywords, ogImage, ogType, schema, resolvedBizName, settings]);
 
   return null;
 };

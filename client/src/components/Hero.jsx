@@ -10,6 +10,8 @@ import {
   FaShieldAlt,
   FaPumpSoap,
 } from "react-icons/fa";
+import { useSite } from "../context/SiteContext";
+import { buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 
 const trustBadges = [
   "Professional Service",
@@ -19,6 +21,11 @@ const trustBadges = [
 ];
 
 const Hero = () => {
+  const { settings } = useSite();
+  const waUrl = buildWhatsAppUrl(
+    settings.whatsappNumber,
+    `Hello ${settings.businessName}, I am interested in your cleaning services. Please share the details.`
+  );
   return (
     <section className="relative bg-gradient-to-b from-slate-50/60 via-white to-white pt-4 pb-12 sm:pt-8 sm:pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
       {/* Background Decorative Blur Gradients */}
@@ -44,11 +51,11 @@ const Hero = () => {
                   ))}
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                  4.8 Rating
+                  {settings.googleRating} Rating
                 </span>
                 <span className="text-slate-300">•</span>
                 <span className="text-xs sm:text-sm font-medium text-slate-500">
-                  60+ Google Reviews
+                  {settings.googleReviewsCount}+ Google Reviews
                 </span>
               </motion.div>
 
@@ -59,7 +66,7 @@ const Hero = () => {
                 className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200/80 text-[#16A34A] text-xs font-bold px-3 py-1.5 rounded-full shadow-2xs"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>Active 24/7 Dispatch Ready</span>
+                <span>{settings.homepage?.heroBadge || "Open 24 Hours • Dispatch Ready"}</span>
               </motion.div>
             </div>
 
@@ -70,8 +77,12 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 leading-[1.15] tracking-tight break-words"
             >
-              Professional Home Cleaning Services{" "}
-              <span className="text-[#0284C7]">You Can Trust</span>
+              {settings.homepage?.heroTitle || (
+                <>
+                  Professional Home Cleaning Services{" "}
+                  <span className="text-[#0284C7]">You Can Trust</span>
+                </>
+              )}
             </motion.h1>
 
             {/* 3. Subtitle */}
@@ -81,7 +92,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-4 sm:mt-6 text-slate-600 text-sm sm:text-lg leading-relaxed max-w-xl"
             >
-              Reliable cleaning services for homes, water tanks and properties. Quality work, professional service and complete customer satisfaction across every single square metre.
+              {settings.homepage?.heroSubtitle}
             </motion.p>
 
             {/* 4. Action Buttons (Stacked on mobile, inline on desktop) */}
@@ -93,11 +104,11 @@ const Hero = () => {
             >
               {/* Call Now Button */}
               <a
-                href="tel:07337434538"
+                href={buildTelHref(settings.phone)}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl shadow-md transition-all active:scale-95"
               >
                 <FaPhoneAlt size={12} />
-                <span>Call: 073374 34538</span>
+                <span>Call: {settings.phone}</span>
               </a>
 
               {/* Get a Free Quote Button */}
@@ -111,7 +122,7 @@ const Hero = () => {
 
               {/* WhatsApp Us Button */}
               <a
-                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20would%20like%20to%20inquire%20about%20your%20services"
+                href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl shadow-md transition-all active:scale-95"

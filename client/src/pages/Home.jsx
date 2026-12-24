@@ -28,6 +28,8 @@ import {
   FaPaperPlane,
 } from "react-icons/fa";
 import { locationsList } from "../data/locationsData";
+import { useSite } from "../context/SiteContext";
+import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 import Hero from "../components/Hero";
 import TransformationShowcase from "../components/TransformationShowcase";
 import WaterTankProcess from "../components/WaterTankProcess";
@@ -303,6 +305,7 @@ const faqsData = [
 ];
 
 const Home = () => {
+  const { settings } = useSite();
   const [services, setServices] = useState(allServices);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [openFaq, setOpenFaq] = useState(null);
@@ -355,7 +358,8 @@ const Home = () => {
               icon: IconComp,
               title: s.title,
               description: s.shortDescription || s.description,
-              image: s.image || fallback.image || "/images/services/deep-cleaning.jpg",
+              image: resolveMediaUrl(s.image) || fallback.image || "/images/services/deep-cleaning.jpg",
+              imageAlt: s.imageAlt || s.title,
               features:
                 s.features?.length > 0 ? s.features : fallback.features || [],
               ctaText: `Book ${s.title}`,
@@ -743,14 +747,17 @@ const Home = () => {
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
-                  Trusted Local Cleaning Specialists Dedicated to Absolute Precision
+                  {settings.homepage?.aboutHeading ||
+                    "Trusted Local Cleaning Specialists Dedicated to Absolute Precision"}
                 </h2>
                 <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                   <p>
-                    At AS Home Cleaning Services, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough police background checks and intensive skills development.
+                    {settings.homepage?.aboutText1 ||
+                      "At A S Full Home Deep Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development."}
                   </p>
                   <p>
-                    We deploy hospital-grade, non-toxic sanitizing agents that are safe for pets, children, and elderly residents. From descaling difficult bathroom salts to draining and sterilizing domestic water tanks, we eliminate bacteria at the root cause.
+                    {settings.homepage?.aboutText2 ||
+                      "We deploy eco-safe, non-toxic sanitizing agents that are safe for pets, children, and elderly residents."}
                   </p>
                 </div>
 
@@ -967,7 +974,10 @@ const Home = () => {
 
           {/* Accordion List */}
           <div className="space-y-4">
-            {faqsData.map((faq, idx) => {
+            {(settings.faqs?.length > 0
+              ? settings.faqs.map((f) => ({ q: f.question, a: f.answer }))
+              : faqsData
+            ).map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div

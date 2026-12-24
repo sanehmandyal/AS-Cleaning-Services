@@ -2,12 +2,15 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaPaperPlane } from "react-icons/fa";
 import { contactApi } from "../services/contactApi";
+import { useSite } from "../context/SiteContext";
+import { buildTelHref } from "../utils/mediaUrl";
 import SEOHead from "../components/SEOHead";
 import { buildLocalBusinessSchema, buildBreadcrumbSchema } from "../utils/seoSchema";
 
 const initialForm = { name: "", email: "", phone: "", subject: "", message: "" };
 
 const Contact = () => {
+  const { settings } = useSite();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -86,8 +89,8 @@ const Contact = () => {
               </span>
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Helpline & Dispatch</h3>
-                <a href="tel:07337434538" className="text-xs font-bold text-slate-800 hover:text-primary transition-colors">
-                  073374 34538
+                <a href={buildTelHref(settings.phone)} className="text-xs font-bold text-slate-800 hover:text-primary transition-colors">
+                  {settings.phone}
                 </a>
               </div>
             </div>
@@ -99,7 +102,7 @@ const Contact = () => {
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Office Address & Service Area</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003
+                  {settings.address}
                 </p>
               </div>
             </div>
@@ -110,14 +113,14 @@ const Contact = () => {
               </span>
               <div>
                 <h3 className="font-semibold text-slate-900 text-sm mb-0.5">Working Hours</h3>
-                <p className="text-xs text-slate-500">Open 24 hours • 7 Days a Week Priority Support</p>
+                <p className="text-xs text-slate-500">{settings.businessHours} • 7 Days a Week Priority Support</p>
               </div>
             </div>
 
             <div className="rounded-xl overflow-hidden h-48 sm:h-56 border border-slate-100 shadow-sm">
               <iframe
-                title="A S Full Home Deep Cleaning - Sector 57, Gurugram, Haryana"
-                src="https://www.google.com/maps?q=Samaspur+Tigra+Rd,+Block+F,+Sector+57,+Gurugram,+Haryana+122003&output=embed"
+                title={`${settings.businessName} - Service Location`}
+                src={`https://www.google.com/maps?q=${settings.mapQuery || "Samaspur+Tigra+Rd,+Block+F,+Sector+57,+Gurugram,+Haryana+122003"}&output=embed`}
                 width="100%"
                 height="100%"
                 loading="lazy"

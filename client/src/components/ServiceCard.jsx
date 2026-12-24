@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as FaIcons from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa";
+import { resolveMediaUrl } from "../utils/mediaUrl";
 
 const fallbackImg = "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=800";
 
@@ -24,8 +25,8 @@ const ServiceCard = ({ service, index = 0 }) => {
           title={`View details for ${service.title}`}
         >
           <img
-            src={service.image || fallbackImg}
-            alt={`${service.title} - AS Cleaning Services`}
+            src={resolveMediaUrl(service.image) || fallbackImg}
+            alt={service.imageAlt || `${service.title} - A S Full Home Deep Cleaning`}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = fallbackImg;

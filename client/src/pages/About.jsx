@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaCheckCircle, FaArrowRight } from "react-icons/fa";
 import SEOHead from "../components/SEOHead";
+import { useSite } from "../context/SiteContext";
 import { buildBreadcrumbSchema } from "../utils/seoSchema";
 
 const stats = [
@@ -23,9 +24,10 @@ const values = [
 const fallbackAboutImg = "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1200";
 
 const About = () => {
+  const { settings } = useSite();
   useEffect(() => {
-    document.title = "About Us | AS Cleaning Services";
-  }, []);
+    document.title = `About Us | ${settings.businessName}`;
+  }, [settings.businessName]);
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
@@ -56,10 +58,11 @@ const About = () => {
             About Our Company
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-3 tracking-tight">
-            About AS Cleaning Services
+            {settings.aboutPage?.bannerTitle || `About ${settings.businessName}`}
           </h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Committed to providing cleaner, healthier living and working environments for every client.
+            {settings.aboutPage?.bannerSubtitle ||
+              "Committed to providing cleaner, healthier living and working environments for every client."}
           </p>
         </div>
       </section>

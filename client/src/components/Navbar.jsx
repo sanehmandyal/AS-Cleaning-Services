@@ -29,8 +29,10 @@ import {
 } from "react-icons/fa";
 import * as FaIcons from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
+import { useSite } from "../context/SiteContext";
 import { serviceApi } from "../services/serviceApi";
 import { locationsList } from "../data/locationsData";
+import { buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 import Logo from "./Logo";
 
 // 8 Verified Services for Dropdown
@@ -102,9 +104,15 @@ const featureDropdownItems = [
     icon: FaShieldAlt,
   },
   {
+    to: "/gallery",
+    label: "Our Work & Gallery",
+    desc: "Service photos & project showcase",
+    icon: FaCameraRetro,
+  },
+  {
     to: "/#transformations",
     label: "Before & After Showcase",
-    desc: "Real verified property cleaning results",
+    desc: "Cleaning process & transformation highlights",
     icon: FaCameraRetro,
   },
   {
@@ -115,14 +123,14 @@ const featureDropdownItems = [
   },
   {
     to: "/#why-choose-us",
-    label: "Why Choose AS Cleaning",
-    desc: "Police-checked staff & eco standards",
+    label: "Why Choose Us",
+    desc: "Trained staff & eco-safe standards",
     icon: FaCheckCircle,
   },
   {
     to: "/#reviews",
     label: "Customer Reviews",
-    desc: "5.0-star ratings & local testimonials",
+    desc: "4.8-star Google ratings & testimonials",
     icon: FaStar,
   },
   {
@@ -148,6 +156,7 @@ const Navbar = () => {
   const locationsTimeoutRef = useRef(null);
 
   const { isAuthenticated, isAdmin, user, logout } = useAuth();
+  const { settings } = useSite();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -244,6 +253,8 @@ const Navbar = () => {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: "smooth" });
       }
+    } else {
+      navigate(to);
     }
   };
 
@@ -613,17 +624,20 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               {/* Call Dispatch Button */}
               <a
-                href="tel:07337434538"
+                href={buildTelHref(settings.phone)}
                 className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"
-                title="Call Dispatch: 073374 34538"
+                title={`Call Dispatch: ${settings.phone}`}
               >
                 <FaPhoneAlt size={11} className="text-sky-400" />
-                <span>073374 34538</span>
+                <span>{settings.phone}</span>
               </a>
 
               {/* WhatsApp Button */}
               <a
-                href="https://wa.me/917337434538?text=Hello%20A%20S%20Full%20Home%20Deep%20Cleaning,%20I%20would%20like%20to%20inquire%20about%20your%20services"
+                href={buildWhatsAppUrl(
+                  settings.whatsappNumber,
+                  `Hello ${settings.businessName}, I am interested in your cleaning services. Please share the details.`
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"

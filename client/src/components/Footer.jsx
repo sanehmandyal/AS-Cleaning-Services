@@ -13,8 +13,10 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
+import { useSite } from "../context/SiteContext";
 import { serviceApi } from "../services/serviceApi";
 import { locationsList } from "../data/locationsData";
+import { buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 import Logo from "./Logo";
 
 const defaultFooterServices = [
@@ -28,6 +30,7 @@ const defaultFooterServices = [
 
 const Footer = () => {
   const { isAuthenticated, isAdmin } = useAuth();
+  const { settings } = useSite();
   const [footerServices, setFooterServices] = useState(defaultFooterServices);
   const year = new Date().getFullYear();
 
@@ -104,6 +107,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/gallery" className="hover:text-primary transition-colors">
+                  Our Work &amp; Gallery
+                </Link>
+              </li>
+              <li>
                 <Link to="/booking" className="hover:text-primary transition-colors">
                   Get a Free Quote
                 </Link>
@@ -157,28 +165,31 @@ const Footer = () => {
             <ul className="space-y-3 text-xs sm:text-sm text-slate-400">
               <li className="flex items-center gap-3">
                 <FaPhoneAlt className="text-primary shrink-0" />
-                <a href="tel:07337434538" className="hover:text-white font-semibold transition-colors">
-                  073374 34538
+                <a href={buildTelHref(settings.phone)} className="hover:text-white font-semibold transition-colors">
+                  {settings.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <FaWhatsapp className="text-[#16A34A] shrink-0 text-base" />
                 <a
-                  href="https://wa.me/917337434538"
+                  href={buildWhatsAppUrl(
+                    settings.whatsappNumber,
+                    `Hello ${settings.businessName}, I am interested in your cleaning services. Please share the details.`
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  WhatsApp Booking: 073374 34538
+                  WhatsApp Booking: {settings.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-primary mt-0.5 shrink-0" />
-                <span>Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003</span>
+                <span>{settings.address}</span>
               </li>
               <li className="flex items-center gap-3">
                 <FaClock className="text-primary shrink-0" />
-                <span>Open 24 Hours • 7 Days a Week</span>
+                <span>{settings.businessHours} • 7 Days a Week</span>
               </li>
             </ul>
           </div>
@@ -219,9 +230,14 @@ const Footer = () => {
 
         {/* Bottom Bar: Positioned completely away from bottom-right floating buttons */}
         <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {year} A S Full Home Deep Cleaning. All rights reserved.</p>
+          <p>© {year} {settings.businessName}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-slate-300 font-medium">Clean Spaces • Healthy Lives</p>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-white transition-colors border-l border-slate-700 pl-4">
+              Terms &amp; Conditions
+            </Link>
             {isAuthenticated && isAdmin ? (
               <Link
                 to="/admin"

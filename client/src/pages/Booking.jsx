@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import toast from "react-hot-toast";
-import { FaCheckCircle, FaCalendarAlt } from "react-icons/fa";
+import { FaCheckCircle, FaCalendarAlt, FaWhatsapp, FaClock } from "react-icons/fa";
 import { serviceApi } from "../services/serviceApi";
 import { bookingApi } from "../services/bookingApi";
 import { useAuth } from "../context/AuthContext";
+import { useSite } from "../context/SiteContext";
+import { buildWhatsAppUrl } from "../utils/mediaUrl";
 import { Spinner } from "../components/UIState";
 import SEOHead from "../components/SEOHead";
 import { buildBreadcrumbSchema } from "../utils/seoSchema";
@@ -38,6 +40,7 @@ const timeSlots = ["08:00 AM", "10:00 AM", "12:00 PM", "02:00 PM", "04:00 PM", "
 const Booking = () => {
   const [params] = useSearchParams();
   const { user, isAuthenticated } = useAuth();
+  const { settings } = useSite();
   const [services, setServices] = useState([]);
   const [loadingServices, setLoadingServices] = useState(true);
   const [form, setForm] = useState(initialForm);
@@ -106,8 +109,14 @@ const Booking = () => {
     setSubmitting(true);
     try {
       const res = await bookingApi.create(form);
-      setConfirmation(res.data.data);
-      toast.success("Booking submitted successfully!");
+      const savedBooking = res.data.data;
+      const serviceTitle =
+        services.find((s) => s._id === form.service)?.title || "Cleaning Service";
+      const waMessage = `Hello ${settings.businessName}, I have submitted a booking request.\n• Name: ${form.customerName}\n• Phone: ${form.phone}\n• Service: ${serviceTitle}\n• Location: ${form.address}\n• Date: ${form.bookingDate} at ${form.bookingTime}\n• Notes: ${form.notes || "None"}\nPlease confirm availability.`;
+      const waUrl = buildWhatsAppUrl(settings.whatsappNumber, waMessage);
+      setConfirmation({ ...savedBooking, serviceTitle, waUrl });
+      toast.success("Booking request received! Opening WhatsApp for confirmation...");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to create booking. Please try again.");
     } finally {
@@ -119,17 +128,22 @@ const Booking = () => {
     return (
       <div className="min-h-[75vh] flex items-center justify-center py-16 bg-slate-50 px-4">
         <div className="card max-w-lg w-full p-8 sm:p-10 text-center">
-          <span className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4 border border-emerald-100">
-            <FaCheckCircle />
+          <span className="w-16 h-16 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-4 border border-amber-100">
+            <FaClock />
           </span>
-          <h1 className="text-2xl font-bold text-slate-900 mb-1">Booking Confirmed!</h1>
+          <h1 className="text-2xl font-bold text-slate-900 mb-1">Booking Request Received</h1>
           <p className="text-xs sm:text-sm text-slate-500 mb-6">
-            Thank you, {confirmation.customerName}. We've received your booking request and our team will confirm it shortly.
+            Thank you, {confirmation.customerName}. Your request is currently{" "}
+            <strong className="text-amber-700">Pending Approval</strong>. Our team will confirm your slot once availability is verified.
           </p>
           <div className="bg-slate-50 border border-slate-100 rounded-lg p-4 mb-6 text-left text-xs sm:text-sm space-y-1.5">
             <p>
-              <span className="text-slate-400">Booking ID:</span>{" "}
+              <span className="text-slate-400">Request ID:</span>{" "}
               <span className="font-mono font-semibold text-slate-800">{confirmation._id}</span>
+            </p>
+            <p>
+              <span className="text-slate-400">Service:</span>{" "}
+              <span className="font-semibold text-slate-800">{confirmation.serviceTitle}</span>
             </p>
             <p>
               <span className="text-slate-400">Date:</span>{" "}
@@ -144,11 +158,21 @@ const Booking = () => {
             <p>
               <span className="text-slate-400">Status:</span>{" "}
               <span className="inline-block bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-xs">
-                {confirmation.status}
+                {confirmation.status || "Pending"} (Awaiting Business Approval)
               </span>
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            {confirmation.waUrl && (
+              <a
+                href={confirmation.waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm"
+              >
+                <FaWhatsapp size={16} /> Send on WhatsApp
+              </a>
+            )}
             <Link to="/" className="btn-secondary text-sm">
               Back to Home
             </Link>
@@ -159,7 +183,7 @@ const Booking = () => {
               }}
               className="btn-primary text-sm"
             >
-              Book Another Service
+              Submit Another Request
             </button>
           </div>
         </div>
