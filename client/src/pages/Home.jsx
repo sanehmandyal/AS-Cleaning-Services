@@ -516,8 +516,7 @@ const Home = () => {
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       onError={(e) => {
-                        e.currentTarget.src =
-                          "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=800";
+                        e.currentTarget.src = "/images/services/deep-cleaning.jpg";
                       }}
                     />
                     <div className="absolute top-3 left-3">
@@ -543,20 +542,10 @@ const Home = () => {
                           {service.title}
                         </Link>
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2">
+                      <p className="text-xs text-slate-600 leading-relaxed mb-2 line-clamp-3">
                         {service.description}
                       </p>
                     </div>
-
-                    {/* Features Checklist */}
-                    <ul className="space-y-2 border-t border-slate-100 pt-3 mb-2">
-                      {service.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2 text-[11px] text-slate-600">
-                          <FaCheck className="text-[#16A34A] shrink-0 text-xs mt-0.5" />
-                          <span className="line-clamp-1">{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
 

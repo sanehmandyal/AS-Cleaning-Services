@@ -5,7 +5,7 @@ import * as FaIcons from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa";
 import { resolveMediaUrl } from "../utils/mediaUrl";
 
-const fallbackImg = "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=800";
+const fallbackImg = "/images/services/deep-cleaning.jpg";
 
 const ServiceCard = ({ service, index = 0 }) => {
   const Icon = FaIcons[service.icon] || FaIcons.FaBroom;

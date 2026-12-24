@@ -63,6 +63,24 @@ const fallbackShowcase = [
     description: "Reference illustration of vacant apartment and villa turnover cleaning.",
     isReference: true,
   },
+  {
+    _id: "ref-7",
+    title: "Office & Workspace Deep Cleaning",
+    category: "Office Cleaning",
+    imageUrl: "/images/services/office-cleaning.jpg",
+    altText: "Commercial office workstations and conference room cleaning",
+    description: "Reference illustration of corporate office sanitization and upkeep.",
+    isReference: true,
+  },
+  {
+    _id: "ref-8",
+    title: "Window & Glass Partition Cleaning",
+    category: "Glass Cleaning",
+    imageUrl: "/images/services/glass-cleaning.jpg",
+    altText: "Streak-free window glass and partition cleaning",
+    description: "Reference illustration of interior and balcony glass cleaning.",
+    isReference: true,
+  },
 ];
 
 const Gallery = () => {

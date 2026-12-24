@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export const LogoIcon = ({ className = "w-10 h-10", alt = "AS Cleaning Services Logo" }) => {
+export const LogoIcon = ({ className = "w-10 h-10", alt = "A S Full Home Deep Cleaning Logo" }) => {
   return (
     <img
       src="/images/logo.png"
