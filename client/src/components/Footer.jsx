@@ -61,7 +61,7 @@ const Footer = () => {
               Professional, reliable and eco-friendly cleaning solutions for homes,
               water tanks, and commercial properties. Clean Spaces. Healthy Lives.
             </p>
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-2">
               {[
                 { icon: FaFacebookF, href: settings.socialLinks?.facebook, label: "Facebook" },
                 { icon: FaInstagram, href: settings.socialLinks?.instagram, label: "Instagram" },
@@ -76,9 +76,10 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:bg-primary hover:text-white flex items-center justify-center text-xs transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-primary hover:text-white text-xs font-medium transition-colors"
                   >
-                    <s.icon />
+                    <s.icon size={11} />
+                    <span>{s.label}</span>
                   </a>
                 ))}
             </div>

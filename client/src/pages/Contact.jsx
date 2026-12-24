@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaPaperPlane } from "react-icons/fa";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaPaperPlane, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { contactApi } from "../services/contactApi";
 import { useSite } from "../context/SiteContext";
 import { buildTelHref } from "../utils/mediaUrl";
@@ -133,6 +133,32 @@ const Contact = () => {
                 <p className="text-xs text-slate-500">{settings.businessHours} • 7 Days a Week Priority Support</p>
               </div>
             </div>
+
+            {(settings.socialLinks?.facebook || settings.socialLinks?.instagram) && (
+              <div className="card p-5 flex flex-wrap items-center gap-3 hover:shadow-md transition-all">
+                <span className="text-xs font-semibold text-slate-700 mr-1">Follow Us:</span>
+                {settings.socialLinks?.facebook && (
+                  <a
+                    href={settings.socialLinks.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-colors"
+                  >
+                    <FaFacebookF size={11} /> Facebook
+                  </a>
+                )}
+                {settings.socialLinks?.instagram && (
+                  <a
+                    href={settings.socialLinks.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-50 text-pink-700 hover:bg-pink-600 hover:text-white text-xs font-semibold transition-colors"
+                  >
+                    <FaInstagram size={12} /> Instagram (@itz_sarkar_58)
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="rounded-xl overflow-hidden h-48 sm:h-56 border border-slate-100 shadow-sm">
               <iframe

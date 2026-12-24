@@ -1138,13 +1138,32 @@ const Home = () => {
                       Primary Phone Dispatch
                     </span>
                     <a
-                      href="tel:07337434538"
+                      href={buildTelHref(settings.phone)}
                       className="text-sm sm:text-base font-bold text-slate-900 hover:text-primary transition-colors"
                     >
-                      073374 34538
+                      {settings.phone}
                     </a>
                   </div>
                 </div>
+
+                {settings.email && (
+                  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-sky-50 text-primary flex items-center justify-center text-sm shrink-0">
+                      <FaPaperPlane />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Email Address
+                      </span>
+                      <a
+                        href={`mailto:${settings.email}`}
+                        className="text-xs sm:text-sm font-bold text-slate-900 hover:text-primary transition-colors break-all"
+                      >
+                        {settings.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
 
                 <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm">
                   <div className="w-10 h-10 rounded-xl bg-sky-50 text-primary flex items-center justify-center text-sm shrink-0">
