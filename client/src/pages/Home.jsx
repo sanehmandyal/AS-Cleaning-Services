@@ -33,7 +33,6 @@ import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaU
 import Hero from "../components/Hero";
 import TransformationShowcase from "../components/TransformationShowcase";
 import WaterTankProcess from "../components/WaterTankProcess";
-import InstantEstimator from "../components/InstantEstimator";
 import * as FaIcons from "react-icons/fa";
 import { contactApi } from "../services/contactApi";
 import { testimonialApi } from "../services/testimonialApi";
@@ -593,9 +592,6 @@ const Home = () => {
 
       {/* 4. 5-STAGE SCIENTIFIC WATER TANK CLEANING PROCESS */}
       <WaterTankProcess />
-
-      {/* 5. INSTANT FREE ESTIMATOR & SCOPE CALCULATOR */}
-      <InstantEstimator />
 
       {/* 6. WHY CHOOSE AS HOME CLEANING SERVICES (Image 4) */}
       <section id="why-choose-us" className="py-16 sm:py-24 bg-white relative">

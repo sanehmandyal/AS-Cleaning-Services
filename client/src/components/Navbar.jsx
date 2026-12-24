@@ -116,12 +116,6 @@ const featureDropdownItems = [
     icon: FaCameraRetro,
   },
   {
-    to: "/#estimator",
-    label: "Instant Cost Estimator",
-    desc: "Interactive pricing & scope calculator",
-    icon: FaCalculator,
-  },
-  {
     to: "/#why-choose-us",
     label: "Why Choose Us",
     desc: "Trained staff & eco-safe standards",
@@ -591,20 +585,6 @@ const Navbar = () => {
                 About
               </NavLink>
 
-              {/* Pricing */}
-              <NavLink
-                to="/pricing"
-                className={({ isActive }) =>
-                  `text-xs xl:text-sm font-semibold px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                    isActive
-                      ? "bg-white text-primary shadow-xs font-bold border border-slate-200/80"
-                      : "text-slate-600 hover:text-slate-950 hover:bg-white"
-                  }`
-                }
-              >
-                Pricing
-              </NavLink>
-
               {/* Contact */}
               <NavLink
                 to="/contact"
@@ -939,22 +919,6 @@ const Navbar = () => {
                         }
                       >
                         <span>About</span>
-                        <FaArrowRight size={10} className="text-slate-300" />
-                      </NavLink>
-
-                      {/* Pricing */}
-                      <NavLink
-                        to="/pricing"
-                        onClick={() => setOpen(false)}
-                        className={({ isActive }) =>
-                          `text-sm font-semibold py-2.5 px-3.5 rounded-lg transition-colors flex items-center justify-between ${
-                            isActive
-                              ? "bg-sky-50 text-primary font-bold"
-                              : "text-slate-700 hover:bg-slate-50"
-                          }`
-                        }
-                      >
-                        <span>Pricing</span>
                         <FaArrowRight size={10} className="text-slate-300" />
                       </NavLink>
 
