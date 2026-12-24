@@ -356,7 +356,8 @@ const Home = () => {
                 fallback.tagColor || "bg-sky-50 text-primary border-sky-200",
               icon: IconComp,
               title: s.title,
-              description: s.shortDescription || s.description,
+              description: s.description || s.shortDescription,
+              duration: s.duration || fallback.duration || "1-3 hours",
               image: resolveMediaUrl(s.image) || fallback.image || "/images/services/deep-cleaning.jpg",
               imageAlt: s.imageAlt || s.title,
               features:
@@ -552,9 +553,23 @@ const Home = () => {
                           {service.title}
                         </Link>
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed mb-2 line-clamp-3">
+                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-4 line-clamp-4">
                         {service.description}
                       </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 text-slate-500 font-medium">
+                        <FaClock className="text-primary text-[10px]" />
+                        <span>{service.duration || "1-3 hours"}</span>
+                      </span>
+                      <Link
+                        to={`/services/${service.id}`}
+                        className="font-semibold text-primary hover:text-primary-deep hover:underline inline-flex items-center gap-1"
+                      >
+                        <span>View Details</span>
+                        <FaArrowRight size={9} />
+                      </Link>
                     </div>
                   </div>
                 </div>
