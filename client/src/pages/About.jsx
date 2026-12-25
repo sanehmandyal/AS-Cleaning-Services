@@ -81,18 +81,15 @@ const About = () => {
               Our Journey
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-5 leading-tight">
-              A trusted name in professional cleaning
+              {settings.aboutPage?.storyHeading || "A trusted name in professional cleaning"}
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-              AS Full Home Deep Cleaning Service is a trusted name in professional cleaning,
-              dedicated to delivering high-quality, reliable and affordable cleaning
-              solutions for homes, offices and commercial spaces. Our mission is to
-              create cleaner, healthier and happier environments for our clients.
+              {settings.aboutPage?.storyText1 ||
+                "AS Full Home Deep Cleaning Service is a trusted name in professional cleaning, dedicated to delivering high-quality, reliable and affordable cleaning solutions for homes, offices and commercial spaces. Our mission is to create cleaner, healthier and happier environments for our clients."}
             </p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-              Every member of our team is thoroughly trained, background-checked, and
-              equipped with top-tier eco-friendly products to deliver a spotless clean
-              every single time.
+              {settings.aboutPage?.storyText2 ||
+                "Every member of our team is thoroughly trained, background-checked, and equipped with top-tier eco-friendly products to deliver a spotless clean every single time."}
             </p>
             <ul className="space-y-3 mb-8">
               {values.map((v, i) => (

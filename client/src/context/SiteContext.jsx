@@ -114,6 +114,19 @@ const SiteContext = createContext({
   refreshSettings: async () => {},
 });
 
+const mergeNonEmpty = (base = {}, incoming = {}) => {
+  const result = { ...base };
+  Object.keys(incoming || {}).forEach((key) => {
+    const val = incoming[key];
+    if (typeof val === "string") {
+      if (val.trim() !== "") result[key] = val;
+    } else if (val !== undefined && val !== null) {
+      result[key] = val;
+    }
+  });
+  return result;
+};
+
 export const SiteProvider = ({ children }) => {
   const [settings, setSettings] = useState(defaultSiteSettings);
   const [loadingSettings, setLoadingSettings] = useState(true);
@@ -124,12 +137,11 @@ export const SiteProvider = ({ children }) => {
       if (res.data?.data) {
         const remote = res.data.data;
         setSettings((prev) => ({
-          ...prev,
-          ...remote,
-          homepage: { ...prev.homepage, ...(remote.homepage || {}) },
-          aboutPage: { ...prev.aboutPage, ...(remote.aboutPage || {}) },
-          seo: { ...prev.seo, ...(remote.seo || {}) },
-          socialLinks: { ...prev.socialLinks, ...(remote.socialLinks || {}) },
+          ...mergeNonEmpty(prev, remote),
+          homepage: mergeNonEmpty(prev.homepage, remote.homepage),
+          aboutPage: mergeNonEmpty(prev.aboutPage, remote.aboutPage),
+          seo: mergeNonEmpty(prev.seo, remote.seo),
+          socialLinks: mergeNonEmpty(prev.socialLinks, remote.socialLinks),
           serviceAreas:
             Array.isArray(remote.serviceAreas) && remote.serviceAreas.length > 0
               ? remote.serviceAreas

@@ -7,6 +7,73 @@ import { galleryApi } from "../../services/galleryApi";
 import { resolveMediaUrl } from "../../utils/mediaUrl";
 import { Spinner, EmptyState } from "../../components/UIState";
 
+const specializedDefaultServices = [
+  {
+    title: "Window & Glass Cleaning",
+    slug: "glass-cleaning",
+    category: "specialized",
+    icon: "FaSprayCan",
+    shortDescription: "Streak-free window glass, balcony railing glass, shower enclosure, and office partition cleaning.",
+    description: "Restore crystal clarity to residential windows, sliding balcony doors, shower glass partitions, mirrors, and commercial glass panels.",
+    image: "/images/services/glass-cleaning.jpg",
+    imageAlt: "Window & Glass Cleaning - AS Full Home Deep Cleaning Service",
+    price: 0,
+    duration: "1-3 hours",
+    features: ["Hard-water stain removal", "Window track vacuuming", "Streak-free squeegee finish"],
+    included: ["Interior & accessible exterior glass", "Window tracks & frames", "Mirror & shower glass polish"],
+    excluded: ["High-rise exterior rope access"],
+    isActive: true,
+  },
+  {
+    title: "Carpet Cleaning",
+    slug: "carpet-cleaning",
+    category: "specialized",
+    icon: "FaBroom",
+    shortDescription: "Deep carpet vacuuming, hot-water extraction shampooing, spot stain removal, and odor elimination.",
+    description: "Revitalize residential and commercial carpets with high-suction extraction, fabric-safe shampooing, and allergen removal.",
+    image: "/images/services/carpet-cleaning.jpg",
+    imageAlt: "Carpet Cleaning - AS Full Home Deep Cleaning Service",
+    price: 0,
+    duration: "1-3 hours",
+    features: ["HEPA dry vacuuming", "Spot stain pre-treatment", "High-suction extraction wash"],
+    included: ["Deep dust extraction", "Eco-safe fabric shampooing", "Odor neutralization"],
+    excluded: ["Permanent dye damage repair"],
+    isActive: true,
+  },
+  {
+    title: "Pillow & Mattress Dry Cleaning",
+    slug: "mattress-cleaning",
+    category: "specialized",
+    icon: "FaHome",
+    shortDescription: "Deep dry cleaning, dust-mite extraction, sanitization, and stain removal for mattresses and pillows.",
+    description: "Keep your sleeping environment fresh and allergen-free with specialized pillow and mattress dry cleaning, steam sanitization, and stain treatment.",
+    image: "/images/services/mattress-cleaning.jpg",
+    imageAlt: "Pillow & Mattress Dry Cleaning - AS Full Home Deep Cleaning Service",
+    price: 0,
+    duration: "1-2 hours",
+    features: ["Dust mite & allergen extraction", "Low-moisture dry-foam shampoo", "Odor & sweat stain treatment"],
+    included: ["Both-side HEPA vacuuming", "Dry-foam sanitization", "Pillow freshening"],
+    excluded: ["Torn mattress stitching"],
+    isActive: true,
+  },
+  {
+    title: "Dining Chair Restoration",
+    slug: "chair-restoration",
+    category: "specialized",
+    icon: "FaCouch",
+    shortDescription: "Deep upholstery cleaning, stain removal, and frame polishing to restore dining and office chairs.",
+    description: "Restore stained, dull dining chairs and cushioned seating with fabric-safe shampoo extraction, grease spot removal, and frame polishing.",
+    image: "/images/services/chair-restoration.jpg",
+    imageAlt: "Dining Chair Restoration - AS Full Home Deep Cleaning Service",
+    price: 0,
+    duration: "1-2 hours",
+    features: ["Fabric & leatherette cushion shampooing", "Food & grease spot removal", "Wood & metal frame polish"],
+    included: ["Seat & backrest extraction", "Frame & leg detailing", "Stain & odor treatment"],
+    excluded: ["Broken frame carpentry"],
+    isActive: true,
+  },
+];
+
 const emptyForm = {
   title: "",
   category: "popular",
@@ -37,12 +104,34 @@ const AdminServices = () => {
   const [deleteId, setDeleteId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const load = () => {
+  const load = async () => {
     setLoading(true);
-    serviceApi
-      .getAll({ all: true })
-      .then((res) => setServices(res.data.data))
-      .finally(() => setLoading(false));
+    try {
+      const res = await serviceApi.getAll({ all: true });
+      const list = res.data?.data || [];
+      const existingSlugs = new Set(list.map((s) => (s.slug || "").toLowerCase()));
+      const missing = specializedDefaultServices.filter(
+        (d) => !existingSlugs.has(d.slug.toLowerCase())
+      );
+
+      if (missing.length > 0) {
+        const results = await Promise.allSettled(
+          missing.map((srv) => serviceApi.create(srv))
+        );
+        const createdCount = results.filter((r) => r.status === "fulfilled").length;
+        if (createdCount > 0) {
+          const refreshed = await serviceApi.getAll({ all: true });
+          setServices(refreshed.data?.data || list);
+          toast.success(`Synced ${createdCount} specialized service(s) to Admin Panel.`);
+          return;
+        }
+      }
+      setServices(list);
+    } catch {
+      toast.error("Failed to load services.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
