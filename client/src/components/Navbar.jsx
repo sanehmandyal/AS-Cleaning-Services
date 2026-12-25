@@ -332,20 +332,20 @@ const Navbar = () => {
           scrolled ? "border-slate-200/90 shadow-sm" : "border-slate-100"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 lg:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 lg:gap-3">
             {/* Brand Logo */}
             <div className="shrink-0 flex items-center">
               <Logo size="normal" />
             </div>
 
             {/* Desktop Navigation Links (Centered with Dropdowns) */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-slate-50/90 px-3 py-1.5 rounded-full border border-slate-200/70 shadow-xs relative">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 bg-slate-50/90 px-2 xl:px-3 py-1.5 rounded-full border border-slate-200/70 shadow-xs relative">
               {/* Home */}
               <NavLink
                 to="/"
                 className={({ isActive }) =>
-                  `text-xs xl:text-sm font-semibold px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
+                  `text-xs xl:text-sm font-semibold px-2.5 xl:px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
                     isActive
                       ? "bg-white text-primary shadow-xs font-bold border border-slate-200/80"
                       : "text-slate-600 hover:text-slate-950 hover:bg-white"
@@ -633,11 +633,11 @@ const Navbar = () => {
             </nav>
 
             {/* Desktop Right Action Bar */}
-            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               {/* Call Dispatch Button */}
               <a
                 href={buildTelHref(settings.phone)}
-                className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-2.5 xl:px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02] whitespace-nowrap"
                 title={`Call Dispatch: ${settings.phone}`}
               >
                 <FaPhoneAlt size={11} className="text-sky-400" />
@@ -652,16 +652,16 @@ const Navbar = () => {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold px-2.5 xl:px-3.5 py-2.5 rounded-lg shadow-xs transition-all hover:scale-[1.02] whitespace-nowrap"
               >
                 <FaWhatsapp size={14} />
-                <span>WhatsApp</span>
+                <span className="hidden xl:inline">WhatsApp</span>
               </a>
 
               {/* Free Quote CTA */}
               <Link
                 to="/booking"
-                className="btn-primary text-xs !py-2.5 !px-4 shadow-xs"
+                className="btn-primary text-xs !py-2.5 !px-3.5 xl:!px-4 shadow-xs whitespace-nowrap"
               >
                 Get a Quote
               </Link>
