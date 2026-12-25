@@ -23,22 +23,32 @@ export const Logo = ({ variant = "dark", size = "normal", showTagline = true, to
       </div>
       <div className="flex flex-col justify-center leading-none min-w-0">
         <span
-          className={`font-display font-extrabold tracking-tight truncate ${
+          className={`font-display font-extrabold tracking-tight leading-tight whitespace-nowrap ${
             size === "large"
-              ? "text-lg sm:text-2xl"
+              ? "text-base sm:text-xl"
               : size === "small"
-              ? "text-xs sm:text-base"
-              : "text-sm sm:text-lg lg:text-xl"
+              ? "text-[11px] sm:text-sm"
+              : "text-xs sm:text-sm xl:text-base"
           } ${isLight ? "text-white" : "text-[#0F172A]"}`}
         >
           AS <span className="text-[#0284C7]">FULL DEEP HOME</span>
-          <span className="hidden sm:inline text-[#0284C7]"> CLEANING SERVICE</span>
         </span>
-        {showTagline && (
+        <span
+          className={`font-bold uppercase tracking-[0.14em] leading-tight whitespace-nowrap mt-0.5 ${
+            size === "large"
+              ? "text-[10px] sm:text-xs"
+              : size === "small"
+              ? "text-[8px] sm:text-[9.5px]"
+              : "text-[8.5px] sm:text-[10px]"
+          } ${isLight ? "text-sky-300" : "text-[#0284C7]"}`}
+        >
+          CLEANING SERVICE
+        </span>
+        {showTagline && size === "large" && (
           <span
-            className={`hidden sm:block font-semibold tracking-[0.18em] uppercase mt-0.5 ${
-              size === "large" ? "text-[8.5px] sm:text-[10px]" : "text-[7.5px] sm:text-[8.5px]"
-            } ${isLight ? "text-sky-300" : "text-[#0284C7]"}`}
+            className={`hidden sm:block font-semibold tracking-[0.16em] uppercase mt-1 text-[8.5px] ${
+              isLight ? "text-slate-300" : "text-slate-500"
+            }`}
           >
             CLEAN SPACES • HEALTHY LIVES
           </span>
