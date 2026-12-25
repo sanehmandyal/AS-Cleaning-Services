@@ -108,29 +108,39 @@ const AdminServices = () => {
     setLoading(true);
     try {
       const res = await serviceApi.getAll({ all: true });
-      const list = res.data?.data || [];
-      const existingSlugs = new Set(list.map((s) => (s.slug || "").toLowerCase()));
-      const missing = specializedDefaultServices.filter(
-        (d) => !existingSlugs.has(d.slug.toLowerCase())
-      );
-
-      if (missing.length > 0) {
-        const results = await Promise.allSettled(
-          missing.map((srv) => serviceApi.create(srv))
-        );
-        const createdCount = results.filter((r) => r.status === "fulfilled").length;
-        if (createdCount > 0) {
-          const refreshed = await serviceApi.getAll({ all: true });
-          setServices(refreshed.data?.data || list);
-          toast.success(`Synced ${createdCount} specialized service(s) to Admin Panel.`);
-          return;
-        }
-      }
-      setServices(list);
+      setServices(res.data?.data || []);
     } catch {
       toast.error("Failed to load services.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const missingDefaults = specializedDefaultServices.filter(
+    (d) =>
+      !services.some(
+        (s) =>
+          (s.slug || "").toLowerCase() === d.slug.toLowerCase() ||
+          (s.title || "").trim().toLowerCase() === d.title.trim().toLowerCase()
+      )
+  );
+
+  const handleSyncMissing = async () => {
+    if (missingDefaults.length === 0) return;
+    setSubmitting(true);
+    try {
+      const results = await Promise.allSettled(
+        missingDefaults.map((srv) => serviceApi.create(srv))
+      );
+      const createdCount = results.filter((r) => r.status === "fulfilled").length;
+      if (createdCount > 0) {
+        toast.success(`Added ${createdCount} specialized service(s).`);
+        await load();
+      } else {
+        toast.error("Could not add missing services.");
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -226,16 +236,28 @@ const AdminServices = () => {
 
   return (
     <div className="w-full min-w-0">
-      <div className="flex items-center justify-between gap-3 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="text-xl sm:text-2xl font-bold text-ink">Manage Services</h1>
-        <button
-          onClick={openCreate}
-          className="btn-primary !py-2 !px-3.5 sm:!py-2.5 sm:!px-5 text-xs sm:text-sm shrink-0 whitespace-nowrap"
-        >
-          <FaPlus size={11} />
-          <span className="hidden xs:inline">Add Service</span>
-          <span className="xs:hidden">Add</span>
-        </button>
+        <div className="flex items-center gap-2">
+          {missingDefaults.length > 0 && (
+            <button
+              type="button"
+              onClick={handleSyncMissing}
+              disabled={submitting}
+              className="px-3 py-2 rounded-lg border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              + Sync {missingDefaults.length} Missing
+            </button>
+          )}
+          <button
+            onClick={openCreate}
+            className="btn-primary !py-2 !px-3.5 sm:!py-2.5 sm:!px-5 text-xs sm:text-sm shrink-0 whitespace-nowrap"
+          >
+            <FaPlus size={11} />
+            <span className="hidden xs:inline">Add Service</span>
+            <span className="xs:hidden">Add</span>
+          </button>
+        </div>
       </div>
 
       <div className="card p-4 sm:p-6 w-full min-w-0">

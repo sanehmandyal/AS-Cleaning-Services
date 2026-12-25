@@ -29,7 +29,7 @@ const serviceSchema = new mongoose.Schema(
 );
 
 serviceSchema.pre("validate", async function (next) {
-  if (this.title && (!this.slug || this.isModified("title"))) {
+  if (this.title && !this.slug) {
     let baseSlug = slugify(this.title, { lower: true, strict: true }) || "service";
     let slug = baseSlug;
     try {
