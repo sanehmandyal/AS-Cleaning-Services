@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-export const LogoIcon = ({ className = "w-10 h-10", alt = "AS Full Home Cleaning Logo" }) => {
+export const LogoIcon = ({ className = "w-10 h-10", alt = "AS Full Deep Home Cleaning Service Logo" }) => {
   return (
     <img
       src="/images/logo.png"
@@ -31,8 +31,8 @@ export const Logo = ({ variant = "dark", size = "normal", showTagline = true, to
               : "text-sm sm:text-lg lg:text-xl"
           } ${isLight ? "text-white" : "text-[#0F172A]"}`}
         >
-          AS <span className="text-[#0284C7]">FULL HOME</span>
-          <span className="hidden sm:inline text-[#0284C7]"> CLEANING</span>
+          AS <span className="text-[#0284C7]">FULL DEEP HOME</span>
+          <span className="hidden sm:inline text-[#0284C7]"> CLEANING SERVICE</span>
         </span>
         {showTagline && (
           <span

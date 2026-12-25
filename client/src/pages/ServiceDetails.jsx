@@ -121,7 +121,7 @@ const ServiceDetails = () => {
   ).slice(0, 3);
 
   const whatsappInquiryUrl = `https://wa.me/917337434538?text=${encodeURIComponent(
-    `Hello AS Full Home Cleaning, I would like to inquire about ${service.title} in Gurugram / Haryana.`
+    `Hello AS Full Deep Home Cleaning Service, I would like to inquire about ${service.title} in Gurugram / Haryana.`
   )}`;
 
   return (
@@ -131,7 +131,7 @@ const ServiceDetails = () => {
         title={`${service.title} Services in Gurugram, Haryana`}
         description={
           service.shortDescription ||
-          `Professional ${service.title} by AS Full Home Cleaning. Trained staff, eco-friendly supplies, 100% satisfaction guarantee in Gurugram, Haryana & North India.`
+          `Professional ${service.title} by AS Full Deep Home Cleaning Service. Trained staff, eco-friendly supplies, 100% satisfaction guarantee in Gurugram, Haryana & North India.`
         }
         canonicalPath={`/services/${service.slug || service.id}`}
         ogImage={service.image}
@@ -143,7 +143,7 @@ const ServiceDetails = () => {
       <section className="relative h-80 sm:h-96 lg:h-[420px] bg-slate-900 overflow-hidden">
         <img
           src={resolveMediaUrl(service.image)}
-          alt={service.imageAlt || `${service.title} - AS Full Home Cleaning`}
+          alt={service.imageAlt || `${service.title} - AS Full Deep Home Cleaning Service`}
           className="w-full h-full object-cover opacity-40 scale-105"
           onError={(e) => {
             e.currentTarget.src =

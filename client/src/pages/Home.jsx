@@ -279,7 +279,7 @@ const whyChooseUsFeatures = [
   },
 ];
 
-// Actual Google Maps Reviews for AS Full Home Cleaning (Gurugram)
+// Actual Google Maps Reviews for AS Full Deep Home Cleaning Service (Gurugram)
 const googleReviews = [
   {
     initials: "GR",
@@ -369,7 +369,7 @@ const Home = () => {
   const [quickSubmitting, setQuickSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "AS Full Home Cleaning | Clean Spaces • Healthy Lives";
+    document.title = "AS Full Deep Home Cleaning Service | Clean Spaces • Healthy Lives";
     // 1. Fetch live services from database
     serviceApi
       .getAll()
@@ -524,7 +524,7 @@ const Home = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Home & Office Deep Cleaning Services in Gurugram, Haryana"
-        description="AS Full Home Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538."
+        description="AS Full Deep Home Cleaning Service provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538."
         canonicalPath="/"
         schema={buildLocalBusinessSchema()}
       />
@@ -590,7 +590,7 @@ const Home = () => {
                   >
                     <img
                       src={service.image}
-                      alt={`${service.title} - AS Full Home Cleaning`}
+                      alt={`${service.title} - AS Full Deep Home Cleaning Service`}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       onError={(e) => {
@@ -671,7 +671,7 @@ const Home = () => {
       {/* 3. INTERACTIVE BEFORE & AFTER TRANSFORMATION SHOWCASE */}
       <TransformationShowcase />
 
-      {/* 6. WHY CHOOSE AS FULL HOME CLEANING */}
+      {/* 6. WHY CHOOSE AS Full Deep Home Cleaning Service */}
       <section id="why-choose-us" className="py-16 sm:py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -681,7 +681,7 @@ const Home = () => {
               THE AS DIFFERENCE
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Why Choose AS Full Home Cleaning
+              Why Choose AS Full Deep Home Cleaning Service
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
               Built on punctuality, rigorous training standards, and reliable domestic care you can trust with your keys.
@@ -827,7 +827,7 @@ const Home = () => {
                 <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                   <p>
                     {settings.homepage?.aboutText1 ||
-                      "At AS Full Home Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development."}
+                      "At AS Full Deep Home Cleaning Service, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development."}
                   </p>
                   <p>
                     {settings.homepage?.aboutText2 ||
@@ -896,7 +896,7 @@ const Home = () => {
 
                   <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     <p>
-                      Looking for reliable home and office deep cleaning in Gurugram, Haryana? AS Full Home Cleaning (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
+                      Looking for reliable home and office deep cleaning in Gurugram, Haryana? AS Full Deep Home Cleaning Service (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
                     </p>
                     <p>
                       Serving Gurugram, Samaspur (Sector 57), and across Haryana — Open 24 hours, 7 days a week.
@@ -1004,7 +1004,7 @@ const Home = () => {
                 Need Your Home or Office Deep Cleaned?
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                Call AS Full Home Cleaning today and discuss your cleaning requirement with our specialists. Available 24/7 across Gurugram &amp; Haryana.
+                Call AS Full Deep Home Cleaning Service today and discuss your cleaning requirement with our specialists. Available 24/7 across Gurugram &amp; Haryana.
               </p>
             </div>
 
@@ -1105,7 +1105,7 @@ const Home = () => {
                 DIRECT LINE & SUPPORT
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-                Get In Touch With AS Full Home Cleaning
+                Get In Touch With AS Full Deep Home Cleaning Service
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-8">
                 Reach out now for immediate assistance, same-day emergency tank flushings, or scheduled seasonal deep cleaning estimates.

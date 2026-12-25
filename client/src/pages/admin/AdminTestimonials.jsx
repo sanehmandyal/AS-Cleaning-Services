@@ -29,7 +29,7 @@ const AdminTestimonials = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Testimonials | Admin | AS Full Home Cleaning";
+    document.title = "Manage Testimonials | Admin | AS Full Deep Home Cleaning Service";
     load();
   }, []);
 

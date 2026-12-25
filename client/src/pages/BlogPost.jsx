@@ -26,7 +26,7 @@ const fallbackBlogs = [
     category: "Sustainability",
     excerpt: "Why switching to plant-based green cleaning solutions is safer for your family and pets.",
     content:
-      "Traditional household cleansers often contain volatile organic compounds (VOCs), harsh chlorine bleaches, and synthetic fragrances that aggravate respiratory conditions and trigger pet allergies. At AS Full Home Cleaning, we utilize certified plant-derived, biodegradable surfactants and food-grade mineral descalers. These solutions deliver hospital-grade germ kill rates without releasing toxic fumes into your closed indoor air. They are gentle on expensive Italian marble, delicate tile grout, and hardwood finishes, ensuring your home remains both thoroughly sanitized and safely chemical-free.",
+      "Traditional household cleansers often contain volatile organic compounds (VOCs), harsh chlorine bleaches, and synthetic fragrances that aggravate respiratory conditions and trigger pet allergies. At AS Full Deep Home Cleaning Service, we utilize certified plant-derived, biodegradable surfactants and food-grade mineral descalers. These solutions deliver hospital-grade germ kill rates without releasing toxic fumes into your closed indoor air. They are gentle on expensive Italian marble, delicate tile grout, and hardwood finishes, ensuring your home remains both thoroughly sanitized and safely chemical-free.",
     image: "https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1200",
     author: "AS Cleaning Team",
     publishedDate: new Date(),

@@ -57,7 +57,7 @@ const Blog = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    document.title = "Cleaning Tips & Blog | AS Full Home Cleaning";
+    document.title = "Cleaning Tips & Blog | AS Full Deep Home Cleaning Service";
     blogApi
       .getAll()
       .then((res) => {
@@ -80,7 +80,7 @@ const Blog = () => {
     <div className="relative overflow-hidden">
       <SEOHead
         title="Cleaning Tips, Guides & Hygiene Insights"
-        description="Expert cleaning advice, eco-friendly maintenance habits, and deep cleaning guides from the AS Full Home Cleaning professional crew in Gurugram & Haryana."
+        description="Expert cleaning advice, eco-friendly maintenance habits, and deep cleaning guides from the AS Full Deep Home Cleaning Service professional crew in Gurugram & Haryana."
         canonicalPath="/blog"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

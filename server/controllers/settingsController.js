@@ -35,7 +35,7 @@ const defaultFaqs = [
     category: "Booking",
   },
   {
-    question: "What services does AS Full Home Cleaning provide in Gurugram?",
+    question: "What services does AS Full Deep Home Cleaning Service provide in Gurugram?",
     answer:
       "We specialize in Full Home Deep Cleaning, Sofa Cleaning, Bathroom Cleaning, Kitchen Deep Cleaning, Office Cleaning, Glass Cleaning, Floor Scrubbing, and Move-In / Move-Out Cleaning.",
     category: "Services",

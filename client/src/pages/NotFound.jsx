@@ -8,7 +8,7 @@ const NotFound = () => {
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
       <SEOHead
         title="404 - Page Not Found"
-        description="The requested page could not be found. Return to AS Full Home Cleaning home or explore our professional cleaning services."
+        description="The requested page could not be found. Return to AS Full Deep Home Cleaning Service home or explore our professional cleaning services."
       />
       <p className="text-7xl font-bold text-primary-light mb-2">404</p>
       <h1 className="text-2xl font-bold text-ink mb-3">Page Not Found</h1>

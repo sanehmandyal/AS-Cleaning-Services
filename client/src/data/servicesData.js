@@ -1,4 +1,4 @@
-// Comprehensive verified service information for AS Full Home Cleaning
+// Comprehensive verified service information for AS Full Deep Home Cleaning Service
 // Used as fallback & SEO baseline, preserving full dynamic override by admin database
 
 export const verifiedServices = [
