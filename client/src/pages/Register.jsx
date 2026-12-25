@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 
 const Register = () => {
   useEffect(() => {
-    document.title = "Admin Login | AS Cleaning Services";
+    document.title = "Admin Login | AS Full Home Cleaning";
   }, []);
 
   return <Navigate to="/login" replace />;

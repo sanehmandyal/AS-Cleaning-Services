@@ -49,23 +49,6 @@ const ensureInitialData = async () => {
     if (serviceCount === 0) {
       const defaultServices = [
         {
-          title: "Water Tank Cleaning",
-          slug: "water-tank-cleaning",
-          icon: "FaWater",
-          shortDescription: "High-pressure rotary de-sludging and food-grade disinfectant scrub to eliminate sediment, algae, and bacteria from domestic water tanks.",
-          description: "Our 5-stage scientific water tank cleaning protocol uses high-pressure rotary sediment flushing, sludge extraction vacuuming, safe food-grade antibacterial scrubbing, and UV/disinfectant reservoir sanitization for crystal-clear, safe water.",
-          image: "/images/services/water-tank-cleaning.jpg",
-          price: 1499,
-          priceUnit: "starting at",
-          duration: "60-90 mins",
-          features: [
-            "High-pressure rotary de-sludging & sediment flushing",
-            "Food-grade safe disinfectant scrub for inner walls",
-            "Overhead & underground reservoir sanitation",
-          ],
-          isActive: true,
-        },
-        {
           title: "Deep Cleaning",
           slug: "deep-cleaning",
           icon: "FaBroom",
@@ -381,7 +364,7 @@ if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "AS Cleaning Services API is active and running 🚀",
+    message: "AS Full Home Cleaning API is active and running 🚀",
     status: "healthy",
     timestamp: new Date().toISOString(),
   });
@@ -403,7 +386,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Health check
 app.get("/api/health", (req, res) => {
-  res.json({ success: true, message: "AS Cleaning Services API is running" });
+  res.json({ success: true, message: "AS Full Home Cleaning API is running" });
 });
 
 // API routes
@@ -423,5 +406,5 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`AS Cleaning Services API running on port ${PORT} in ${process.env.NODE_ENV || "development"} mode`);
+  console.log(`AS Full Home Cleaning API running on port ${PORT} in ${process.env.NODE_ENV || "development"} mode`);
 });

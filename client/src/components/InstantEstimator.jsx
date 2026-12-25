@@ -14,24 +14,24 @@ import {
 import { contactApi } from "../services/contactApi";
 
 const serviceTypes = [
-  { id: "water-tank", label: "Water Tank Cleaning", defaultTime: "60-90 mins", desc: "Rotary jet sludge wash & food-grade sanitizing" },
   { id: "home-deep", label: "Home Deep Cleaning", defaultTime: "4-6 hours", desc: "Wall-to-wall detailed sanitizing & switchboards" },
   { id: "kitchen", label: "Kitchen Degreasing", defaultTime: "2-3 hours", desc: "Chimney filter, stove, tiles & cabinet scrub" },
   { id: "bathroom", label: "Bathroom Cleaning", defaultTime: "1-2 hours", desc: "Hard-water descaling & shower glass polish" },
   { id: "sofa", label: "Sofa / Upholstery", defaultTime: "1-2 hours", desc: "Deep fabric shampoo extraction & stain purge" },
+  { id: "office", label: "Office Cleaning", defaultTime: "3-5 hours", desc: "Workstations, cabins, conference rooms & glass" },
 ];
 
 const sizeOptions = {
-  "water-tank": ["500 Litres (Overhead)", "1,000 Litres (Standard)", "2,000+ Litres (Large/Underground)", "Multiple Commercial Tanks"],
   "home-deep": ["1 BHK Apartment", "2 BHK Apartment", "3 BHK / 4 BHK Apartment", "Independent Villa / Duplex", "Commercial Office"],
   "kitchen": ["Standard Modular Kitchen", "Large L-Shaped Kitchen", "Commercial Restaurant Kitchen"],
   "bathroom": ["1 Bathroom", "2 Bathrooms", "3+ Bathrooms (Full House)"],
   "sofa": ["3-Seater Sofa", "5-Seater (3+1+1) Sofa", "L-Shaped Sectional Sofa", "Mattress & Dining Chairs"],
+  "office": ["Small Office (Up to 1,000 sq.ft)", "Medium Office (1,000 - 3,000 sq.ft)", "Large Commercial Floor"],
 };
 
 const InstantEstimator = () => {
-  const [selectedService, setSelectedService] = useState("water-tank");
-  const [selectedSize, setSelectedSize] = useState(sizeOptions["water-tank"][1]);
+  const [selectedService, setSelectedService] = useState("home-deep");
+  const [selectedSize, setSelectedSize] = useState(sizeOptions["home-deep"][1]);
   const [urgency, setUrgency] = useState("standard");
   const [callbackPhone, setCallbackPhone] = useState("");
   const [callbackSubmitting, setCallbackSubmitting] = useState(false);
@@ -69,7 +69,7 @@ const InstantEstimator = () => {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello AS Cleaning Services! I would like a quote for:\n• Service: ${currentService.label}\n• Size/Scope: ${selectedSize}\n• Timing: ${urgency === "urgent" ? "Urgent / Same-Day" : "Flexible Scheduling"}\nPlease provide availability and pricing.`
+    `Hello AS Full Home Cleaning! I would like a quote for:\n• Service: ${currentService.label}\n• Size/Scope: ${selectedSize}\n• Timing: ${urgency === "urgent" ? "Urgent / Same-Day" : "Flexible Scheduling"}\nPlease provide availability and pricing.`
   );
 
   return (

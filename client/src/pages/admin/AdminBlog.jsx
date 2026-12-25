@@ -6,7 +6,7 @@ import { galleryApi } from "../../services/galleryApi";
 import { resolveMediaUrl } from "../../utils/mediaUrl";
 import { Spinner, EmptyState } from "../../components/UIState";
 
-const emptyForm = { title: "", image: "", excerpt: "", content: "", category: "Cleaning Tips", author: "AS Cleaning Services Team", published: false };
+const emptyForm = { title: "", image: "", excerpt: "", content: "", category: "Cleaning Tips", author: "AS Full Home Cleaning Team", published: false };
 
 const AdminBlog = () => {
   const [blogs, setBlogs] = useState([]);
@@ -26,7 +26,7 @@ const AdminBlog = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Blog | Admin | AS Cleaning Services";
+    document.title = "Manage Blog | Admin | AS Full Home Cleaning";
     load();
   }, []);
 

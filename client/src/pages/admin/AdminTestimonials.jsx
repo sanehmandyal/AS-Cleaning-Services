@@ -29,7 +29,7 @@ const AdminTestimonials = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Testimonials | Admin | AS Cleaning Services";
+    document.title = "Manage Testimonials | Admin | AS Full Home Cleaning";
     load();
   }, []);
 
@@ -174,7 +174,7 @@ const AdminTestimonials = () => {
                 <input
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  placeholder="e.g. Water Tank Cleaning Client"
+                  placeholder="e.g. Home Deep Cleaning Client"
                   className="input-field"
                 />
               </div>

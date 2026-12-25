@@ -7,17 +7,6 @@ import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaU
 
 const transformations = [
   {
-    id: "tank",
-    title: "Water Tank Cleaning",
-    tagline: "Heavy Sludge & Algae Elimination",
-    image: "/images/transformations/water-tank.jpg",
-    beforeText: "Dark mud, heavy bacterial sludge & contaminated tank walls",
-    afterText: "100% sterilized, food-grade disinfected, crystal clear pure water",
-    serviceLink: "/booking?service=water-tank-cleaning",
-    time: "Takes ~60-90 Mins",
-    highlight: "150-Bar Rotary Pressure Flush",
-  },
-  {
     id: "kitchen",
     title: "Kitchen Degreasing",
     tagline: "Oil-Stained Chimney & Stove Stripping",
@@ -61,7 +50,7 @@ const TransformationShowcase = () => {
           id: t._id || `tr-${idx}`,
         }))
       : transformations;
-  const [activeTab, setActiveTab] = useState(list[0]?.id || "tank");
+  const [activeTab, setActiveTab] = useState(list[0]?.id || "kitchen");
   const activeItem = list.find((t) => t.id === activeTab) || list[0];
 
   return (

@@ -21,7 +21,7 @@ const AdminCustomers = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Customers | Admin | AS Cleaning Services";
+    document.title = "Manage Customers | Admin | AS Full Home Cleaning";
   }, []);
 
   useEffect(() => {

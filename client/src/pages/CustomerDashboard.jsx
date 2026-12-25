@@ -21,7 +21,7 @@ const CustomerDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "My Dashboard | AS Cleaning Services";
+    document.title = "My Dashboard | AS Full Home Cleaning";
     bookingApi
       .getAll()
       .then((res) => setBookings(res.data.data))

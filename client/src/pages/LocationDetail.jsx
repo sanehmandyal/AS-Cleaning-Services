@@ -77,7 +77,7 @@ const LocationDetail = () => {
   } = locationData;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello AS Cleaning Services, I would like to inquire about professional cleaning services in ${name} (${state}).`
+    `Hello AS Full Home Cleaning, I would like to inquire about professional cleaning services in ${name} (${state}).`
   );
   const whatsappUrl = `https://wa.me/917337434538?text=${whatsappMessage}`;
   const bookingUrl = `/booking?city=${encodeURIComponent(name)}`;
@@ -104,7 +104,7 @@ const LocationDetail = () => {
         description={metaDescription}
         canonicalUrl={`https://as-cleaning-services.vercel.app/locations/${locationData.slug}`}
         structuredData={schemas}
-        keywords={`cleaning services in ${name}, home cleaning ${name}, water tank cleaning ${name}, deep cleaning ${name}, bathroom cleaning ${name}, sofa cleaning ${name}, ${state} cleaning services`}
+        keywords={`cleaning services in ${name}, home cleaning ${name}, deep cleaning ${name}, bathroom cleaning ${name}, sofa cleaning ${name}, ${state} cleaning services`}
       />
 
       <div className="bg-slate-50 min-h-screen">
@@ -217,7 +217,7 @@ const LocationDetail = () => {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 aspect-[4/3] bg-slate-800 group">
                   <img
                     src={heroImage}
-                    alt={`Cleaning Services in ${name} - AS Cleaning Services`}
+                    alt={`Cleaning Services in ${name} - AS Full Home Cleaning`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="eager"
                   />
@@ -229,7 +229,7 @@ const LocationDetail = () => {
                       Doorstep Service Anywhere in {name}
                     </p>
                     <p className="text-slate-300 text-xs mt-1">
-                      Equipped with rotary scrubbers, steam cleaners & food-grade water tank jets.
+                      Equipped with rotary scrubbers, steam cleaners &amp; upholstery extraction machines.
                     </p>
                   </div>
                 </div>
@@ -290,7 +290,7 @@ const LocationDetail = () => {
                   TAILORED FOR {name.toUpperCase()}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                  Why AS Cleaning Services is Trusted in {name}
+                  Why AS Full Home Cleaning is Trusted in {name}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
                   Cleaning requirements in {name} differ based on local water mineral hardness, seasonal humidity, dust levels, and architecture. Our experienced crews carry tailored chemical formulations and machinery specifically suited for the local conditions in {name}.
@@ -315,11 +315,11 @@ const LocationDetail = () => {
                 <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl">
                   <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
                     <div>
-                      <h3 className="font-bold text-lg text-white">5-Stage Water Tank Cleaning</h3>
+                      <h3 className="font-bold text-lg text-white">5-Step Deep Cleaning Standard</h3>
                       <p className="text-xs text-slate-400">Certified hygiene process in {name}</p>
                     </div>
                     <span className="p-2.5 rounded-xl bg-sky-500/20 text-sky-400">
-                      <FaWater size={18} />
+                      <FaBroom size={18} />
                     </span>
                   </div>
 
@@ -330,10 +330,10 @@ const LocationDetail = () => {
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-white">
-                          Mechanized Sludge Dewatering
+                          Property &amp; Surface Assessment
                         </h4>
                         <p className="text-[11px] sm:text-xs text-slate-400">
-                          Rapid evacuation of all dirty water, sediment, and silt.
+                          Inspecting upholstery, marble, glass, and heavy grime zones before starting.
                         </p>
                       </div>
                     </div>
@@ -343,10 +343,10 @@ const LocationDetail = () => {
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-white">
-                          High-Pressure Rotary Jet Wash
+                          HEPA Dust &amp; Cobweb Extraction
                         </h4>
                         <p className="text-[11px] sm:text-xs text-slate-400">
-                          Dislodges calcified limescale, algae, and biofilm from walls and ceiling.
+                          Thorough dry vacuuming of sofas, carpets, mattresses, fans, and window tracks.
                         </p>
                       </div>
                     </div>
@@ -356,10 +356,10 @@ const LocationDetail = () => {
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-white">
-                          Vacuum Sludge Extraction
+                          Kitchen Degreasing &amp; Bathroom Descaling
                         </h4>
                         <p className="text-[11px] sm:text-xs text-slate-400">
-                          Industrial wet vacuuming to leave the tank bed spotless and dry.
+                          Removing stubborn oil, hard-water scale, and stains with surface-safe agents.
                         </p>
                       </div>
                     </div>
@@ -369,10 +369,10 @@ const LocationDetail = () => {
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-white">
-                          Food-Grade Antibacterial Scrub
+                          Floor Polishing &amp; Glass Detailing
                         </h4>
                         <p className="text-[11px] sm:text-xs text-slate-400">
-                          Safe chemical-free antimicrobial wipe that prevents fungal regrowth.
+                          Rotary floor scrubbing and streak-free window and glass partition wiping.
                         </p>
                       </div>
                     </div>
@@ -382,10 +382,10 @@ const LocationDetail = () => {
                       </span>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-white">
-                          Microbial Sanitization & Odor Reset
+                          Final Walkthrough &amp; Handover
                         </h4>
                         <p className="text-[11px] sm:text-xs text-slate-400">
-                          Leaves your drinking water reservoir 100% hygienic and ready to fill.
+                          Complete quality check with you before wrapping up.
                         </p>
                       </div>
                     </div>
@@ -397,7 +397,7 @@ const LocationDetail = () => {
                       href="tel:07337434538"
                       className="text-xs font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
                     >
-                      <span>Book Tank Clean</span>
+                      <span>Book Deep Clean</span>
                       <FaArrowRight size={10} />
                     </a>
                   </div>
@@ -502,7 +502,7 @@ const LocationDetail = () => {
               <div className="lg:col-span-7">
                 <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md h-72 sm:h-80 bg-slate-100">
                   <iframe
-                    title={`AS Cleaning Services Map - ${name}`}
+                    title={`AS Full Home Cleaning Map - ${name}`}
                     src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
                     width="100%"
                     height="100%"
@@ -565,7 +565,7 @@ const LocationDetail = () => {
         <section className="py-12 bg-slate-900 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
-              Explore AS Cleaning Services in Other Locations
+              Explore AS Full Home Cleaning in Other Locations
             </h3>
             <p className="text-xs text-slate-400 mb-6">
               We provide professional cleaning across Punjab, Himachal Pradesh & Tricity:

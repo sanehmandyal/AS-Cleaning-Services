@@ -20,7 +20,7 @@ const AdminMessages = () => {
   };
 
   useEffect(() => {
-    document.title = "Messages | Admin | AS Cleaning Services";
+    document.title = "Messages | Admin | AS Full Home Cleaning";
     load();
   }, []);
 

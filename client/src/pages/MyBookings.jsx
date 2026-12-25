@@ -19,7 +19,7 @@ const MyBookings = () => {
   };
 
   useEffect(() => {
-    document.title = "My Bookings | AS Cleaning Services";
+    document.title = "My Bookings | AS Full Home Cleaning";
     load();
   }, []);
 

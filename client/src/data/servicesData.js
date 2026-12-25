@@ -1,4 +1,4 @@
-// Comprehensive verified service information for AS Cleaning Services
+// Comprehensive verified service information for AS Full Home Cleaning
 // Used as fallback & SEO baseline, preserving full dynamic override by admin database
 
 export const verifiedServices = [
@@ -74,80 +74,7 @@ export const verifiedServices = [
         answer: "We recommend a deep clean every 3 to 6 months to prevent allergen buildup, mold spores, and persistent tile limescale.",
       },
     ],
-    relatedSlugs: ["home-cleaning", "bathroom-cleaning", "kitchen-cleaning", "water-tank-cleaning"],
-  },
-  {
-    _id: "srv-water-tank-cleaning",
-    id: "water-tank-cleaning",
-    slug: "water-tank-cleaning",
-    title: "Water Tank Cleaning",
-    shortDescription: "High-pressure rotary de-sludging and food-grade disinfectant scrub for pure, hygienic water storage.",
-    description: "Our 5-stage scientific water tank cleaning eliminates toxic sediment, algae biofilms, silt, and bacterial pathogens from overhead plastic Sintex tanks and underground concrete storage reservoirs using high-pressure rotary jets and food-grade UV/disinfectant treatment.",
-    icon: "FaWater",
-    image: "/images/services/water-tank-cleaning.jpg",
-    price: 0,
-    priceUnit: "starting at",
-    duration: "1-2 hours",
-    features: [
-      "Submersible high-flow automatic de-watering",
-      "Rotary high-pressure jet sludge dislodging",
-      "Food-grade antibacterial wall scrubbing",
-      "Industrial vacuum extraction of leftover sediment",
-      "Ultra-hygienic overhead and underground tank servicing",
-      "Zero chemical residue safe for immediate drinking water usage",
-    ],
-    included: [
-      "Overhead PVC, Sintex, or stainless steel tanks",
-      "Underground RCC concrete water reservoirs",
-      "Wall, ceiling, and base scrub & rinse",
-      "Pre and post tank inspection report",
-    ],
-    excluded: [
-      "External underground plumbing line replacement",
-      "Major civil masonry cracks in concrete tanks",
-    ],
-    process: [
-      {
-        step: 1,
-        title: "Rapid De-Watering",
-        desc: "Draining dirty water using heavy-duty submersible slurry pumps while protecting household connections.",
-      },
-      {
-        step: 2,
-        title: "Sludge & Silt Extraction",
-        desc: "Vacuum removal of accumulated clay, sand, rust, and bottom sludge layer without scratching tank walls.",
-      },
-      {
-        step: 3,
-        title: "High-Pressure Rotary Jetting",
-        desc: "150-bar rotary water jets strip stubborn microbial biofilms, algae patches, and scale from all internal walls.",
-      },
-      {
-        step: 4,
-        title: "Food-Grade Disinfection",
-        desc: "Application of certified non-toxic, odorless food-grade disinfectant spray to neutralize bacteria and spores.",
-      },
-      {
-        step: 5,
-        title: "Clean Rinse & Inspection",
-        desc: "Final pure water wash and supervisor clearance ensuring crystal clear water storage readiness.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Is the disinfectant safe for drinking water?",
-        answer: "Yes, 100%. We exclusively use food-grade, biodegradable, non-toxic sanitizing agents that leave zero residual odor or taste once refilled.",
-      },
-      {
-        question: "How often should drinking water tanks be cleaned in Zirakpur and Mohali?",
-        answer: "Municipal and groundwater supplies in the Tricity area carry fine silt and minerals. We strongly advise cleaning water storage tanks every 6 months.",
-      },
-      {
-        question: "Do you clean both underground sumps and overhead rooftop tanks?",
-        answer: "Yes, our technicians are certified for confined-space cleaning of underground RCC sumps as well as rooftop Sintex/plastic tanks.",
-      },
-    ],
-    relatedSlugs: ["deep-cleaning", "home-cleaning", "bathroom-cleaning"],
+    relatedSlugs: ["home-cleaning", "bathroom-cleaning", "kitchen-cleaning"],
   },
   {
     _id: "srv-home-cleaning",
@@ -529,7 +456,7 @@ export const verifiedServices = [
         answer: "Yes! Our detailed checklist meets and exceeds rental handover criteria across residential societies in Gurugram, Haryana, and across our service regions.",
       },
     ],
-    relatedSlugs: ["deep-cleaning", "floor-cleaning", "home-cleaning", "water-tank-cleaning"],
+    relatedSlugs: ["deep-cleaning", "floor-cleaning", "home-cleaning"],
   },
   {
     _id: "srv-office-cleaning",

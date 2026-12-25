@@ -22,7 +22,6 @@ const categoryOptions = [
   "Glass Cleaning",
   "Floor Scrubbing",
   "Move-In / Move-Out Cleaning",
-  "Water Tank Cleaning",
 ];
 
 const emptyForm = {
@@ -55,7 +54,7 @@ const AdminGallery = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Gallery | Admin | A S Full Home Deep Cleaning";
+    document.title = "Manage Gallery | Admin | AS Full Home Cleaning";
     load();
   }, []);
 

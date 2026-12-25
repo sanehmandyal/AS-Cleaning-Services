@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { settingsApi } from "../services/settingsApi";
 
 export const defaultSiteSettings = {
-  businessName: "A S Full Home Deep Cleaning",
+  businessName: "AS Full Home Cleaning",
   tagline: "Clean Spaces • Healthy Lives",
   phone: "073374 34538",
   whatsappNumber: "917337434538",
@@ -17,10 +17,10 @@ export const defaultSiteSettings = {
     heroBadge: "Open 24 Hours • Dispatch Ready",
     heroTitle: "Professional Home Cleaning Services You Can Trust",
     heroSubtitle:
-      "A S Full Home Deep Cleaning provides home and office deep cleaning services in Gurugram. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
+      "AS Full Home Cleaning provides home and office deep cleaning services in Gurugram. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
     aboutHeading: "Trusted Local Cleaning Specialists Dedicated to Absolute Precision",
     aboutText1:
-      "At A S Full Home Deep Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development.",
+      "At AS Full Home Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development.",
     aboutText2:
       "We deploy eco-safe, non-toxic sanitizing agents that are safe for pets, children, and elderly residents. From descaling difficult bathroom salts to intensive kitchen degreasing and upholstery extraction, we clean every corner thoroughly.",
     heroImage: "/images/services/home-cleaning.jpg",
@@ -31,19 +31,19 @@ export const defaultSiteSettings = {
     stat2Label: "Support & Call",
   },
   aboutPage: {
-    bannerTitle: "About A S Full Home Deep Cleaning",
+    bannerTitle: "About AS Full Home Cleaning",
     bannerSubtitle:
       "Committed to providing cleaner, healthier living and working environments across Gurugram, Haryana.",
     storyHeading: "Dedicated to Spotless Homes & Offices Across Gurugram",
     storyText1:
-      "Based at Sector 57, Samaspur, Gurugram, A S Full Home Deep Cleaning delivers thorough residential and commercial cleaning tailored to your property.",
+      "Based at Sector 57, Samaspur, Gurugram, AS Full Home Cleaning delivers thorough residential and commercial cleaning tailored to your property.",
     storyText2:
       "Our trained teams use commercial-grade scrubbing machines, extraction vacuums, and non-toxic disinfectants to restore shine and hygiene.",
   },
   seo: {
-    defaultTitle: "A S Full Home Deep Cleaning | Home Deep Cleaning Services in Gurugram",
+    defaultTitle: "AS Full Home Cleaning | Home Deep Cleaning Services in Gurugram",
     defaultDescription:
-      "A S Full Home Deep Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.",
+      "AS Full Home Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.",
     defaultKeywords:
       "Home Deep Cleaning Services in Gurugram, Full Home Deep Cleaning Gurugram, Sofa Cleaning Services Gurugram, Bathroom Cleaning Gurugram, Kitchen Deep Cleaning Gurugram, Office Cleaning Services Gurugram, Glass Cleaning Gurugram, Move-In Move-Out Cleaning Gurugram",
   },
@@ -87,7 +87,7 @@ export const defaultSiteSettings = {
       category: "Booking",
     },
     {
-      question: "What services does A S Full Home Deep Cleaning provide in Gurugram?",
+      question: "What services does AS Full Home Cleaning provide in Gurugram?",
       answer:
         "We specialize in Full Home Deep Cleaning, Sofa Cleaning, Bathroom Cleaning, Kitchen Deep Cleaning, Office Cleaning, Glass Cleaning, Floor Scrubbing, and Move-In / Move-Out Cleaning.",
       category: "Services",

@@ -21,11 +21,11 @@ import Logo from "./Logo";
 
 const defaultFooterServices = [
   { slug: "deep-cleaning", title: "Deep Cleaning" },
-  { slug: "water-tank-cleaning", title: "Water Tank Cleaning" },
   { slug: "home-cleaning", title: "Home & Villa Cleaning" },
   { slug: "bathroom-cleaning", title: "Bathroom Cleaning" },
   { slug: "kitchen-cleaning", title: "Kitchen Degreasing" },
   { slug: "sofa-cleaning", title: "Sofa & Upholstery" },
+  { slug: "office-cleaning", title: "Office Cleaning" },
 ];
 
 const Footer = () => {
@@ -39,12 +39,17 @@ const Footer = () => {
       .getAll()
       .then((res) => {
         if (res.data?.data && res.data.data.length > 0) {
-          setFooterServices(
-            res.data.data.slice(0, 6).map((s) => ({
-              slug: s.slug || s._id,
-              title: s.title,
-            }))
+          const filtered = res.data.data.filter(
+            (s) => !s.slug?.includes("water-tank") && !s.title?.toLowerCase().includes("water tank")
           );
+          if (filtered.length > 0) {
+            setFooterServices(
+              filtered.slice(0, 6).map((s) => ({
+                slug: s.slug || s._id,
+                title: s.title,
+              }))
+            );
+          }
         }
       })
       .catch(() => {});
@@ -59,7 +64,7 @@ const Footer = () => {
             <Logo variant="light" size="normal" />
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed pt-2">
               Professional, reliable and eco-friendly cleaning solutions for homes,
-              water tanks, and commercial properties. Clean Spaces. Healthy Lives.
+              offices, and commercial properties. Clean Spaces. Healthy Lives.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-2">
               {[

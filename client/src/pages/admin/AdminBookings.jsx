@@ -30,7 +30,7 @@ const AdminBookings = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Bookings | Admin | AS Cleaning Services";
+    document.title = "Manage Bookings | Admin | AS Full Home Cleaning";
     serviceApi.getAll({ all: true }).then((res) => setServices(res.data.data));
   }, []);
 

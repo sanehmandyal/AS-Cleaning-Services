@@ -9,7 +9,7 @@ const blogSchema = new mongoose.Schema(
     excerpt: { type: String, default: "" },
     content: { type: String, required: true },
     category: { type: String, default: "Cleaning Tips" },
-    author: { type: String, default: "AS Cleaning Services Team" },
+    author: { type: String, default: "AS Full Home Cleaning Team" },
     published: { type: Boolean, default: false },
     publishedDate: { type: Date },
   },

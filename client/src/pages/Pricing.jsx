@@ -55,7 +55,7 @@ const Pricing = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    document.title = "Pricing | AS Cleaning Services";
+    document.title = "Pricing | AS Full Home Cleaning";
     serviceApi
       .getAll()
       .then((res) => {
@@ -78,7 +78,7 @@ const Pricing = () => {
     <div>
       <SEOHead
         title="Transparent Pricing & Cleaning Packages"
-        description="Affordable and transparent cleaning rates for homes, apartments, offices, water tanks, and commercial spaces across Gurugram, Haryana & North India."
+        description="Affordable and transparent cleaning rates for homes, apartments, offices, sofas, and commercial spaces across Gurugram, Haryana & North India."
         canonicalPath="/pricing"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

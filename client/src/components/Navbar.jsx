@@ -45,13 +45,6 @@ const serviceDropdownItems = [
     tag: "Intensive",
   },
   {
-    slug: "water-tank-cleaning",
-    label: "Water Tank Cleaning",
-    desc: "5-stage rotary jet & food-grade scrub",
-    icon: FaWater,
-    tag: "Popular",
-  },
-  {
     slug: "home-cleaning",
     label: "Home & Villa",
     desc: "Complete residential dust & living care",
@@ -133,12 +126,6 @@ const serviceDropdownItems = [
 // Interactive Features & Resources Dropdown
 const featureDropdownItems = [
   {
-    to: "/#process",
-    label: "5-Stage Water Tank Process",
-    desc: "Scientific sterilization methodology",
-    icon: FaShieldAlt,
-  },
-  {
     to: "/#transformations",
     label: "Before & After Showcase",
     desc: "Cleaning process & transformation highlights",
@@ -199,7 +186,13 @@ const Navbar = () => {
             FaCouch,
             FaBuilding,
           };
-          const mapped = res.data.data.map((s) => {
+          const mapped = res.data.data
+            .filter(
+              (s) =>
+                !(s.slug || "").toLowerCase().includes("water-tank") &&
+                !(s.title || "").toLowerCase().includes("water tank")
+            )
+            .map((s) => {
             const fallback =
               serviceDropdownItems.find(
                 (f) =>

@@ -32,7 +32,6 @@ import { useSite } from "../context/SiteContext";
 import { resolveMediaUrl, buildWhatsAppUrl, buildTelHref } from "../utils/mediaUrl";
 import Hero from "../components/Hero";
 import TransformationShowcase from "../components/TransformationShowcase";
-import WaterTankProcess from "../components/WaterTankProcess";
 import * as FaIcons from "react-icons/fa";
 import { contactApi } from "../services/contactApi";
 import { testimonialApi } from "../services/testimonialApi";
@@ -59,24 +58,6 @@ const allServices = [
     ],
     ctaText: "Book Deep Cleaning",
     link: "/booking?service=deep-cleaning",
-  },
-  {
-    id: "water-tank-cleaning",
-    category: "popular",
-    tag: "CUSTOMER FAVORITE",
-    tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    icon: FaWater,
-    title: "Water Tank Cleaning",
-    description:
-      "High-pressure rotary de-sludging and food-grade disinfectant scrub to eliminate sediment, algae, and bacteria from domestic water tanks.",
-    image: "/images/services/water-tank-cleaning.jpg",
-    features: [
-      "High-pressure rotary de-sludging & sediment flushing",
-      "Food-grade safe disinfectant scrub for inner walls",
-      "Overhead & underground reservoir sanitation",
-    ],
-    ctaText: "Book Tank Cleaning",
-    link: "/booking?service=water-tank-cleaning",
   },
   {
     id: "home-cleaning",
@@ -288,17 +269,17 @@ const whyChooseUsFeatures = [
     icon: FaBolt,
     title: "Quick Response",
     description:
-      "Instant replies on call and WhatsApp so your urgent needs, water tank cleanings, or quick turnover emergencies are resolved immediately.",
+      "Instant replies on call and WhatsApp so your urgent deep cleanings, move-in turnovers, or office sanitization needs are resolved immediately.",
   },
   {
     icon: FaClock,
     title: "Available 24 Hours",
     description:
-      "Flexible round-the-clock scheduling to seamlessly suit your busy work routines, weekend shifts, and emergency domestic water requirements.",
+      "Flexible round-the-clock scheduling to seamlessly suit your busy work routines, weekend shifts, and urgent home or office cleaning requirements.",
   },
 ];
 
-// Actual Google Maps Reviews for A S Full Home Deep Cleaning (Gurugram)
+// Actual Google Maps Reviews for AS Full Home Cleaning (Gurugram)
 const googleReviews = [
   {
     initials: "GR",
@@ -348,12 +329,12 @@ const howItWorksSteps = [
 // FAQs Data
 const faqsData = [
   {
-    q: "How do I book a water tank or home cleaning service?",
+    q: "How do I book a full home or office cleaning service?",
     a: "You can book in under two minutes by calling our 24/7 direct helpline at 073374 34538, sending a message on WhatsApp, or using the online Instant Quote form on this page.",
   },
   {
-    q: "What is included in the Water Tank Cleaning process?",
-    a: "Our thorough multi-stage process includes de-sludging, high-pressure rotary sediment washing, industrial vacuum sludge extraction, anti-bacterial scrubbing with food-grade disinfectants, and complete reservoir sterilization.",
+    q: "What is included in the Full Home Deep Cleaning process?",
+    a: "Our thorough multi-stage process includes room-by-room dusting, floor scrubbing, kitchen degreasing, bathroom descaling, sofa and carpet vacuuming, and window & glass cleaning.",
   },
   {
     q: "Do I need to arrange any cleaning supplies or machinery?",
@@ -365,11 +346,11 @@ const faqsData = [
   },
   {
     q: "Do you offer emergency or same-day cleaning services?",
-    a: "Yes, we have 24/7 active dispatch teams ready to assist with urgent water tank sediment issues, post-party cleanups, or quick property turnover emergencies within 30–60 minutes.",
+    a: "Yes, we have 24/7 active dispatch teams ready to assist with urgent move-in/move-out cleanups, post-party cleanups, or quick property turnover emergencies.",
   },
   {
     q: "How are your prices determined without hidden charges?",
-    a: "We believe in 100% transparency. Quotations are provided up-front based on room count, property size, or tank capacity (in litres) with zero hidden fees.",
+    a: "We believe in 100% transparency. Quotations are provided up-front based on room count, property size, and service scope with zero hidden fees.",
   },
 ];
 
@@ -388,7 +369,7 @@ const Home = () => {
   const [quickSubmitting, setQuickSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "AS Home Cleaning Services | Clean Spaces • Healthy Lives";
+    document.title = "AS Full Home Cleaning | Clean Spaces • Healthy Lives";
     // 1. Fetch live services from database
     serviceApi
       .getAll()
@@ -403,7 +384,13 @@ const Home = () => {
             FaCouch,
             FaBuilding,
           };
-          const mapped = res.data.data.map((s) => {
+          const mapped = res.data.data
+            .filter(
+              (s) =>
+                !(s.slug || "").toLowerCase().includes("water-tank") &&
+                !(s.title || "").toLowerCase().includes("water tank")
+            )
+            .map((s) => {
             const fallback =
               allServices.find(
                 (f) =>
@@ -537,7 +524,7 @@ const Home = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Home & Office Deep Cleaning Services in Gurugram, Haryana"
-        description="A S Full Home Deep Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538."
+        description="AS Full Home Cleaning provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538."
         canonicalPath="/"
         schema={buildLocalBusinessSchema()}
       />
@@ -603,7 +590,7 @@ const Home = () => {
                   >
                     <img
                       src={service.image}
-                      alt={`${service.title} - AS Cleaning Services`}
+                      alt={`${service.title} - AS Full Home Cleaning`}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                       onError={(e) => {
@@ -684,10 +671,7 @@ const Home = () => {
       {/* 3. INTERACTIVE BEFORE & AFTER TRANSFORMATION SHOWCASE */}
       <TransformationShowcase />
 
-      {/* 4. 5-STAGE SCIENTIFIC WATER TANK CLEANING PROCESS */}
-      <WaterTankProcess />
-
-      {/* 6. WHY CHOOSE AS HOME CLEANING SERVICES (Image 4) */}
+      {/* 6. WHY CHOOSE AS FULL HOME CLEANING */}
       <section id="why-choose-us" className="py-16 sm:py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -697,7 +681,7 @@ const Home = () => {
               THE AS DIFFERENCE
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Why Choose AS Home Cleaning Services
+              Why Choose AS Full Home Cleaning
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
               Built on punctuality, rigorous training standards, and reliable domestic care you can trust with your keys.
@@ -843,7 +827,7 @@ const Home = () => {
                 <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                   <p>
                     {settings.homepage?.aboutText1 ||
-                      "At A S Full Home Deep Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development."}
+                      "At AS Full Home Cleaning, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development."}
                   </p>
                   <p>
                     {settings.homepage?.aboutText2 ||
@@ -912,7 +896,7 @@ const Home = () => {
 
                   <div className="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
                     <p>
-                      Looking for reliable home and office deep cleaning in Gurugram, Haryana? A S Full Home Deep Cleaning (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
+                      Looking for reliable home and office deep cleaning in Gurugram, Haryana? AS Full Home Cleaning (Samaspur Tigra Rd, Block F, Sector 57, Gurugram) specializes in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.
                     </p>
                     <p>
                       Serving Gurugram, Samaspur (Sector 57), and across Haryana — Open 24 hours, 7 days a week.
@@ -981,7 +965,7 @@ const Home = () => {
               How It Works
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-              Booking a spotless home or sanitized water tank takes less than two minutes.
+              Booking a spotless home or office deep clean takes less than two minutes.
             </p>
           </div>
 
@@ -1017,10 +1001,10 @@ const Home = () => {
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="text-center lg:text-left max-w-2xl">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-                Need Your Home or Water Tank Cleaned?
+                Need Your Home or Office Deep Cleaned?
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                Call AS Home Cleaning Services today and discuss your cleaning requirement with our specialists. Available 24/7 across the metropolitan area.
+                Call AS Full Home Cleaning today and discuss your cleaning requirement with our specialists. Available 24/7 across Gurugram &amp; Haryana.
               </p>
             </div>
 
@@ -1058,7 +1042,7 @@ const Home = () => {
               Got Questions? We've Got Answers
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-              Everything you need to know about our home cleaning, water tank sanitation, and emergency dispatch.
+              Everything you need to know about our home, sofa, kitchen, bathroom, office, and floor cleaning services.
             </p>
           </div>
 
@@ -1121,7 +1105,7 @@ const Home = () => {
                 DIRECT LINE & SUPPORT
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-                Get In Touch With AS Home Cleaning
+                Get In Touch With AS Full Home Cleaning
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-8">
                 Reach out now for immediate assistance, same-day emergency tank flushings, or scheduled seasonal deep cleaning estimates.

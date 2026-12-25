@@ -13,11 +13,15 @@ import { buildBreadcrumbSchema } from "../utils/seoSchema";
 
 const defaultServicesList = [
   { _id: "deep-cleaning", title: "Deep Cleaning" },
-  { _id: "water-tank-cleaning", title: "Water Tank Cleaning" },
   { _id: "home-cleaning", title: "Home Cleaning" },
   { _id: "bathroom-cleaning", title: "Bathroom Cleaning" },
   { _id: "kitchen-cleaning", title: "Kitchen Cleaning" },
   { _id: "sofa-cleaning", title: "Sofa Cleaning" },
+  { _id: "carpet-cleaning", title: "Carpet Cleaning" },
+  { _id: "mattress-cleaning", title: "Pillow & Mattress Dry Cleaning" },
+  { _id: "chair-restoration", title: "Dining Chair Restoration" },
+  { _id: "office-cleaning", title: "Office Cleaning" },
+  { _id: "glass-cleaning", title: "Window & Glass Cleaning" },
   { _id: "floor-cleaning", title: "Floor Cleaning" },
   { _id: "property-cleaning", title: "Property Cleaning" },
 ];
@@ -49,7 +53,7 @@ const Booking = () => {
   const [confirmation, setConfirmation] = useState(null);
 
   useEffect(() => {
-    document.title = "Book a Cleaning | AS Cleaning Services";
+    document.title = "Book a Cleaning | AS Full Home Cleaning";
     const cityParam = params.get("city") || params.get("location");
     if (cityParam) {
       setForm((f) => ({
@@ -60,7 +64,12 @@ const Booking = () => {
     serviceApi
       .getAll()
       .then((res) => {
-        const list = res.data?.data?.length > 0 ? res.data.data : defaultServicesList;
+        const raw = res.data?.data?.length > 0 ? res.data.data : defaultServicesList;
+        const list = raw.filter(
+          (s) =>
+            !(s.slug || "").toLowerCase().includes("water-tank") &&
+            !(s.title || "").toLowerCase().includes("water tank")
+        );
         setServices(list);
         const preselect = params.get("service");
         const found = list.find((s) => s._id === preselect || s.slug === preselect);
@@ -202,7 +211,7 @@ const Booking = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Book Professional Cleaning Online"
-        description="Schedule a home deep cleaning, office cleaning, sofa, kitchen, bathroom, or water tank sanitization online with A S Full Home Deep Cleaning in Gurugram, Haryana. Instant confirmation."
+        description="Schedule a home deep cleaning, office cleaning, sofa, kitchen, bathroom, or glass cleaning online with AS Full Home Cleaning in Gurugram, Haryana. Instant confirmation."
         canonicalPath="/booking"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

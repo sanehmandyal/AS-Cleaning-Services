@@ -26,7 +26,7 @@ const ServiceCard = ({ service, index = 0 }) => {
         >
           <img
             src={resolveMediaUrl(service.image) || fallbackImg}
-            alt={service.imageAlt || `${service.title} - A S Full Home Deep Cleaning`}
+            alt={service.imageAlt || `${service.title} - AS Full Home Cleaning`}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = fallbackImg;

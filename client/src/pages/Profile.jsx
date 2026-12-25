@@ -10,7 +10,7 @@ const Profile = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "My Profile | AS Cleaning Services";
+    document.title = "My Profile | AS Full Home Cleaning";
     if (user) setForm({ name: user.name || "", phone: user.phone || "", password: "" });
   }, [user]);
 

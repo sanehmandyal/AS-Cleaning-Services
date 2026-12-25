@@ -38,7 +38,7 @@ const AdminSettings = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "Settings & CMS | Admin | A S Full Home Deep Cleaning";
+    document.title = "Settings & CMS | Admin | AS Full Home Cleaning";
     if (user) {
       setAccountForm({ name: user.name || "", phone: user.phone || "", password: "" });
     }

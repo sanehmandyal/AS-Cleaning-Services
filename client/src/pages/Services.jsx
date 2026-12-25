@@ -18,7 +18,11 @@ const Services = () => {
       .getAll()
       .then((res) => {
         if (res.data?.data && res.data.data.length > 0) {
-          const live = res.data.data;
+          const live = res.data.data.filter(
+            (s) =>
+              !(s.slug || "").toLowerCase().includes("water-tank") &&
+              !(s.title || "").toLowerCase().includes("water tank")
+          );
           const existingSlugs = new Set(
             live.map((s) => (s.slug || s._id || "").toLowerCase())
           );
@@ -83,7 +87,7 @@ const Services = () => {
             <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
             <input
               type="text"
-              placeholder="Search services (e.g. water tank, deep clean)..."
+              placeholder="Search services (e.g. sofa, kitchen, deep clean)..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="input-field !pl-11 !py-3 shadow-lg bg-white/95 text-slate-900 backdrop-blur-sm"

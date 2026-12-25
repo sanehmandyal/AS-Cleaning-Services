@@ -22,7 +22,7 @@ const Locations = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = "Service Locations | AS Cleaning Services";
+    document.title = "Service Locations | AS Full Home Cleaning";
   }, []);
 
   const filteredLocations = locationsList.filter((loc) => {
@@ -48,8 +48,8 @@ const Locations = () => {
   return (
     <>
       <SEOHead
-        title="Service Areas & Locations | A S Full Home Deep Cleaning (Haryana, Gurugram, Samaspur)"
-        description="Discover service locations covered by A S Full Home Deep Cleaning in Haryana, Gurugram, and Samaspur (Sector 57). Call 073374 34538."
+        title="Service Areas & Locations | AS Full Home Cleaning (Haryana, Gurugram, Samaspur)"
+        description="Discover service locations covered by AS Full Home Cleaning in Haryana, Gurugram, and Samaspur (Sector 57). Call 073374 34538."
         canonicalPath="/locations"
         structuredData={[buildBreadcrumbSchema(breadcrumbs)]}
         keywords="cleaning services gurugram, cleaning services samaspur, cleaning services haryana, sector 57 gurugram deep cleaning"
@@ -72,7 +72,7 @@ const Locations = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
-              AS Cleaning Services provides doorstep residential and commercial deep cleaning, water tank sanitization, and upholstery care across major cities and regional towns.
+              AS Full Home Cleaning provides doorstep residential and commercial deep cleaning, kitchen &amp; bathroom sanitization, and upholstery care across Haryana, Gurugram, and Samaspur.
             </p>
 
             {/* Search Bar & Filter Buttons */}

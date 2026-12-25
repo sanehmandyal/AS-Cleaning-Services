@@ -32,22 +32,6 @@ const services = [
     ],
   },
   {
-    title: "Water Tank Cleaning",
-    slug: "water-tank-cleaning",
-    icon: "FaWater",
-    shortDescription: "High-pressure rotary de-sludging and food-grade disinfectant scrub for pure, hygienic water storage.",
-    description: "High-pressure rotary de-sludging and food-grade disinfectant scrub to eliminate sediment, algae, and bacteria from domestic water tanks.",
-    image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=85&w=1200&auto=format&fit=crop",
-    price: 0,
-    duration: "1-2 hours",
-    features: ["High-pressure rotary de-sludging", "Food-grade disinfectant scrub", "Sediment vacuum extraction", "Overhead & underground reservoirs"],
-    included: ["Complete tank drain & de-sludge", "Wall disinfection", "Post-clean inspection"],
-    excluded: ["Plumbing line repairs"],
-    faqs: [
-      { question: "How often should water tanks be cleaned?", answer: "We recommend cleaning every 6 months to ensure pure, safe water." },
-    ],
-  },
-  {
     title: "Home & Villa Cleaning",
     slug: "home-cleaning",
     icon: "FaHome",
@@ -134,7 +118,7 @@ const services = [
 ];
 
 const testimonials = [
-  { name: "Priya Sharma", role: "Homeowner", rating: 5, message: "AS Cleaning Services did an amazing job! My home has never looked so clean. Highly recommended.", isApproved: true },
+  { name: "Priya Sharma", role: "Homeowner", rating: 5, message: "AS Full Home Cleaning did an amazing job! My home has never looked so clean. Highly recommended.", isApproved: true },
   { name: "Rahul Mehta", role: "Office Manager", rating: 5, message: "Professional, punctual and very thorough. Great service for our office every week.", isApproved: true },
   { name: "Neha Verma", role: "Client", rating: 5, message: "Excellent team and eco-friendly products. Will definitely book again!", isApproved: true },
 ];
@@ -153,7 +137,7 @@ const blogs = [
     title: "The Benefits of Eco-Friendly Cleaning Products",
     image: "https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1200",
     excerpt: "Why switching to green cleaning products is better for your family and the planet.",
-    content: "Eco-friendly cleaning products reduce exposure to harsh chemicals, are safer for children and pets, and lessen environmental impact. At AS Cleaning Services, we use plant-based, biodegradable products across all our residential and commercial services without compromising on cleanliness.",
+    content: "Eco-friendly cleaning products reduce exposure to harsh chemicals, are safer for children and pets, and lessen environmental impact. At AS Full Home Cleaning, we use plant-based, biodegradable products across all our residential and commercial services without compromising on cleanliness.",
     category: "Sustainability",
     published: true,
     publishedDate: new Date(),

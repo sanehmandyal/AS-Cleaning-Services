@@ -15,7 +15,7 @@ const Login = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    document.title = "Admin Login | AS Cleaning Services";
+    document.title = "Admin Login | AS Full Home Cleaning";
   }, []);
 
   const handleSubmit = async (e) => {
@@ -55,7 +55,7 @@ const Login = () => {
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-primary bg-white hover:bg-sky-50 px-3 py-1.5 rounded-lg border border-slate-200 shadow-xs transition-all active:scale-95"
-            title="Return to AS Cleaning Services home page"
+            title="Return to AS Full Home Cleaning home page"
           >
             <FaArrowLeft className="text-[10px]" />
             <span>Back to Website</span>
@@ -139,7 +139,7 @@ const Login = () => {
         </div>
 
         <p className="text-center text-[11px] text-slate-400 mt-6">
-          🔒 Authorized AS Cleaning Services staff only.
+          🔒 Authorized AS Full Home Cleaning staff only.
         </p>
       </div>
     </div>

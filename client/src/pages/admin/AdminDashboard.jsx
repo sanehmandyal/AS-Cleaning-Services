@@ -28,7 +28,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Dashboard | AS Cleaning Services";
+    document.title = "Dashboard | AS Full Home Cleaning";
     Promise.all([
       adminApi.getDashboard().catch(() => ({ data: { data: null } })),
       adminApi.getBookings({ limit: 5 }).catch(() => ({ data: { data: [] } })),

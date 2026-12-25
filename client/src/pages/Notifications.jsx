@@ -10,7 +10,7 @@ const Notifications = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    document.title = "Notifications | AS Cleaning Services";
+    document.title = "Notifications | AS Full Home Cleaning";
     bookingApi
       .getAll()
       .then((res) => setBookings(res.data.data))
