@@ -118,7 +118,7 @@ const services = [
 ];
 
 const testimonials = [
-  { name: "Priya Sharma", role: "Homeowner", rating: 5, message: "AS Full Deep Home Cleaning Service did an amazing job! My home has never looked so clean. Highly recommended.", isApproved: true },
+  { name: "Priya Sharma", role: "Homeowner", rating: 5, message: "AS Full Home Deep Cleaning Service did an amazing job! My home has never looked so clean. Highly recommended.", isApproved: true },
   { name: "Rahul Mehta", role: "Office Manager", rating: 5, message: "Professional, punctual and very thorough. Great service for our office every week.", isApproved: true },
   { name: "Neha Verma", role: "Client", rating: 5, message: "Excellent team and eco-friendly products. Will definitely book again!", isApproved: true },
 ];
@@ -137,7 +137,7 @@ const blogs = [
     title: "The Benefits of Eco-Friendly Cleaning Products",
     image: "https://images.unsplash.com/photo-1585421514738-01798e348b17?q=80&w=1200",
     excerpt: "Why switching to green cleaning products is better for your family and the planet.",
-    content: "Eco-friendly cleaning products reduce exposure to harsh chemicals, are safer for children and pets, and lessen environmental impact. At AS Full Deep Home Cleaning Service, we use plant-based, biodegradable products across all our residential and commercial services without compromising on cleanliness.",
+    content: "Eco-friendly cleaning products reduce exposure to harsh chemicals, are safer for children and pets, and lessen environmental impact. At AS Full Home Deep Cleaning Service, we use plant-based, biodegradable products across all our residential and commercial services without compromising on cleanliness.",
     category: "Sustainability",
     published: true,
     publishedDate: new Date(),

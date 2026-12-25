@@ -38,7 +38,7 @@ const About = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="About Us | Professional Cleaning Team"
-        description="Learn about AS Full Deep Home Cleaning Service. Dedicated to high standards, police background-checked crew, and eco-friendly home & office cleaning in Gurugram, Haryana and across North India."
+        description="Learn about AS Full Home Deep Cleaning Service. Dedicated to high standards, police background-checked crew, and eco-friendly home & office cleaning in Gurugram, Haryana and across North India."
         canonicalPath="/about"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />
@@ -84,7 +84,7 @@ const About = () => {
               A trusted name in professional cleaning
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-              AS Full Deep Home Cleaning Service is a trusted name in professional cleaning,
+              AS Full Home Deep Cleaning Service is a trusted name in professional cleaning,
               dedicated to delivering high-quality, reliable and affordable cleaning
               solutions for homes, offices and commercial spaces. Our mission is to
               create cleaner, healthier and happier environments for our clients.
@@ -117,7 +117,7 @@ const About = () => {
           >
             <img
               src="/images/services/property-cleaning.jpg"
-              alt="AS Full Deep Home Cleaning Service specialist cleaning home"
+              alt="AS Full Home Deep Cleaning Service specialist cleaning home"
               onError={(e) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = "/images/services/deep-cleaning.jpg";

@@ -55,7 +55,7 @@ const Pricing = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    document.title = "Pricing | AS Full Deep Home Cleaning Service";
+    document.title = "Pricing | AS Full Home Deep Cleaning Service";
     serviceApi
       .getAll()
       .then((res) => {

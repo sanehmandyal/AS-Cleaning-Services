@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { useSite } from "../context/SiteContext";
 
 const BASE_URL = "https://as-cleaning-services.vercel.app";
-const DEFAULT_TITLE = "AS Full Deep Home Cleaning Service | Gurugram, Haryana";
+const DEFAULT_TITLE = "AS Full Home Deep Cleaning Service | Gurugram, Haryana";
 const DEFAULT_DESC =
-  "AS Full Deep Home Cleaning Service provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.";
+  "AS Full Home Deep Cleaning Service provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.";
 const DEFAULT_IMAGE = `${BASE_URL}/images/services/deep-cleaning.jpg`;
 
 /**
@@ -65,7 +65,7 @@ const SEOHead = ({
     keywords ||
     settings.seo?.defaultKeywords ||
     "Home Deep Cleaning Services in Gurugram, Full Home Deep Cleaning Gurugram";
-  const resolvedBizName = settings.businessName || "AS Full Deep Home Cleaning Service";
+  const resolvedBizName = settings.businessName || "AS Full Home Deep Cleaning Service";
 
   useEffect(() => {
     // 1. Document Title

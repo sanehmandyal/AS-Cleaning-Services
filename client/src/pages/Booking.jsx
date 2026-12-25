@@ -53,7 +53,7 @@ const Booking = () => {
   const [confirmation, setConfirmation] = useState(null);
 
   useEffect(() => {
-    document.title = "Book a Cleaning | AS Full Deep Home Cleaning Service";
+    document.title = "Book a Cleaning | AS Full Home Deep Cleaning Service";
     const cityParam = params.get("city") || params.get("location");
     if (cityParam) {
       setForm((f) => ({
@@ -211,7 +211,7 @@ const Booking = () => {
     <div className="relative overflow-hidden bg-white">
       <SEOHead
         title="Book Professional Cleaning Online"
-        description="Schedule a home deep cleaning, office cleaning, sofa, kitchen, bathroom, or glass cleaning online with AS Full Deep Home Cleaning Service in Gurugram, Haryana. Instant confirmation."
+        description="Schedule a home deep cleaning, office cleaning, sofa, kitchen, bathroom, or glass cleaning online with AS Full Home Deep Cleaning Service in Gurugram, Haryana. Instant confirmation."
         canonicalPath="/booking"
         schema={buildBreadcrumbSchema(breadcrumbs)}
       />

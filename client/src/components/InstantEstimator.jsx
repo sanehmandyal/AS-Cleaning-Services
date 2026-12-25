@@ -69,7 +69,7 @@ const InstantEstimator = () => {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello AS Full Deep Home Cleaning Service! I would like a quote for:\n• Service: ${currentService.label}\n• Size/Scope: ${selectedSize}\n• Timing: ${urgency === "urgent" ? "Urgent / Same-Day" : "Flexible Scheduling"}\nPlease provide availability and pricing.`
+    `Hello AS Full Home Deep Cleaning Service! I would like a quote for:\n• Service: ${currentService.label}\n• Size/Scope: ${selectedSize}\n• Timing: ${urgency === "urgent" ? "Urgent / Same-Day" : "Flexible Scheduling"}\nPlease provide availability and pricing.`
   );
 
   return (

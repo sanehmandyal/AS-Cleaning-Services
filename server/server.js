@@ -364,7 +364,7 @@ if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "AS Full Deep Home Cleaning Service API is active and running 🚀",
+    message: "AS Full Home Deep Cleaning Service API is active and running 🚀",
     status: "healthy",
     timestamp: new Date().toISOString(),
   });
@@ -386,7 +386,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Health check
 app.get("/api/health", (req, res) => {
-  res.json({ success: true, message: "AS Full Deep Home Cleaning Service API is running" });
+  res.json({ success: true, message: "AS Full Home Deep Cleaning Service API is running" });
 });
 
 // API routes
@@ -406,5 +406,5 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`AS Full Deep Home Cleaning Service API running on port ${PORT} in ${process.env.NODE_ENV || "development"} mode`);
+  console.log(`AS Full Home Deep Cleaning Service API running on port ${PORT} in ${process.env.NODE_ENV || "development"} mode`);
 });

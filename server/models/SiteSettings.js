@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const siteSettingsSchema = new mongoose.Schema(
   {
     key: { type: String, default: "default", unique: true },
-    businessName: { type: String, default: "AS Full Deep Home Cleaning Service" },
+    businessName: { type: String, default: "AS Full Home Deep Cleaning Service" },
     tagline: { type: String, default: "Clean Spaces • Healthy Lives" },
     phone: { type: String, default: "073374 34538" },
     whatsappNumber: { type: String, default: "917337434538" },
@@ -32,7 +32,7 @@ const siteSettingsSchema = new mongoose.Schema(
       heroSubtitle: {
         type: String,
         default:
-          "AS Full Deep Home Cleaning Service provides home and office deep cleaning services in Gurugram. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
+          "AS Full Home Deep Cleaning Service provides home and office deep cleaning services in Gurugram. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
       },
       aboutHeading: {
         type: String,
@@ -41,7 +41,7 @@ const siteSettingsSchema = new mongoose.Schema(
       aboutText1: {
         type: String,
         default:
-          "At AS Full Deep Home Cleaning Service, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development.",
+          "At AS Full Home Deep Cleaning Service, we believe that an immaculate environment directly fosters family well-being and peace of mind. Every member of our cleaning crew undergoes thorough background verification and intensive skills development.",
       },
       aboutText2: {
         type: String,
@@ -56,7 +56,7 @@ const siteSettingsSchema = new mongoose.Schema(
       stat2Label: { type: String, default: "Support & Call" },
     },
     aboutPage: {
-      bannerTitle: { type: String, default: "About AS Full Deep Home Cleaning Service" },
+      bannerTitle: { type: String, default: "About AS Full Home Deep Cleaning Service" },
       bannerSubtitle: {
         type: String,
         default:
@@ -69,7 +69,7 @@ const siteSettingsSchema = new mongoose.Schema(
       storyText1: {
         type: String,
         default:
-          "Based at Sector 57, Samaspur, Gurugram, AS Full Deep Home Cleaning Service delivers thorough residential and commercial cleaning tailored to your property.",
+          "Based at Sector 57, Samaspur, Gurugram, AS Full Home Deep Cleaning Service delivers thorough residential and commercial cleaning tailored to your property.",
       },
       storyText2: {
         type: String,
@@ -80,12 +80,12 @@ const siteSettingsSchema = new mongoose.Schema(
     seo: {
       defaultTitle: {
         type: String,
-        default: "AS Full Deep Home Cleaning Service | Home Deep Cleaning Services in Gurugram",
+        default: "AS Full Home Deep Cleaning Service | Home Deep Cleaning Services in Gurugram",
       },
       defaultDescription: {
         type: String,
         default:
-          "AS Full Deep Home Cleaning Service provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.",
+          "AS Full Home Deep Cleaning Service provides professional home and office deep cleaning services in Gurugram, Haryana (Sector 57, Samaspur). Sofa, bathroom, kitchen, office, glass, floor scrubbing & move-in/move-out cleaning. Open 24 hours: 073374 34538.",
       },
       defaultKeywords: {
         type: String,

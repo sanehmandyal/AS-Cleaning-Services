@@ -16,7 +16,7 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = "Contact Us | AS Full Deep Home Cleaning Service";
+    document.title = "Contact Us | AS Full Home Deep Cleaning Service";
   }, []);
 
   const validate = () => {
@@ -49,8 +49,8 @@ const Contact = () => {
   return (
     <div className="relative overflow-hidden bg-white">
       <SEOHead
-        title="Contact AS Full Deep Home Cleaning Service | Open 24 Hours Helpline"
-        description="Contact AS Full Deep Home Cleaning Service at Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Haryana 122003. Open 24 hours. Call 073374 34538 for home, office, sofa, kitchen, bathroom & deep cleaning."
+        title="Contact AS Full Home Deep Cleaning Service | Open 24 Hours Helpline"
+        description="Contact AS Full Home Deep Cleaning Service at Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Haryana 122003. Open 24 hours. Call 073374 34538 for home, office, sofa, kitchen, bathroom & deep cleaning."
         canonicalPath="/contact"
         schema={buildLocalBusinessSchema()}
       />

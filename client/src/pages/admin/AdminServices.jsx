@@ -46,7 +46,7 @@ const AdminServices = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Services | Admin | AS Full Deep Home Cleaning Service";
+    document.title = "Manage Services | Admin | AS Full Home Deep Cleaning Service";
     load();
   }, []);
 

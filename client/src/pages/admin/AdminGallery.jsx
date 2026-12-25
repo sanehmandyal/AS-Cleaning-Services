@@ -54,7 +54,7 @@ const AdminGallery = () => {
   };
 
   useEffect(() => {
-    document.title = "Manage Gallery | Admin | AS Full Deep Home Cleaning Service";
+    document.title = "Manage Gallery | Admin | AS Full Home Deep Cleaning Service";
     load();
   }, []);
 

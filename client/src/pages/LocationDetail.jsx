@@ -77,7 +77,7 @@ const LocationDetail = () => {
   } = locationData;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello AS Full Deep Home Cleaning Service, I would like to inquire about professional cleaning services in ${name} (${state}).`
+    `Hello AS Full Home Deep Cleaning Service, I would like to inquire about professional cleaning services in ${name} (${state}).`
   );
   const whatsappUrl = `https://wa.me/917337434538?text=${whatsappMessage}`;
   const bookingUrl = `/booking?city=${encodeURIComponent(name)}`;
@@ -217,7 +217,7 @@ const LocationDetail = () => {
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800 aspect-[4/3] bg-slate-800 group">
                   <img
                     src={heroImage}
-                    alt={`Cleaning Services in ${name} - AS Full Deep Home Cleaning Service`}
+                    alt={`Cleaning Services in ${name} - AS Full Home Deep Cleaning Service`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="eager"
                   />
@@ -290,7 +290,7 @@ const LocationDetail = () => {
                   TAILORED FOR {name.toUpperCase()}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                  Why AS Full Deep Home Cleaning Service is Trusted in {name}
+                  Why AS Full Home Deep Cleaning Service is Trusted in {name}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
                   Cleaning requirements in {name} differ based on local water mineral hardness, seasonal humidity, dust levels, and architecture. Our experienced crews carry tailored chemical formulations and machinery specifically suited for the local conditions in {name}.
@@ -502,7 +502,7 @@ const LocationDetail = () => {
               <div className="lg:col-span-7">
                 <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-md h-72 sm:h-80 bg-slate-100">
                   <iframe
-                    title={`AS Full Deep Home Cleaning Service Map - ${name}`}
+                    title={`AS Full Home Deep Cleaning Service Map - ${name}`}
                     src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
                     width="100%"
                     height="100%"
@@ -565,7 +565,7 @@ const LocationDetail = () => {
         <section className="py-12 bg-slate-900 text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
-              Explore AS Full Deep Home Cleaning Service in Other Locations
+              Explore AS Full Home Deep Cleaning Service in Other Locations
             </h3>
             <p className="text-xs text-slate-400 mb-6">
               We provide professional cleaning across Punjab, Himachal Pradesh & Tricity:

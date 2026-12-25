@@ -1,4 +1,4 @@
-// Location Coverage Data for AS Full Deep Home Cleaning Service
+// Location Coverage Data for AS Full Home Deep Cleaning Service
 // Exclusively focused on Haryana, Gurugram, and Samaspur (Sector 57 HQ)
 
 export const locationsList = [
@@ -9,12 +9,12 @@ export const locationsList = [
     region: "Gurugram NCR",
     isFeatured: true,
     tagline: "Home & Office Deep Cleaning Specialists in Gurugram (Open 24 Hours)",
-    headline: "AS Full Deep Home Cleaning Service in Gurugram, Haryana",
+    headline: "AS Full Home Deep Cleaning Service in Gurugram, Haryana",
     subheadline:
       "Serving Samaspur Tigra Rd, Block F, Sector 57, Sohna Road, Golf Course Road, DLF Phases 1-5, and all Gurugram sectors. Specializing in sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/move-out cleaning.",
-    metaTitle: "AS Full Deep Home Cleaning Service in Gurugram | Sector 57, Samaspur | Open 24 Hours",
+    metaTitle: "AS Full Home Deep Cleaning Service in Gurugram | Sector 57, Samaspur | Open 24 Hours",
     metaDescription:
-      "AS Full Deep Home Cleaning Service (4.8★, 60 Google reviews) provides professional home and office deep cleaning in Gurugram, Haryana. Samaspur Tigra Rd, Block F, Sector 57. Call 073374 34538.",
+      "AS Full Home Deep Cleaning Service (4.8★, 60 Google reviews) provides professional home and office deep cleaning in Gurugram, Haryana. Samaspur Tigra Rd, Block F, Sector 57. Call 073374 34538.",
     heroImage: "/images/services/deep-cleaning.jpg",
     dispatchTime: "Open 24 Hours • Same-Day Dispatch",
     phone: "073374 34538",
@@ -42,7 +42,7 @@ export const locationsList = [
     ],
     faqs: [
       {
-        question: "Where is AS Full Deep Home Cleaning Service located in Gurugram?",
+        question: "Where is AS Full Home Deep Cleaning Service located in Gurugram?",
         answer:
           "Our office is located at Samaspur Tigra Rd, Block F, Sector 57, Gurugram, Samaspur, Haryana 122003, and our crews dispatch across all sectors of Gurugram 24 hours a day.",
       },
@@ -66,10 +66,10 @@ export const locationsList = [
     region: "Sector 57, Gurugram",
     isFeatured: true,
     tagline: "Local Home & Office Deep Cleaning Hub in Samaspur, Sector 57",
-    headline: "AS Full Deep Home Cleaning Service in Samaspur, Gurugram",
+    headline: "AS Full Home Deep Cleaning Service in Samaspur, Gurugram",
     subheadline:
       "Stationed right at Samaspur Tigra Rd, Block F, Sector 57, Gurugram 122003 for rapid doorstep dispatch across Samaspur, Tigra, Wazirabad, and nearby residential societies.",
-    metaTitle: "Cleaning Services in Samaspur, Sector 57 Gurugram | AS Full Deep Home Cleaning Service",
+    metaTitle: "Cleaning Services in Samaspur, Sector 57 Gurugram | AS Full Home Deep Cleaning Service",
     metaDescription:
       "Fastest doorstep home and office deep cleaning in Samaspur, Sector 57, Gurugram, Haryana 122003. Sofa, bathroom, kitchen, glass, floor scrubbing & move-in/out cleaning. Call 073374 34538.",
     heroImage: "/images/services/home-cleaning.jpg",
@@ -118,9 +118,9 @@ export const locationsList = [
     headline: "Professional Cleaning Services in Haryana",
     subheadline:
       "4.8★ Google rated deep cleaning teams operating across Gurugram, Samaspur, Faridabad, Manesar, Panchkula, Ambala, Karnal, Panipat, and Sonipat. Open 24 hours.",
-    metaTitle: "AS Full Deep Home Cleaning Service in Haryana | Home & Office Cleaning",
+    metaTitle: "AS Full Home Deep Cleaning Service in Haryana | Home & Office Cleaning",
     metaDescription:
-      "Professional cleaning services across Haryana by AS Full Deep Home Cleaning Service. Sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/out cleaning. Call 073374 34538.",
+      "Professional cleaning services across Haryana by AS Full Home Deep Cleaning Service. Sofa, bathroom, kitchen, office, glass, floor scrubbing, and move-in/out cleaning. Call 073374 34538.",
     heroImage: "/images/services/property-cleaning.jpg",
     dispatchTime: "Open 24 Hours • Express Dispatch",
     phone: "073374 34538",

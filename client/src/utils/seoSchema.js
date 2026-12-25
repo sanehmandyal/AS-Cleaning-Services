@@ -4,7 +4,7 @@ export const buildLocalBusinessSchema = () => {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
-    name: "AS Full Deep Home Cleaning Service",
+    name: "AS Full Home Deep Cleaning Service",
     image: `${BASE_URL}/images/services/deep-cleaning.jpg`,
     "@id": `${BASE_URL}/#organization`,
     url: BASE_URL,
@@ -65,7 +65,7 @@ export const buildServiceSchema = (service) => {
     description: service.description || service.shortDescription,
     provider: {
       "@type": "HomeAndConstructionBusiness",
-      name: "AS Full Deep Home Cleaning Service",
+      name: "AS Full Home Deep Cleaning Service",
       telephone: "+91-7337434538",
       url: BASE_URL,
     },
@@ -116,7 +116,7 @@ export const buildCityLocalBusinessSchema = (city) => {
   return {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
-    name: `AS Full Deep Home Cleaning Service - ${city.name}`,
+    name: `AS Full Home Deep Cleaning Service - ${city.name}`,
     image: `${BASE_URL}${city.heroImage || "/images/services/deep-cleaning.jpg"}`,
     "@id": `${canonicalUrl}/#organization`,
     url: canonicalUrl,
