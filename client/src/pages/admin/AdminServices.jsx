@@ -108,7 +108,27 @@ const AdminServices = () => {
     setLoading(true);
     try {
       const res = await serviceApi.getAll({ all: true });
-      setServices(res.data?.data || []);
+      const list = res.data?.data || [];
+      const seenTitles = new Set();
+      const unique = [];
+      const duplicates = [];
+
+      for (const s of list) {
+        const key = (s.title || "").trim().toLowerCase();
+        if (key && seenTitles.has(key)) {
+          duplicates.push(s);
+        } else {
+          if (key) seenTitles.add(key);
+          unique.push(s);
+        }
+      }
+
+      setServices(unique);
+
+      if (duplicates.length > 0) {
+        await Promise.allSettled(duplicates.map((d) => serviceApi.remove(d._id)));
+        toast.success(`Removed ${duplicates.length} duplicate service(s).`);
+      }
     } catch {
       toast.error("Failed to load services.");
     } finally {

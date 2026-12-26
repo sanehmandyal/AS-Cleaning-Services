@@ -241,8 +241,30 @@ const ensureInitialData = async () => {
       },
     ];
 
+    // Remove any accidental duplicate services (same title) keeping the oldest record
+    const allExistingServices = await Service.find({}).sort({ createdAt: 1 });
+    const seenServiceTitles = new Set();
+    const duplicateIds = [];
+    for (const s of allExistingServices) {
+      const key = (s.title || "").trim().toLowerCase();
+      if (key && seenServiceTitles.has(key)) {
+        duplicateIds.push(s._id);
+      } else if (key) {
+        seenServiceTitles.add(key);
+      }
+    }
+    if (duplicateIds.length > 0) {
+      await Service.deleteMany({ _id: { $in: duplicateIds } });
+      console.log(`🧹 Removed ${duplicateIds.length} duplicate service(s)`);
+    }
+
     for (const srv of additionalServices) {
-      const exists = await Service.findOne({ slug: srv.slug });
+      const exists = await Service.findOne({
+        $or: [
+          { slug: srv.slug },
+          { title: new RegExp(`^${srv.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i") },
+        ],
+      });
       if (!exists) {
         await Service.create(srv);
         console.log(`✅ Added missing service: ${srv.title}`);
