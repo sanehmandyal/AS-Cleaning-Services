@@ -423,19 +423,16 @@ const Home = () => {
               link: `/booking?service=${s.slug || s._id}`,
             };
           });
-          const existingSlugs = new Set(
-            mapped.map((m) => (m.slug || m.id || "").toLowerCase())
-          );
-          const extraServices = allServices.filter(
-            (a) =>
-              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
-                a.id
-              ) && !existingSlugs.has(a.id.toLowerCase())
-          );
-          const merged = [...mapped, ...extraServices];
-          setServices(merged);
-          if (merged.length > 0) {
-            setQuickForm((qf) => ({ ...qf, service: merged[0].title }));
+          const seenTitles = new Set();
+          const uniqueLive = mapped.filter((m) => {
+            const key = (m.title || "").trim().toLowerCase();
+            if (!key || seenTitles.has(key)) return false;
+            seenTitles.add(key);
+            return true;
+          });
+          setServices(uniqueLive);
+          if (uniqueLive.length > 0) {
+            setQuickForm((qf) => ({ ...qf, service: uniqueLive[0].title }));
           }
         }
       })
@@ -550,7 +547,7 @@ const Home = () => {
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
               {[
-                { id: "all", label: "All Services (8)" },
+                { id: "all", label: `All Services (${services.length})` },
                 { id: "popular", label: "Most Popular" },
                 { id: "home", label: "Home & Villa" },
                 { id: "specialized", label: "Specialized" },

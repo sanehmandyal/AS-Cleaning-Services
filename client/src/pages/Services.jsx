@@ -23,16 +23,14 @@ const Services = () => {
               !(s.slug || "").toLowerCase().includes("water-tank") &&
               !(s.title || "").toLowerCase().includes("water tank")
           );
-          const existingSlugs = new Set(
-            live.map((s) => (s.slug || s._id || "").toLowerCase())
-          );
-          const extra = verifiedServices.filter(
-            (v) =>
-              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
-                v.slug
-              ) && !existingSlugs.has(v.slug.toLowerCase())
-          );
-          setServices([...live, ...extra]);
+          const seenTitles = new Set();
+          const uniqueLive = live.filter((s) => {
+            const key = (s.title || "").trim().toLowerCase();
+            if (!key || seenTitles.has(key)) return false;
+            seenTitles.add(key);
+            return true;
+          });
+          setServices(uniqueLive);
         } else {
           setServices(verifiedServices);
         }

@@ -216,16 +216,14 @@ const Navbar = () => {
               tag: fallback.tag || (s.duration ? s.duration : "Available"),
             };
           });
-          const existingSlugs = new Set(
-            mapped.map((m) => (m.slug || "").toLowerCase())
-          );
-          const extraItems = serviceDropdownItems.filter(
-            (d) =>
-              ["glass-cleaning", "carpet-cleaning", "mattress-cleaning", "chair-restoration", "office-cleaning"].includes(
-                d.slug
-              ) && !existingSlugs.has(d.slug.toLowerCase())
-          );
-          setServicesList([...mapped, ...extraItems]);
+          const seenTitles = new Set();
+          const uniqueMapped = mapped.filter((m) => {
+            const key = (m.label || "").trim().toLowerCase();
+            if (!key || seenTitles.has(key)) return false;
+            seenTitles.add(key);
+            return true;
+          });
+          setServicesList(uniqueMapped);
         }
       })
       .catch(() => {});
